@@ -1,5 +1,17 @@
 {
   "sessionDate": "2026-12-02",
+  "maps": {
+    "order": [
+      "de_ancient",
+      "de_cache",
+      "de_inferno",
+      "de_mirage",
+      "de_dust2",
+      "de_nuke",
+      "de_anubis"
+    ],
+    "savedAt": "2026-11-29T20:14:29.345Z"
+  },
   "teams": {
     "teamA": [
       {
