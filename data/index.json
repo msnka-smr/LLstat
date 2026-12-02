@@ -502,5 +502,54 @@
     "playedAt": 1794428025,
     "statsTier": "basic",
     "status": "finished"
+  },
+  {
+    "idLobby": 14335784,
+    "map": "de_ancient",
+    "playedAt": 1796226652,
+    "statsTier": "basic",
+    "status": "finished"
+  },
+  {
+    "idLobby": 14337061,
+    "map": "de_inferno",
+    "playedAt": 1796229201,
+    "statsTier": "basic",
+    "status": "finished"
+  },
+  {
+    "idLobby": 14338652,
+    "map": "de_cache",
+    "playedAt": 1796231597,
+    "statsTier": "basic",
+    "status": "finished"
+  },
+  {
+    "idLobby": 14340337,
+    "map": "de_mirage",
+    "playedAt": 1796234297,
+    "statsTier": "basic",
+    "status": "finished"
+  },
+  {
+    "idLobby": 14342249,
+    "map": "de_dust2",
+    "playedAt": 1796236702,
+    "statsTier": "basic",
+    "status": "finished"
+  },
+  {
+    "idLobby": 14343841,
+    "map": "de_nuke",
+    "playedAt": 1796239506,
+    "statsTier": "basic",
+    "status": "finished"
+  },
+  {
+    "idLobby": 14345608,
+    "map": "de_anubis",
+    "playedAt": 1796242139,
+    "statsTier": "basic",
+    "status": "finished"
   }
 ]

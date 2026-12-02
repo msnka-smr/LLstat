@@ -219,6 +219,23 @@
       "=(死)="
     ],
     "lastSeenName": "=(死)=",
-    "avatarUrl": "https://avatars.steamstatic.com/c8148e6efbf64fd70dd09fc77095cf5c60c93bfe_full.jpg"
+    "avatarUrl": "https://avatars.steamstatic.com/c8148e6efbf64fd70dd09fc77095cf5c60c93bfe_full.jpg",
+    "steamAvatarUrl": "https://avatars.steamstatic.com/c8148e6efbf64fd70dd09fc77095cf5c60c93bfe_full.jpg"
+  },
+  "76561198935567487": {
+    "displayName": null,
+    "nicknames": [
+      "romanchik"
+    ],
+    "lastSeenName": "romanchik",
+    "avatarUrl": "https://avatars.steamstatic.com/235e6e10cd66af9a6c42020f8053cf3a32508522_full.jpg"
+  },
+  "76561199210250164": {
+    "displayName": null,
+    "nicknames": [
+      "so1sloow"
+    ],
+    "lastSeenName": "so1sloow",
+    "avatarUrl": "https://avatars.steamstatic.com/aa0116480b634ee43fd274dd56838ca16d920469_full.jpg"
   }
 }
