@@ -269,3 +269,94 @@ test("a legit round 1 with a knife kill among other weapons is kept", () => {
 test("no demo analysis means weapons is null", () => {
   assert.equal(normalizeLobby(buildRawLobby({ dropSteamId: null }))[0].weapons, null);
 });
+
+// HS / ADR / KAST (2026-12-04). HS и ADR — из лобби (match_stats.live), KAST — из разбора
+// демки: у нового формата это maps[1].stats.scoreboard.team_*.list[], у старого — kast
+// демо-игрока. Нет разбора демки — kast: null. K/D по-прежнему только из лобби.
+function newFormatLobby({ withScoreboard }) {
+  const maps = withScoreboard
+    ? { 1: { state: "ready", stats: { scoreboard: { team_2: { list: [{ steamid64: "1", kast: 92 }] }, team_3: { list: [{ steamid64: "2", kast: 63 }] } } } } }
+    : { 1: { state: "waiting", stats: null } };
+  return {
+    data: {
+      id_lobby: 557,
+      dates: { unixtime_match_end: 1700000000 },
+      match_settings: { map_name: "de_anubis" },
+      match_stats: { base: { team_2: { score: 13 }, team_3: { score: 11 }, team_winner: 2 } },
+      players: {
+        1: { steamid64: "1", name: "a", id_slot: 2, match_stats: { live: { kills: 15, deaths: 15, assists: 3, headshots: 4, adr: 67 } } },
+        2: { steamid64: "2", name: "b", id_slot: 3, match_stats: { live: { kills: 17, deaths: 20, assists: 4, headshots: 5, adr: 79 } } },
+      },
+      match_more_stats: { maps },
+    },
+  };
+}
+
+test("new format: hs and adr come from the lobby, kast from the demo scoreboard", () => {
+  const [map] = normalizeLobby(newFormatLobby({ withScoreboard: true }));
+  const a = map.players.find((p) => p.steamid64 === "1");
+  const b = map.players.find((p) => p.steamid64 === "2");
+  assert.deepEqual([a.hs, a.adr, a.kast], [4, 67, 92]);
+  assert.deepEqual([b.hs, b.adr, b.kast], [5, 79, 63]);
+});
+
+test("no demo analysis (waiting): kast is null, hs and adr still come from the lobby", () => {
+  const [map] = normalizeLobby(newFormatLobby({ withScoreboard: false }));
+  const a = map.players.find((p) => p.steamid64 === "1");
+  assert.deepEqual([a.hs, a.adr, a.kast], [4, 67, null]);
+});
+
+test("old format (full map): kast and adr fall back to the demo player when the lobby has no adr", () => {
+  const raw = buildRawLobby({ dropSteamId: "3" }); // игрок 3 добирается из ростера
+  const demoPlayers = raw.data.match_more_stats.maps[1].stats.team1.players;
+  demoPlayers[0].kast = 67;
+  demoPlayers[0].adr = 70;
+  raw.data.players["1"].match_stats.live.headshots = 3;
+  const [map] = normalizeLobby(raw);
+  const p1 = map.players.find((p) => p.steamid64 === "1");
+  assert.deepEqual([p1.hs, p1.adr, p1.kast], [3, 70, 67]);
+  const backfilled = map.players.find((p) => p.steamid64 === "3");
+  assert.deepEqual([backfilled.hs, backfilled.adr, backfilled.kast], [0, null, null], "добранный из ростера: kast нет");
+});
+
+test("old format: the lobby's adr wins over the demo's", () => {
+  const raw = buildRawLobby({ dropSteamId: null });
+  raw.data.match_more_stats.maps[1].stats.team1.players[0].adr = 70;
+  raw.data.players["1"].match_stats.live.adr = 72.5;
+  const [map] = normalizeLobby(raw);
+  assert.equal(map.players.find((p) => p.steamid64 === "1").adr, 72.5);
+});
+
+test("basic map: team names come from the new demo-parse format (stats.teams.team_N.name), null without it", () => {
+  const raw = newFormatLobby({ withScoreboard: true });
+  raw.data.match_more_stats.maps[1].stats.teams = { team_2: { name: "team_AlexMax" }, team_3: { name: "team_msn" } };
+  const [map] = normalizeLobby(raw);
+  assert.deepEqual(map.teams.map((t) => [t.key, t.name]), [["team_2", "team_AlexMax"], ["team_3", "team_msn"]]);
+  const [noDemo] = normalizeLobby(newFormatLobby({ withScoreboard: false }));
+  assert.deepEqual(noDemo.teams.map((t) => t.name), [null, null]);
+});
+
+// Реальный баг cybershoke (матч 12738005 и соседние): в разборе демки KAST бывает больше 100%
+// (143%, 171%, 262% за 21 раунд). Решение владельца 2026-12-04: такое значение не принимаем —
+// ставим 100%; остальные значения карты не трогаем.
+test("kast above 100 is capped at 100, other players and hs/adr stay as they are", () => {
+  const raw = newFormatLobby({ withScoreboard: true });
+  raw.data.match_more_stats.maps[1].stats.scoreboard.team_2.list[0].kast = 143;
+  const [map] = normalizeLobby(raw);
+  assert.deepEqual(map.players.map((p) => p.kast), [100, 63]);
+  assert.deepEqual(map.players.map((p) => p.adr), [67, 79]);
+});
+
+test("old format: kast above 100 is capped at 100 as well", () => {
+  const raw = buildRawLobby({ dropSteamId: null });
+  raw.data.match_more_stats.maps[1].stats.team1.players[0].kast = 262;
+  const [map] = normalizeLobby(raw);
+  assert.equal(map.players.find((p) => p.steamid64 === "1").kast, 100);
+});
+
+test("kast exactly 100 is valid", () => {
+  const raw = newFormatLobby({ withScoreboard: true });
+  raw.data.match_more_stats.maps[1].stats.scoreboard.team_2.list[0].kast = 100;
+  const [map] = normalizeLobby(raw);
+  assert.equal(map.players.find((p) => p.steamid64 === "1").kast, 100);
+});

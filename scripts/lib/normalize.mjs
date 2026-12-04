@@ -1,12 +1,11 @@
 // Превращает сырой ответ lobbys/info в один или несколько объектов «нормализованная карта».
-// K/D всегда берётся из лобби (match_stats.live) — демо-разбор (ADR, KAST,
-// раунды по игроку и т.п.) не считаем вовсе, и даже K/D из него не доверяем
+// K/D всегда берётся из лобби (match_stats.live) — демо-разбору даже K/D не доверяем
 // напрямую: на живых матчах демка иногда безвозвратно теряет чьи-то смерти
 // (см. detectPhantomKnifeRound и normalizeFullMap). Демо-статы (team1/team2)
 // используются только чтобы понять состав команд, победителя и счёт по
-// раундам. Каждый игрок несёт только steamid64, имя, аватар, команду, победу
-// и K/D (плюс ассисты `a`: их показывает только список «Карты вечера», в
-// рейтинги и агрегаты они не идут).
+// раундам. Каждый игрок несёт steamid64, имя, аватар, команду, победу, K/D, ассисты
+// `a` и справочные метрики: `hs` (попадания в голову) и `adr` — из лобби, `kast` —
+// из разбора демки (null, если его нет). В рейтинги они не идут.
 // Матрица дуэлей «убийца → жертва → сколько раз» без нулей; null, если пусто.
 // Нужна только списку «Карты вечера» — в рейтинги и агрегаты не идёт, а K/D
 // по-прежнему берётся из лобби (суммы по матрице могут отличаться на 1–2: демо
@@ -54,6 +53,28 @@ function compactWeapons(stats) {
     if (e.hs) row[1] += 1;
   }
   return Object.keys(out).length ? out : null;
+}
+
+// Баг cybershoke: на части карт KAST > 100% (143%, 262%...). Решение владельца 2026-12-04:
+// такое значение не принимаем, ставим 100%.
+function capKast(v) {
+  return typeof v === "number" ? Math.min(v, 100) : null;
+}
+
+// KAST игроков карты (проценты 0–100) из нового формата разбора демки:
+// maps[1].stats.scoreboard.team_*.list[]. Нет разбора — пустая Map (kast: null).
+// Справочная метрика: в рейтинги не идёт.
+function kastBySteamId(mapStats) {
+  const out = new Map();
+  const scoreboard = mapStats?.scoreboard;
+  if (!scoreboard || typeof scoreboard !== "object") return out;
+  for (const [key, team] of Object.entries(scoreboard)) {
+    if (!key.startsWith("team_")) continue;
+    for (const row of team?.list ?? []) {
+      if (row?.steamid64 != null && typeof row.kast === "number") out.set(String(row.steamid64), capKast(row.kast));
+    }
+  }
+  return out;
 }
 
 export function normalizeLobby(raw) {
@@ -144,6 +165,9 @@ function normalizeFullMap({ lobbyId, mapIndex, stats, playedAtFallback, roster }
         k: live?.kills ?? p.kills ?? 0,
         d: live?.deaths ?? (p.deaths ?? 0) - phantomDeaths,
         a: live?.assists ?? 0,
+        hs: live?.headshots ?? 0,
+        adr: live?.adr ?? p.adr ?? null,
+        kast: capKast(p.kast),
       });
     }
   }
@@ -175,6 +199,9 @@ function normalizeFullMap({ lobbyId, mapIndex, stats, playedAtFallback, roster }
       k: live.kills ?? 0,
       d: live.deaths ?? 0,
       a: live.assists ?? 0,
+      hs: live.headshots ?? 0,
+      adr: live.adr ?? null,
+      kast: null, // игрока нет в демо-разборе — KAST взять неоткуда
     });
   }
 
@@ -199,6 +226,8 @@ function normalizeBasicMap({ lobbyId, data, playedAtFallback }) {
   const teamKeys = Object.keys(base).filter((k) => k.startsWith("team_") && k !== "team_winner");
   const totalRounds = teamKeys.reduce((sum, k) => sum + (base[k]?.score ?? 0), 0) || null;
 
+  const demoStats = Object.values(data.match_more_stats?.maps ?? {})[0]?.stats;
+  const kast = kastBySteamId(demoStats);
   const players = Object.values(data.players ?? {}).map((p) => {
     const live = p.match_stats?.live ?? {};
     const slot = p.id_slot;
@@ -212,6 +241,9 @@ function normalizeBasicMap({ lobbyId, data, playedAtFallback }) {
       k: live.kills ?? 0,
       d: live.deaths ?? 0,
       a: live.assists ?? 0,
+      hs: live.headshots ?? 0,
+      adr: live.adr ?? null,
+      kast: kast.get(String(p.steamid64)) ?? null,
     };
   });
 
@@ -224,15 +256,15 @@ function normalizeBasicMap({ lobbyId, data, playedAtFallback }) {
     totalRounds,
     teams: teamKeys.map((k) => ({
       key: k,
-      name: null,
+      name: demoStats?.teams?.[k]?.name ?? null, // имена команд есть только в новом формате разбора демки
       score: base[k]?.score ?? null,
       isWinner: k === `team_${winnerSlot}`,
     })),
     players,
     // новый формат разбора демки (maps[1].state === "ready"): cybershoke отдаёт его
     // и там, где старого блока stats нет, — такие карты у нас "basic" по счёту/K/D.
-    duels: compactDuels(Object.values(data.match_more_stats?.maps ?? {})[0]?.stats?.duels?.matrix?.kills),
-    weapons: compactWeapons(Object.values(data.match_more_stats?.maps ?? {})[0]?.stats),
+    duels: compactDuels(demoStats?.duels?.matrix?.kills),
+    weapons: compactWeapons(demoStats),
     statsTier: "basic",
   };
 }

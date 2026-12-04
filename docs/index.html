@@ -1194,6 +1194,10 @@
     { id: "k", label: "K", collapseMobile: true },
     { id: "d", label: "D", collapseMobile: true },
     { id: "kd", label: "K/D", fmt: fmt2, collapseMobile: true },
+    { id: "hsPct", label: "HS%", fmt: fmtWr, collapseMobile: true },
+    { id: "adr", label: "ADR", fmt: fmtAdr, collapseMobile: true },
+    { id: "kast", label: "KAST", fmt: fmtKast, collapseMobile: true },
+    { id: "a", label: "A", fmt: fmtInt, collapseMobile: true },
     { id: "rating", label: "Рейтинг", fmt: fmtRating },
   ];
   // На телефоне Карт/K/D/K-D-ratio прячутся как отдельные колонки, но не
@@ -1215,6 +1219,14 @@
   function fmt2(v) { return v == null ? "—" : v.toFixed(2); }
   function fmtInt(v) { return v == null ? "—" : String(v); }
   function fmtWr(v) { return v == null ? "—" : Math.round(v * 100) + "%"; }
+  // HS% приходит долей (0–1, как WR), ADR — число, KAST — уже проценты (0–100); справочные метрики, на рейтинг не влияют.
+  function fmtAdr(v) { return v == null ? "—" : String(Math.round(v)); }
+  function fmtKast(v) { return v == null ? "—" : Math.round(v) + "%"; }
+  function fmt1(v) { return v == null ? "—" : v.toFixed(1); }
+  // KAST есть не на всех картах (у части разбор демки недоступен): подпись «по N картам», если известен не везде.
+  function kastNote(row) {
+    return row.kast != null && row.kastMaps < row.mapsPlayed ? "по " + row.kastMaps + " из " + mapsCount(row.mapsPlayed) : "";
+  }
   function fmtRating(v) { return v == null ? "—" : String(Math.round(v)); }
   function fmtDiff(v) { return v == null ? "—" : (v > 0 ? "+" : "") + v; }
   // Склонение по правилам русского языка: 1 карта, 2–4 карты, 5–20 карт,
@@ -1849,7 +1861,8 @@
       ? row.mapsPlayed
       : row.mapsPlayed + ' <small>/ ' + state.data.qualification.threshold + "</small>";
 
-    var metaText = metaHtml([mapsCount(row.mapsPlayed), "K " + row.k + " - D " + row.d, "K/D " + fmt2(row.kd)]);
+    var metaText = metaHtml([mapsCount(row.mapsPlayed), "K " + row.k + " - D " + row.d, "K/D " + fmt2(row.kd),
+      "HS " + fmtWr(row.hsPct), "ADR " + fmtAdr(row.adr), "KAST " + fmtKast(row.kast), "A " + fmt1(row.aPerMap)]);
 
     var cells = "";
     cells += playerCellHtml(row, metaText, state.tab === "allTime");
@@ -1857,6 +1870,10 @@
     cells += '<td class="req-collapse">' + row.k + "</td>";
     cells += '<td class="req-collapse">' + row.d + "</td>";
     cells += '<td class="req-collapse">' + fmt2(row.kd) + "</td>";
+    cells += '<td class="req-collapse">' + fmtWr(row.hsPct) + "</td>";
+    cells += '<td class="req-collapse">' + fmtAdr(row.adr) + "</td>";
+    cells += '<td class="req-collapse"' + (kastNote(row) ? ' title="' + escapeHtml(kastNote(row)) + '"' : "") + ">" + fmtKast(row.kast) + "</td>";
+    cells += '<td class="req-collapse" title="' + fmt1(row.aPerMap) + ' за карту">' + fmtInt(row.a) + "</td>";
     if (state.tab === "allTime") cells += '<td class="req-collapse spark-cell">' + sparkSvg(row.steamid64, { w: 96, h: 26 }) + "</td>";
     var ratingHtml = '<span class="rating-cell ' + ratingClass(row) + '">' + fmtRating(row.rating) + "</span>";
     if (state.tab === "allTime" && row.ratingDelta != null) {
@@ -1898,6 +1915,10 @@
       ["Раунды", fmtInt(row.totalRounds)],
       ["K-D (разница)", fmtDiff(row.k - row.d)],
       ["WR", fmtWr(row.winRate) + " (" + row.wins + "-" + row.losses + ")"],
+      ["HS%", fmtWr(row.hsPct)],
+      ["ADR", fmtAdr(row.adr)],
+      ["KAST", fmtKast(row.kast) + (kastNote(row) ? " (" + kastNote(row) + ")" : "")],
+      ["Ассисты", fmtInt(row.a) + " (" + fmt1(row.aPerMap) + " за карту)"],
     ];
     var metricsHtml = metrics.map(function (m) {
       return '<div class="detail-metric"><div class="label">' + m[0] + '</div><div class="value">' + m[1] + "</div></div>";

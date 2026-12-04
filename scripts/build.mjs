@@ -110,6 +110,12 @@ function buildRow(steamid64, registry, mapsForPlayer, threshold, rating) {
     d: agg.d,
     kd: agg.kd,
     kdDiff: agg.k - agg.d,
+    a: agg.a,
+    aPerMap: agg.aPerMap,
+    hsPct: agg.hsPct,
+    adr: agg.adr,
+    kast: agg.kast,
+    kastMaps: agg.kastMaps,
     rating,
     isQualified: agg.mapsPlayed >= threshold,
   };

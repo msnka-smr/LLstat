@@ -32,8 +32,8 @@ export function buildSessionOutput(session, makeRow, nameOf = (_id, fallback) =>
       duels: m.duels ?? null, // матрица дуэлей: только для списка «Карты вечера»
       weapons: m.weapons ?? null, // убийства по оружию: только для вкладки «Оружие»
       url: `https://cybershoke.net/match/${m.lobbyId}`,
-      // Для списка «Карты вечера»: состав и K/D/A по этой карте. Ассисты живут
-      // только здесь — в строки игроков и рейтинги они не попадают.
+      // Для списка «Карты вечера»: состав и K/D/A по этой карте, плюс справочные
+      // HS (попадания в голову), ADR и KAST (null, если нет разбора демки).
       players: m.players.map((p) => ({
         steamid64: p.steamid64,
         name: nameOf(p.steamid64, p.name ?? p.steamid64),
@@ -41,6 +41,9 @@ export function buildSessionOutput(session, makeRow, nameOf = (_id, fallback) =>
         k: p.k,
         d: p.d,
         a: p.a ?? 0,
+        hs: p.hs ?? 0,
+        adr: p.adr ?? null,
+        kast: p.kast ?? null,
       })),
     })),
     players: sortRows(rows, "rating", "desc"),

@@ -100,13 +100,13 @@ test("session output keeps its time range and the full map entries", () => {
   assert.deepEqual(out.maps[0], {
     mapId: "7-0", lobbyId: 7, map: "de_nuke", statsTier: "basic",
     teams: [{ score: 13 }, { score: 7 }], url: "https://cybershoke.net/match/7",
-    players: [{ steamid64: "A", name: "A", team: null, k: 20, d: 10, a: 0 }],
+    players: [{ steamid64: "A", name: "A", team: null, k: 20, d: 10, a: 0, hs: 0, adr: null, kast: null }],
     duels: null,
     weapons: null,
   });
 });
 
-test("map players carry team, K/D/A and the display name; assists stay out of player rows", () => {
+test("map players carry team, K/D/A, HS/ADR/KAST and the display name", () => {
   const withA = { steamid64: "A", name: "nickA", team: "team1", k: 20, d: 10, a: 6, won: true };
   const other = { steamid64: "B", name: "nickB", team: "team2", k: 5, d: 10, a: 1, won: false };
   const out = buildSessionOutput(
@@ -115,13 +115,9 @@ test("map players carry team, K/D/A and the display name; assists stay out of pl
     (id, fallback) => (id === "A" ? "Алекс" : fallback)
   );
   assert.deepEqual(out.maps[0].players, [
-    { steamid64: "A", name: "Алекс", team: "team1", k: 20, d: 10, a: 6 },
-    { steamid64: "B", name: "nickB", team: "team2", k: 5, d: 10, a: 1 },
+    { steamid64: "A", name: "Алекс", team: "team1", k: 20, d: 10, a: 6, hs: 0, adr: null, kast: null },
+    { steamid64: "B", name: "nickB", team: "team2", k: 5, d: 10, a: 1, hs: 0, adr: null, kast: null },
   ]);
-  for (const row of out.players) {
-    assert.equal("a" in row, false, "ассисты не должны попадать в строки игроков/рейтинг");
-    assert.equal("assists" in row, false);
-  }
 });
 
 test("the input sessions array is not mutated", () => {
@@ -142,4 +138,12 @@ test("a map's weapons go to the session map entry and nowhere else", () => {
   const out = buildSessionOutput(sessionOf("S", [mapOf(1, [strong, weak], { weapons })]), makeRow);
   assert.deepEqual(out.maps[0].weapons, weapons);
   for (const row of out.players) assert.equal("weapons" in row, false);
+});
+
+test("map players carry hs, adr and kast (null when missing) for the evening maps list", () => {
+  const withExtras = { steamid64: "A", k: 20, d: 10, a: 3, hs: 8, adr: 81.5, kast: 72, won: true };
+  const out = buildSessionOutput(sessionOf("2026-02-01", [mapOf(7, [withExtras, weak])]), makeRow);
+  const [a, b] = out.maps[0].players;
+  assert.deepEqual([a.hs, a.adr, a.kast], [8, 81.5, 72]);
+  assert.deepEqual([b.hs, b.adr, b.kast], [0, null, null]);
 });
