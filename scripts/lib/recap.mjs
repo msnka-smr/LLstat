@@ -2,8 +2,9 @@
 // рейтингу сессии среди ВСЕХ игроков вечера (квалификация "за всё время" не
 // важна: гость или новичок с лучшим вечером тоже может стать MVP). Рост и
 // просадка — изменение рейтинга "за всё время" за этот вечер, из ratingHistory.
+// Первый вечер игрока в рост/просадку не входит: рейтинг "за всё время" — уровень игрока, и у
+// новичка он сразу прыгает с 1000 к его уровню (на реальных данных +450…+770) — это не рост за вечер.
 export const TOP_N = 3;
-export const START_RATING = 1000; // с него начинается рейтинг "за всё время"
 
 const round2 = (v) => Math.round(v * 100) / 100;
 const byId = (a, b) => String(a.steamid64).localeCompare(String(b.steamid64));
@@ -39,8 +40,9 @@ export function computeRecap(session, ratingHistory) {
     for (const p of players) {
       const arr = ratingHistory.players[p.steamid64];
       if (!arr || arr[idx] == null) continue;
-      // до этого вечера: значение после предыдущей сессии, а для первого вечера игрока — старт
-      const before = idx > 0 && arr[idx - 1] != null ? arr[idx - 1] : START_RATING;
+      // до этого вечера: значение после предыдущей сессии; нет предыдущей (первый вечер игрока) — пропускаем
+      const before = idx > 0 ? arr[idx - 1] : null;
+      if (before == null) continue;
       deltas.push({ steamid64: p.steamid64, delta: arr[idx] - before });
     }
   }

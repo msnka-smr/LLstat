@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { computeRecap, TOP_N, START_RATING } from "../scripts/lib/recap.mjs";
+import { computeRecap, TOP_N } from "../scripts/lib/recap.mjs";
 
 const row = (steamid64, rating, extra = {}) => ({
   steamid64, rating, kd: 1.5, kdDiff: 10, wins: 2, mapsPlayed: 3, isQualified: true, ...extra,
@@ -45,19 +45,20 @@ test("an empty session gives an empty recap", () => {
 });
 
 test("rise and drop come from the change in all-time rating over the session", () => {
-  const h = history(["S1", "S2"], { A: [1030, 1060], B: [1010, 990], C: [null, 1005], D: [1020, 1020] });
+  const h = history(["S1", "S2"], { A: [1030, 1060], B: [1010, 990], C: [null, 1500], D: [1020, 1020] });
   const s = session("S2", [row("A", 700), row("B", 650), row("C", 600), row("D", 550)]);
   const { rise, drop } = computeRecap(s, h);
-  assert.deepEqual(rise, { steamid64: "A", delta: 30 }); // C: +5 (до — старт 1000), A: +30
+  assert.deepEqual(rise, { steamid64: "A", delta: 30 }); // C дебютирует (его +500 не считается), A: +30
   assert.deepEqual(drop, { steamid64: "B", delta: -20 });
 });
 
-test("the first session measures the change from the starting rating", () => {
-  const h = history(["S1", "S2"], { A: [1030, 1040], B: [1010, 1010] });
-  const { rise, drop } = computeRecap(session("S1", [row("A", 700), row("B", 600)]), h);
-  assert.deepEqual(rise, { steamid64: "A", delta: 30 });
-  assert.equal(drop, null);
-  assert.equal(START_RATING, 1000);
+// Рейтинг «за всё время» — уровень игрока: у новичка он сразу прыгает с 1000 к его уровню (на реальных
+// данных +450…+770). Это не «рост за вечер», поэтому на первом вечере игрока rise/drop не считаем.
+test("a player's first evening never counts for rise or drop (debut jump from the starting rating)", () => {
+  const h = history(["S1", "S2"], { A: [1700, 1700], B: [900, 900] });
+  const first = computeRecap(session("S1", [row("A", 700), row("B", 600)]), h);
+  assert.equal(first.rise, null);
+  assert.equal(first.drop, null);
 });
 
 test("rise is null when nobody grew, drop is null when nobody fell", () => {
@@ -74,8 +75,8 @@ test("only players of this session count for rise and drop", () => {
 });
 
 test("equal deltas are ordered by steamid64", () => {
-  const h = history(["S1"], { B: [1020], A: [1020] });
-  const { rise } = computeRecap(session("S1", [row("B", 600), row("A", 600)]), h);
+  const h = history(["S1", "S2"], { B: [1000, 1020], A: [1000, 1020] });
+  const { rise } = computeRecap(session("S2", [row("B", 600), row("A", 600)]), h);
   assert.equal(rise.steamid64, "A");
 });
 
@@ -106,8 +107,8 @@ test("a missing kd stays null instead of becoming NaN", () => {
 });
 
 test("a session player who is absent from the history is skipped", () => {
-  const h = history(["S1"], { A: [1030] });
-  const { rise } = computeRecap(session("S1", [row("A", 700), row("NOHIST", 650)]), h);
+  const h = history(["S1", "S2"], { A: [1000, 1030] });
+  const { rise } = computeRecap(session("S2", [row("A", 700), row("NOHIST", 650)]), h);
   assert.deepEqual(rise, { steamid64: "A", delta: 30 });
 });
 

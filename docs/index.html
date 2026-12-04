@@ -487,8 +487,25 @@
 
   .detail-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
     gap: 10px 18px;
+  }
+  /* Длинное значение (напр. «77% (по 63 из 72 карт)») занимает две колонки и переносится — иначе налезает на соседнюю метрику. */
+  .detail-metric.wide { grid-column: span 2; }
+  .detail-metric .value { overflow-wrap: anywhere; }
+  .few-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-faint);
+    background: var(--bg-row-alt);
+    border: 1px solid var(--border);
+    vertical-align: middle;
+    white-space: nowrap;
   }
   .detail-metric .label {
     font-size: 10px;
@@ -1677,7 +1694,8 @@
 
   // Абсолютные пороги (см. "Информация о рейтинге") — разные для двух вкладок,
   // потому что у них разные шкалы: сессия почти никогда не доходит до 800+,
-  // "за всё время" считается вокруг базы 1000 (шкала 0–5000).
+  // "за всё время" считается вокруг базы 1000 (шкала 0–5000, «уровень игрока» с 2026-12-04;
+  // пороги 2000/1600/1200/850/600 заданы владельцем, лучший постоянный игрок пока ≈1630).
   var SESSION_TIERS = [
     { min: 800, cls: "tier-green" },
     { min: 600, cls: "tier-yellow" },
@@ -1685,11 +1703,11 @@
     { min: -Infinity, cls: "tier-red" },
   ];
   var ALLTIME_TIERS = [
-    { min: 2500, cls: "tier-green" },
-    { min: 2000, cls: "tier-yellow" },
-    { min: 1500, cls: "tier-orange" },
-    { min: 1000, cls: "tier-neutral" },
-    { min: 750, cls: "tier-accent" },
+    { min: 2000, cls: "tier-green" },
+    { min: 1600, cls: "tier-yellow" },
+    { min: 1200, cls: "tier-orange" },
+    { min: 850, cls: "tier-neutral" },
+    { min: 600, cls: "tier-accent" },
     { min: -Infinity, cls: "tier-red" },
   ];
 
@@ -1778,12 +1796,12 @@
   function metaHtml(parts) {
     return parts.map(function (t) { return '<span class="pm-g">' + t + "</span>"; }).join("");
   }
-  function playerCellHtml(row, metaText, linked) {
+  function playerCellHtml(row, metaText, linked, tag) {
     var avatarHtml = row.avatarUrl
       ? '<img class="avatar" src="' + escapeHtml(row.avatarUrl) + '" alt="" loading="lazy">'
       : '<div class="avatar"></div>';
     var inner = avatarHtml + '<span class="player-text">' +
-      '<span class="player-name">' + escapeHtml(row.name) + "</span>" +
+      '<span class="player-name">' + escapeHtml(row.name) + (tag ? ' <span class="few-tag" title="' + escapeHtml(tag.title) + '">' + escapeHtml(tag.text) + "</span>" : "") + "</span>" +
       '<span class="player-meta">' + metaText + "</span>" +
       "</span>";
     if (linked) {
@@ -1865,7 +1883,8 @@
       "HS " + fmtWr(row.hsPct), "ADR " + fmtAdr(row.adr), "KAST " + fmtKast(row.kast), "A " + fmt1(row.aPerMap)]);
 
     var cells = "";
-    cells += playerCellHtml(row, metaText, state.tab === "allTime");
+    var fewTag = isUnqualified ? { text: "мало карт", title: "Меньше " + state.data.qualification.threshold + " карт: рейтинг ещё может заметно измениться" } : null;
+    cells += playerCellHtml(row, metaText, state.tab === "allTime", fewTag);
     cells += '<td class="maps-cell req-collapse">' + mapsCell + "</td>";
     cells += '<td class="req-collapse">' + row.k + "</td>";
     cells += '<td class="req-collapse">' + row.d + "</td>";
@@ -1921,7 +1940,7 @@
       ["Ассисты", fmtInt(row.a) + " (" + fmt1(row.aPerMap) + " за карту)"],
     ];
     var metricsHtml = metrics.map(function (m) {
-      return '<div class="detail-metric"><div class="label">' + m[0] + '</div><div class="value">' + m[1] + "</div></div>";
+      return '<div class="detail-metric' + (String(m[1]).length > 12 ? " wide" : "") + '"><div class="label">' + m[0] + '</div><div class="value">' + m[1] + "</div></div>";
     }).join("");
 
     return '<tr class="detail-row"><td colspan="' + colspan + '">' +
