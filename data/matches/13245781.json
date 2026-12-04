@@ -5,6 +5,7 @@
       "ip": null,
       "port": null
     },
+    "players_reserved": {},
     "id_lobby": 13245781,
     "id_bo": 1,
     "lobby_status": 3,
@@ -168,13 +169,13 @@
           "id_match": 12910076,
           "id_bo": 1,
           "state": "ready",
-          "version": 1,
+          "version": 11,
           "stats": {
-            "version": 1,
+            "version": 11,
             "id_match": 12910076,
             "id_lobby": 13245781,
             "id_bo": 1,
-            "unixtime_build": 1793211197,
+            "unixtime_build": 1796384855,
             "map": {
               "name": "de_anubis",
               "radar": {
@@ -188,6 +189,7 @@
             "teams": {
               "winner": "team_2",
               "mapping": "result",
+              "surrender": false,
               "team_2": {
                 "place": 2,
                 "demo_team": "team1",
@@ -1687,7 +1689,9 @@
                   "hs_kills": 7,
                   "hs_pc": 21,
                   "kast": 96,
+                  "rws": 14.55,
                   "impact": 2.81,
+                  "swing": 9.94,
                   "mvp": 5,
                   "os": 5,
                   "ns": 1,
@@ -1720,6 +1724,7 @@
                   "head_acc_pc": 15,
                   "spray_pc": 35,
                   "spray_ctrl_pc": 69,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 76,
                   "crosshair_deg": 2.65,
                   "ttd_ms": 208,
@@ -1747,6 +1752,8 @@
                   "total_damage": 3506,
                   "utility_damage": 61,
                   "rounds_survived": 11,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 20.2,
                   "killer_zone": "OutsideLong (12%)",
                   "equip_value": 4122,
@@ -1768,6 +1775,12 @@
                   "util_damage_taken": 168,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 13,
                   "flashes_landed": 1,
                   "enemies_flashed": 1,
@@ -1845,7 +1858,9 @@
                   "hs_kills": 12,
                   "hs_pc": 40,
                   "kast": 78,
+                  "rws": 18.04,
                   "impact": 2.48,
+                  "swing": 9.28,
                   "mvp": 6,
                   "os": 3,
                   "ns": 0,
@@ -1878,6 +1893,7 @@
                   "head_acc_pc": 18,
                   "spray_pc": 20,
                   "spray_ctrl_pc": 40,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 72,
                   "crosshair_deg": 2.81,
                   "ttd_ms": 218,
@@ -1905,6 +1921,8 @@
                   "total_damage": 3004,
                   "utility_damage": 317,
                   "rounds_survived": 5,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 16.5,
                   "killer_zone": "BombsiteA (17%)",
                   "equip_value": 3643,
@@ -1926,6 +1944,12 @@
                   "util_damage_taken": 97,
                   "util_team_damage": 15,
                   "util_team_damage_taken": 9,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 69,
                   "flashes_landed": 1,
                   "enemies_flashed": 1,
@@ -2003,7 +2027,9 @@
                   "hs_kills": 7,
                   "hs_pc": 37,
                   "kast": 74,
+                  "rws": 15.88,
                   "impact": 1.51,
+                  "swing": 2.55,
                   "mvp": 3,
                   "os": 4,
                   "ns": 0,
@@ -2036,6 +2062,7 @@
                   "head_acc_pc": 11,
                   "spray_pc": 22,
                   "spray_ctrl_pc": 44,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 75,
                   "crosshair_deg": 3.49,
                   "ttd_ms": 222,
@@ -2063,6 +2090,8 @@
                   "total_damage": 2270,
                   "utility_damage": 97,
                   "rounds_survived": 8,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 17,
                   "killer_zone": "Canal (21%)",
                   "equip_value": 3435,
@@ -2084,6 +2113,12 @@
                   "util_damage_taken": 128,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 21,
                   "flashes_landed": 6,
                   "enemies_flashed": 8,
@@ -2161,7 +2196,9 @@
                   "hs_kills": 4,
                   "hs_pc": 27,
                   "kast": 83,
+                  "rws": 9.16,
                   "impact": 1.05,
+                  "swing": 4.32,
                   "mvp": 2,
                   "os": 1,
                   "ns": 0,
@@ -2194,6 +2231,7 @@
                   "head_acc_pc": 13,
                   "spray_pc": 18,
                   "spray_ctrl_pc": 39,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 81,
                   "crosshair_deg": 4.81,
                   "ttd_ms": 257,
@@ -2221,6 +2259,8 @@
                   "total_damage": 1436,
                   "utility_damage": 198,
                   "rounds_survived": 9,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 16.4,
                   "killer_zone": "OutsideLong (20%)",
                   "equip_value": 3633,
@@ -2242,6 +2282,12 @@
                   "util_damage_taken": 161,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 43,
                   "flashes_landed": 2,
                   "enemies_flashed": 2,
@@ -2319,7 +2365,9 @@
                   "hs_kills": 5,
                   "hs_pc": 31,
                   "kast": 57,
+                  "rws": 7.75,
                   "impact": 1.14,
+                  "swing": -3.18,
                   "mvp": 2,
                   "os": 3,
                   "ns": 0,
@@ -2352,6 +2400,7 @@
                   "head_acc_pc": 11,
                   "spray_pc": 29,
                   "spray_ctrl_pc": 49,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 74,
                   "crosshair_deg": 2.81,
                   "ttd_ms": 214,
@@ -2379,6 +2428,8 @@
                   "total_damage": 1707,
                   "utility_damage": 86,
                   "rounds_survived": 5,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 19.8,
                   "killer_zone": "OutsideLong (20%)",
                   "equip_value": 3772,
@@ -2400,6 +2451,12 @@
                   "util_damage_taken": 37,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 2,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 19,
                   "flashes_landed": 3,
                   "enemies_flashed": 5,
@@ -2477,7 +2534,9 @@
                   "hs_kills": 0,
                   "hs_pc": 0,
                   "kast": 65,
+                  "rws": 7.44,
                   "impact": 0.89,
+                  "swing": -2.52,
                   "mvp": 0,
                   "os": 0,
                   "ns": 0,
@@ -2510,6 +2569,7 @@
                   "head_acc_pc": 4,
                   "spray_pc": 19,
                   "spray_ctrl_pc": 42,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 54,
                   "crosshair_deg": 5.18,
                   "ttd_ms": 222,
@@ -2537,6 +2597,8 @@
                   "total_damage": 1890,
                   "utility_damage": 223,
                   "rounds_survived": 5,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 20.7,
                   "killer_zone": "Bridge (15%)",
                   "equip_value": 4157,
@@ -2558,6 +2620,12 @@
                   "util_damage_taken": 107,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 48,
                   "flashes_landed": 3,
                   "enemies_flashed": 6,
@@ -2635,7 +2703,9 @@
                   "hs_kills": 6,
                   "hs_pc": 60,
                   "kast": 78,
+                  "rws": 7.6,
                   "impact": 0.61,
+                  "swing": -4.65,
                   "mvp": 0,
                   "os": 2,
                   "ns": 0,
@@ -2668,6 +2738,7 @@
                   "head_acc_pc": 13,
                   "spray_pc": 18,
                   "spray_ctrl_pc": 38,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 82,
                   "crosshair_deg": 2.4,
                   "ttd_ms": 250,
@@ -2695,6 +2766,8 @@
                   "total_damage": 1326,
                   "utility_damage": 2,
                   "rounds_survived": 7,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 23.1,
                   "killer_zone": "BombsiteB (30%)",
                   "equip_value": 3350,
@@ -2716,6 +2789,12 @@
                   "util_damage_taken": 84,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 0,
                   "flashes_landed": 1,
                   "enemies_flashed": 1,
@@ -2793,7 +2872,9 @@
                   "hs_kills": 10,
                   "hs_pc": 77,
                   "kast": 48,
+                  "rws": 9.32,
                   "impact": 0.83,
+                  "swing": -4.64,
                   "mvp": 3,
                   "os": 5,
                   "ns": 0,
@@ -2826,6 +2907,7 @@
                   "head_acc_pc": 35,
                   "spray_pc": 20,
                   "spray_ctrl_pc": 54,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 78,
                   "crosshair_deg": 2.34,
                   "ttd_ms": 367,
@@ -2853,6 +2935,8 @@
                   "total_damage": 1162,
                   "utility_damage": 4,
                   "rounds_survived": 7,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 20.1,
                   "killer_zone": "BombsiteB (31%)",
                   "equip_value": 3065,
@@ -2874,6 +2958,12 @@
                   "util_damage_taken": 170,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 1,
                   "flashes_landed": 5,
                   "enemies_flashed": 7,
@@ -2951,7 +3041,9 @@
                   "hs_kills": 3,
                   "hs_pc": 43,
                   "kast": 57,
+                  "rws": 7.43,
                   "impact": 0.35,
+                  "swing": -5.79,
                   "mvp": 1,
                   "os": 1,
                   "ns": 0,
@@ -2984,6 +3076,7 @@
                   "head_acc_pc": 23,
                   "spray_pc": 13,
                   "spray_ctrl_pc": 35,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 64,
                   "crosshair_deg": 3.44,
                   "ttd_ms": 228,
@@ -3011,6 +3104,8 @@
                   "total_damage": 1176,
                   "utility_damage": 6,
                   "rounds_survived": 3,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 14.6,
                   "killer_zone": "BombsiteB (57%)",
                   "equip_value": 3257,
@@ -3032,6 +3127,12 @@
                   "util_damage_taken": 109,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 42,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 1,
                   "flashes_landed": 1,
                   "enemies_flashed": 2,
@@ -3109,7 +3210,9 @@
                   "hs_kills": 5,
                   "hs_pc": 83,
                   "kast": 43,
+                  "rws": 2.82,
                   "impact": 0.16,
+                  "swing": -5.3,
                   "mvp": 1,
                   "os": 2,
                   "ns": 0,
@@ -3142,6 +3245,7 @@
                   "head_acc_pc": 25,
                   "spray_pc": 14,
                   "spray_ctrl_pc": 48,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 88,
                   "crosshair_deg": 2,
                   "ttd_ms": 294,
@@ -3169,6 +3273,8 @@
                   "total_damage": 833,
                   "utility_damage": 85,
                   "rounds_survived": 6,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 22.1,
                   "killer_zone": "BombsiteB (33%)",
                   "equip_value": 3896,
@@ -3190,6 +3296,12 @@
                   "util_damage_taken": 13,
                   "util_team_damage": 51,
                   "util_team_damage_taken": 13,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 18,
                   "flashes_landed": 3,
                   "enemies_flashed": 4,
@@ -3243,6 +3355,7 @@
                   "zeus_kills": 0
                 }
               ],
+              "sides": null,
               "tabs": [
                 {
                   "key": "overview",
@@ -3319,6 +3432,12 @@
                       "type_sort": "descending",
                       "desc": "{{MSTAT-KAST-DESC}}"
                     },
+                    "rws": {
+                      "name": "{{MSTAT-RWS}}",
+                      "type": "float2",
+                      "type_sort": "descending",
+                      "desc": "{{MSTAT-RWS-DESC}}"
+                    },
                     "impact": {
                       "name": "{{MSTAT-IMPACT}}",
                       "type": "float2",
@@ -3345,8 +3464,9 @@
                     "9": "hs_kills",
                     "10": "hs_pc",
                     "11": "kast",
-                    "12": "impact",
-                    "13": "mvp"
+                    "12": "rws",
+                    "13": "impact",
+                    "14": "mvp"
                   }
                 },
                 {
@@ -3687,6 +3807,12 @@
                       "type_sort": "descending",
                       "desc": "{{MSTAT-SPRAY-CTRL-DESC}}"
                     },
+                    "spotted_acc_pc": {
+                      "name": "{{MSTAT-SPOTTED-ACC}}",
+                      "type": "pc",
+                      "type_sort": "descending",
+                      "desc": "{{MSTAT-SPOTTED-ACC-DESC}}"
+                    },
                     "counter_strafe_pc": {
                       "name": "{{MSTAT-COUNTER-STRAFE}}",
                       "type": "pc",
@@ -3739,13 +3865,14 @@
                     "5": "hs_pc",
                     "6": "spray_pc",
                     "7": "spray_ctrl_pc",
-                    "8": "counter_strafe_pc",
-                    "9": "crosshair_deg",
-                    "10": "ttd_ms",
-                    "11": "ttk_ms",
-                    "12": "shots_fired",
-                    "13": "hits",
-                    "14": "damage_per_shot"
+                    "8": "spotted_acc_pc",
+                    "9": "counter_strafe_pc",
+                    "10": "crosshair_deg",
+                    "11": "ttd_ms",
+                    "12": "ttk_ms",
+                    "13": "shots_fired",
+                    "14": "hits",
+                    "15": "damage_per_shot"
                   }
                 },
                 {
@@ -3949,6 +4076,18 @@
                       "type_sort": "descending",
                       "desc": "{{MSTAT-ROUNDS-SURVIVED-DESC}}"
                     },
+                    "rounds_won": {
+                      "name": "{{MSTAT-ROUNDS-WON}}",
+                      "type": "int",
+                      "type_sort": "descending",
+                      "desc": "{{MSTAT-ROUNDS-WON-DESC}}"
+                    },
+                    "deaths_from_players": {
+                      "name": "{{MSTAT-DEATHS-FROM-PLAYERS}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-DEATHS-FROM-PLAYERS-DESC}}"
+                    },
                     "avg_kill_distance": {
                       "name": "{{MSTAT-AVG-KILL-DISTANCE}}",
                       "type": "m",
@@ -3968,8 +4107,10 @@
                     "2": "total_damage",
                     "3": "utility_damage",
                     "4": "rounds_survived",
-                    "5": "avg_kill_distance",
-                    "6": "killer_zone"
+                    "5": "rounds_won",
+                    "6": "deaths_from_players",
+                    "7": "avg_kill_distance",
+                    "8": "killer_zone"
                   }
                 },
                 {
@@ -4126,6 +4267,42 @@
                       "type_sort": "ascending",
                       "desc": "{{MSTAT-UTIL-TEAM-DAMAGE-TAKEN-DESC}}"
                     },
+                    "fire_hits": {
+                      "name": "{{MSTAT-FIRE-HITS}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-FIRE-HITS-DESC}}"
+                    },
+                    "fire_hits_team": {
+                      "name": "{{MSTAT-FIRE-HITS-TEAM}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-FIRE-HITS-TEAM-DESC}}"
+                    },
+                    "fire_hits_self": {
+                      "name": "{{MSTAT-FIRE-HITS-SELF}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-FIRE-HITS-SELF-DESC}}"
+                    },
+                    "he_hits": {
+                      "name": "{{MSTAT-HE-HITS}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-HE-HITS-DESC}}"
+                    },
+                    "he_hits_team": {
+                      "name": "{{MSTAT-HE-HITS-TEAM}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-HE-HITS-TEAM-DESC}}"
+                    },
+                    "he_hits_self": {
+                      "name": "{{MSTAT-HE-HITS-SELF}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-HE-HITS-SELF-DESC}}"
+                    },
                     "util_rating": {
                       "name": "{{MSTAT-UTIL-RATING}}",
                       "type": "int",
@@ -4151,7 +4328,13 @@
                     "14": "util_damage_taken",
                     "15": "util_team_damage",
                     "16": "util_team_damage_taken",
-                    "17": "util_rating"
+                    "17": "fire_hits",
+                    "18": "fire_hits_team",
+                    "19": "fire_hits_self",
+                    "20": "he_hits",
+                    "21": "he_hits_team",
+                    "22": "he_hits_self",
+                    "23": "util_rating"
                   }
                 },
                 {
@@ -4654,6 +4837,56 @@
               ]
             },
             "rounds": {
+              "players_keys": [
+                "rating",
+                "k",
+                "d",
+                "a",
+                "adr",
+                "kast",
+                "hs_pc",
+                "influence",
+                "ttk_ms",
+                "ttd_ms",
+                "accuracy_pc",
+                "first_shot_pc",
+                "head_acc_pc",
+                "spray_ctrl_pc",
+                "counter_strafe_pc",
+                "flash_assists",
+                "enemies_flashed",
+                "blind_time",
+                "he_damage",
+                "thrown",
+                "util_success_rate_pc",
+                "fk",
+                "fd",
+                "entry_diff",
+                "attempts",
+                "attempt_rate_pc",
+                "success_rate_pc",
+                "trade_kills",
+                "traded_deaths",
+                "traded_entry_kills",
+                "traded_entry_deaths",
+                "trade_attempts_pc",
+                "trade_success_pc",
+                "v5",
+                "v4",
+                "v3",
+                "v2",
+                "v1",
+                "clutch_situations",
+                "clutch_rate_pc",
+                "mk_rounds",
+                "mk_rate_pc",
+                "k5",
+                "k4",
+                "k3",
+                "k2",
+                "swing",
+                "impact"
+              ],
               "timeline": [
                 {
                   "round": 1,
@@ -4895,7 +5128,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 2,
@@ -5048,7 +5282,8 @@
                       "context": []
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 3,
@@ -5258,7 +5493,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 4,
@@ -5494,6 +5730,7 @@
                   "bomb_attempts": [
                     {
                       "tick": 30300,
+                      "time": "00:07:53",
                       "kind": "plantAbort",
                       "name": "{{MSTAT-BOMB-PLANT-ABORT}}",
                       "player": {
@@ -5508,6 +5745,7 @@
                     },
                     {
                       "tick": 34145,
+                      "time": "00:08:53",
                       "kind": "plantAbort",
                       "name": "{{MSTAT-BOMB-PLANT-ABORT}}",
                       "player": {
@@ -5520,7 +5758,8 @@
                       },
                       "kit": false
                     }
-                  ]
+                  ],
+                  "players": null
                 },
                 {
                   "round": 5,
@@ -5730,7 +5969,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 6,
@@ -5911,6 +6151,7 @@
                   "bomb_attempts": [
                     {
                       "tick": 45973,
+                      "time": "00:11:58",
                       "kind": "defuseBegin",
                       "name": "{{MSTAT-BOMB-DEFUSE-BEGIN}}",
                       "player": {
@@ -5923,7 +6164,8 @@
                       },
                       "kit": false
                     }
-                  ]
+                  ],
+                  "players": null
                 },
                 {
                   "round": 7,
@@ -6162,6 +6404,7 @@
                   "bomb_attempts": [
                     {
                       "tick": 52725,
+                      "time": "00:13:43",
                       "kind": "defuseBegin",
                       "name": "{{MSTAT-BOMB-DEFUSE-BEGIN}}",
                       "player": {
@@ -6174,7 +6417,8 @@
                       },
                       "kit": false
                     }
-                  ]
+                  ],
+                  "players": null
                 },
                 {
                   "round": 8,
@@ -6383,7 +6627,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 9,
@@ -6562,7 +6807,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 10,
@@ -6719,7 +6965,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 11,
@@ -6931,7 +7178,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 12,
@@ -7166,7 +7414,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 13,
@@ -7353,7 +7602,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 14,
@@ -7617,7 +7867,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 15,
@@ -7800,7 +8051,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 16,
@@ -8015,6 +8267,7 @@
                   "bomb_attempts": [
                     {
                       "tick": 111441,
+                      "time": "00:29:01",
                       "kind": "defuseBegin",
                       "name": "{{MSTAT-BOMB-DEFUSE-BEGIN}}",
                       "player": {
@@ -8027,7 +8280,8 @@
                       },
                       "kit": true
                     }
-                  ]
+                  ],
+                  "players": null
                 },
                 {
                   "round": 17,
@@ -8261,7 +8515,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 18,
@@ -8470,7 +8725,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 19,
@@ -8684,7 +8940,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 20,
@@ -8918,7 +9175,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 21,
@@ -9124,7 +9382,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 22,
@@ -9337,6 +9596,7 @@
                   "bomb_attempts": [
                     {
                       "tick": 145893,
+                      "time": "00:37:59",
                       "kind": "defuseBegin",
                       "name": "{{MSTAT-BOMB-DEFUSE-BEGIN}}",
                       "player": {
@@ -9349,7 +9609,8 @@
                       },
                       "kit": false
                     }
-                  ]
+                  ],
+                  "players": null
                 },
                 {
                   "round": 23,
@@ -9562,7 +9823,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 }
               ],
               "economy": {
@@ -14471,6 +14733,7 @@
                   }
                 }
               },
+              "sides": null,
               "h2h": {
                 "list": [
                   {
@@ -15671,7 +15934,9 @@
                   "name": "sajyyee",
                   "avatar": "https://avatars.steamstatic.com/8b8123d38d30034c7049b8d84f5b8cfc9bb9863f_full.jpg",
                   "team": "team_2",
-                  "is_bot": false
+                  "is_bot": false,
+                  "rank": 5,
+                  "xp": 12202
                 },
                 "mvp_rating": 2.25,
                 "mvp_kd": 2.75,
@@ -25138,12 +25403,12 @@
           "Glock-18"
         ],
         "place": "Bridge",
-        "duration_seconds": 15.5
+        "duration_seconds": 17.3
       },
-      "url": "https://cdn-de-1.cybershoke.net/highlights/2026-10/auto-m12910076-1793211327/matchid_27022_12910076_76561199852434358.mp4",
-      "thumbnail_url": "https://cdn-de-1.cybershoke.net/highlights/2026-10/auto-m12910076-1793211327/matchid_27022_12910076_76561199852434358.jpg",
+      "url": "https://cdn-highlights-1.cybershoke.net/highlights/2026-11/auto-r12910076-1794867302/matchid_27022_12910076_76561199852434358.mp4",
+      "thumbnail_url": "https://cdn-highlights-1.cybershoke.net/highlights/2026-11/auto-r12910076-1794867302/matchid_27022_12910076_76561199852434358.jpg",
       "variants": {
-        "9:16": "https://cdn-de-1.cybershoke.net/highlights/2026-10/auto-m12910076-1793211327/matchid_27022_12910076_76561199852434358.9x16.mp4"
+        "9:16": "https://cdn-highlights-1.cybershoke.net/highlights/2026-11/auto-r12910076-1794867302/matchid_27022_12910076_76561199852434358.9x16.mp4"
       },
       "unixtime_ready": 1793218275
     },
@@ -25172,12 +25437,12 @@
             "Glock-18"
           ],
           "place": "Bridge",
-          "duration_seconds": 15.5
+          "duration_seconds": 17.3
         },
-        "url": "https://cdn-de-1.cybershoke.net/highlights/2026-10/auto-m12910076-1793211327/matchid_27022_12910076_76561199852434358.mp4",
-        "thumbnail_url": "https://cdn-de-1.cybershoke.net/highlights/2026-10/auto-m12910076-1793211327/matchid_27022_12910076_76561199852434358.jpg",
+        "url": "https://cdn-highlights-1.cybershoke.net/highlights/2026-11/auto-r12910076-1794867302/matchid_27022_12910076_76561199852434358.mp4",
+        "thumbnail_url": "https://cdn-highlights-1.cybershoke.net/highlights/2026-11/auto-r12910076-1794867302/matchid_27022_12910076_76561199852434358.jpg",
         "variants": {
-          "9:16": "https://cdn-de-1.cybershoke.net/highlights/2026-10/auto-m12910076-1793211327/matchid_27022_12910076_76561199852434358.9x16.mp4"
+          "9:16": "https://cdn-highlights-1.cybershoke.net/highlights/2026-11/auto-r12910076-1794867302/matchid_27022_12910076_76561199852434358.9x16.mp4"
         },
         "unixtime_ready": 1793218275
       }
@@ -25206,46 +25471,46 @@
         "name": "AlexMax",
         "pings": {
           "0": 108,
-          "1": 14,
-          "2": 35,
+          "1": 13,
+          "2": 29,
           "3": 60,
-          "4": 53,
-          "5": 16,
-          "6": 67,
-          "7": 67,
-          "8": 52,
-          "9": 53,
-          "10": 39,
+          "4": 71,
+          "5": 13,
+          "6": 56,
+          "7": 70,
+          "8": 55,
+          "9": 57,
+          "10": 41,
           "11": 67,
           "13": 96,
-          "15": 70,
-          "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
-          "23": 25,
+          "15": 79,
+          "16": 36,
+          "17": 59,
+          "18": 137,
+          "19": 218,
+          "20": 160,
+          "21": 153,
+          "23": 32,
           "24": 105,
-          "25": 94,
-          "26": 226,
-          "27": 225,
-          "28": 60,
+          "25": 103,
+          "26": 255,
+          "27": 248,
+          "28": 65,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
-          "34": 234,
-          "35": 174,
-          "36": 49,
-          "37": 88,
-          "38": 14,
-          "39": 130,
-          "40": 141,
-          "41": 133,
-          "42": 49,
-          "43": 27,
-          "44": 83
+          "30": 255,
+          "31": 153,
+          "33": 139,
+          "34": 255,
+          "35": 255,
+          "36": 53,
+          "37": 96,
+          "38": 18,
+          "39": 133,
+          "40": 73,
+          "41": 60,
+          "42": 45,
+          "43": 33,
+          "44": 159
         },
         "avatar": "https://avatars.steamstatic.com/100099c2b1e93769d704845e20e7e2f40b8fd108_full.jpg",
         "faceit_skill_level": 4,
@@ -25282,7 +25547,9 @@
             "kills": 13,
             "deaths": 18,
             "assists": 6,
-            "headshots": 0
+            "headshots": 0,
+            "kd": 0.72,
+            "adr": 82.2
           },
           "bo": {
             "1": {
@@ -25290,10 +25557,31 @@
                 "kills": 13,
                 "deaths": 18,
                 "assists": 6,
-                "headshots": 0
+                "headshots": 0,
+                "kd": 0.72,
+                "adr": 82.2
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "AlexMax",
+          "verified": false,
+          "vip_group": "LITE",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 285,
+          "awards": [
+            {
+              "id": "chicken_owner",
+              "tier": 1
+            }
+          ],
+          "showcase": [],
+          "registered": 1780952400,
+          "pet": true,
+          "server": null
         }
       },
       "76561198129162397": {
@@ -25301,46 +25589,46 @@
         "name": "sajyyee",
         "pings": {
           "0": 108,
-          "1": 14,
-          "2": 35,
+          "1": 13,
+          "2": 29,
           "3": 60,
-          "4": 53,
-          "5": 16,
-          "6": 67,
-          "7": 67,
-          "8": 52,
-          "9": 53,
-          "10": 39,
+          "4": 71,
+          "5": 13,
+          "6": 56,
+          "7": 70,
+          "8": 55,
+          "9": 57,
+          "10": 41,
           "11": 67,
           "13": 96,
-          "15": 70,
-          "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
-          "23": 25,
+          "15": 79,
+          "16": 36,
+          "17": 59,
+          "18": 137,
+          "19": 218,
+          "20": 160,
+          "21": 153,
+          "23": 32,
           "24": 105,
-          "25": 94,
-          "26": 226,
-          "27": 225,
-          "28": 60,
+          "25": 103,
+          "26": 255,
+          "27": 248,
+          "28": 65,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
-          "34": 234,
-          "35": 174,
-          "36": 49,
-          "37": 88,
-          "38": 14,
-          "39": 130,
-          "40": 141,
-          "41": 133,
-          "42": 49,
-          "43": 27,
-          "44": 83
+          "30": 255,
+          "31": 153,
+          "33": 139,
+          "34": 255,
+          "35": 255,
+          "36": 53,
+          "37": 96,
+          "38": 18,
+          "39": 133,
+          "40": 73,
+          "41": 60,
+          "42": 45,
+          "43": 33,
+          "44": 159
         },
         "avatar": "https://avatars.steamstatic.com/8b8123d38d30034c7049b8d84f5b8cfc9bb9863f_full.jpg",
         "faceit_skill_level": 5,
@@ -25376,7 +25664,9 @@
             "kills": 33,
             "deaths": 12,
             "assists": 9,
-            "headshots": 7
+            "headshots": 7,
+            "kd": 2.75,
+            "adr": 152.4
           },
           "bo": {
             "1": {
@@ -25384,10 +25674,44 @@
                 "kills": 33,
                 "deaths": 12,
                 "assists": 9,
-                "headshots": 7
+                "headshots": 7,
+                "kd": 2.75,
+                "adr": 152.4
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "sajyyee",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 5,
+          "xp": 12202,
+          "awards": [
+            {
+              "id": "chicken_owner",
+              "tier": 1
+            },
+            {
+              "id": "extension",
+              "tier": 1
+            },
+            {
+              "id": "tenure",
+              "tier": 4,
+              "value": 46,
+              "progress": [
+                10,
+                12
+              ]
+            }
+          ],
+          "showcase": [],
+          "registered": 1674334800,
+          "pet": true,
+          "server": null
         }
       },
       "76561198007494757": {
@@ -25395,46 +25719,46 @@
         "name": "Ooops",
         "pings": {
           "0": 108,
-          "1": 14,
-          "2": 35,
+          "1": 13,
+          "2": 29,
           "3": 60,
-          "4": 53,
-          "5": 16,
-          "6": 67,
-          "7": 67,
-          "8": 52,
-          "9": 53,
-          "10": 39,
+          "4": 71,
+          "5": 13,
+          "6": 56,
+          "7": 70,
+          "8": 55,
+          "9": 57,
+          "10": 41,
           "11": 67,
           "13": 96,
-          "15": 70,
-          "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
-          "23": 25,
+          "15": 79,
+          "16": 36,
+          "17": 59,
+          "18": 137,
+          "19": 218,
+          "20": 160,
+          "21": 153,
+          "23": 32,
           "24": 105,
-          "25": 94,
-          "26": 226,
-          "27": 225,
-          "28": 60,
+          "25": 103,
+          "26": 255,
+          "27": 248,
+          "28": 65,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
-          "34": 234,
-          "35": 174,
-          "36": 49,
-          "37": 88,
-          "38": 14,
-          "39": 130,
-          "40": 141,
-          "41": 133,
-          "42": 49,
-          "43": 27,
-          "44": 83
+          "30": 255,
+          "31": 153,
+          "33": 139,
+          "34": 255,
+          "35": 255,
+          "36": 53,
+          "37": 96,
+          "38": 18,
+          "39": 133,
+          "40": 73,
+          "41": 60,
+          "42": 45,
+          "43": 33,
+          "44": 159
         },
         "avatar": "https://avatars.steamstatic.com/b26d79a8a530a0381fa9f36fcb0cad71cf6738ab_full.jpg",
         "faceit_skill_level": 0,
@@ -25470,7 +25794,9 @@
             "kills": 13,
             "deaths": 16,
             "assists": 2,
-            "headshots": 10
+            "headshots": 10,
+            "kd": 0.81,
+            "adr": 50.5
           },
           "bo": {
             "1": {
@@ -25478,10 +25804,26 @@
                 "kills": 13,
                 "deaths": 16,
                 "assists": 2,
-                "headshots": 10
+                "headshots": 10,
+                "kd": 0.81,
+                "adr": 50.5
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 0,
+          "awards": [],
+          "showcase": [],
+          "registered": 1784581200,
+          "pet": false,
+          "server": null
         }
       },
       "76561198014367879": {
@@ -25489,46 +25831,46 @@
         "name": "Player",
         "pings": {
           "0": 108,
-          "1": 14,
-          "2": 35,
+          "1": 13,
+          "2": 29,
           "3": 60,
-          "4": 53,
-          "5": 16,
-          "6": 67,
-          "7": 67,
-          "8": 52,
-          "9": 53,
-          "10": 39,
+          "4": 71,
+          "5": 13,
+          "6": 56,
+          "7": 70,
+          "8": 55,
+          "9": 57,
+          "10": 41,
           "11": 67,
           "13": 96,
-          "15": 70,
-          "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
-          "23": 25,
+          "15": 79,
+          "16": 36,
+          "17": 59,
+          "18": 137,
+          "19": 218,
+          "20": 160,
+          "21": 153,
+          "23": 32,
           "24": 105,
-          "25": 94,
-          "26": 226,
-          "27": 225,
-          "28": 60,
+          "25": 103,
+          "26": 255,
+          "27": 248,
+          "28": 65,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
-          "34": 234,
-          "35": 174,
-          "36": 49,
-          "37": 88,
-          "38": 14,
-          "39": 130,
-          "40": 141,
-          "41": 133,
-          "42": 49,
-          "43": 27,
-          "44": 83
+          "30": 255,
+          "31": 153,
+          "33": 139,
+          "34": 255,
+          "35": 255,
+          "36": 53,
+          "37": 96,
+          "38": 18,
+          "39": 133,
+          "40": 73,
+          "41": 60,
+          "42": 45,
+          "43": 33,
+          "44": 159
         },
         "avatar": "https://avatars.steamstatic.com/891fadfd3613da77999db6a383c7c86e3be7549a_full.jpg",
         "faceit_skill_level": 4,
@@ -25565,7 +25907,9 @@
             "kills": 30,
             "deaths": 18,
             "assists": 6,
-            "headshots": 12
+            "headshots": 12,
+            "kd": 1.67,
+            "adr": 130.6
           },
           "bo": {
             "1": {
@@ -25573,10 +25917,31 @@
                 "kills": 30,
                 "deaths": 18,
                 "assists": 6,
-                "headshots": 12
+                "headshots": 12,
+                "kd": 1.67,
+                "adr": 130.6
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 74,
+          "awards": [
+            {
+              "id": "ace",
+              "tier": 1
+            }
+          ],
+          "showcase": [],
+          "registered": 1780952400,
+          "pet": false,
+          "server": null
         }
       },
       "76561198017244485": {
@@ -25584,46 +25949,46 @@
         "name": "moloko",
         "pings": {
           "0": 108,
-          "1": 14,
-          "2": 35,
+          "1": 13,
+          "2": 29,
           "3": 60,
-          "4": 53,
-          "5": 16,
-          "6": 67,
-          "7": 67,
-          "8": 52,
-          "9": 53,
-          "10": 39,
+          "4": 71,
+          "5": 13,
+          "6": 56,
+          "7": 70,
+          "8": 55,
+          "9": 57,
+          "10": 41,
           "11": 67,
           "13": 96,
-          "15": 70,
-          "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
-          "23": 25,
+          "15": 79,
+          "16": 36,
+          "17": 59,
+          "18": 137,
+          "19": 218,
+          "20": 160,
+          "21": 153,
+          "23": 32,
           "24": 105,
-          "25": 94,
-          "26": 226,
-          "27": 225,
-          "28": 60,
+          "25": 103,
+          "26": 255,
+          "27": 248,
+          "28": 65,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
-          "34": 234,
-          "35": 174,
-          "36": 49,
-          "37": 88,
-          "38": 14,
-          "39": 130,
-          "40": 141,
-          "41": 133,
-          "42": 49,
-          "43": 27,
-          "44": 83
+          "30": 255,
+          "31": 153,
+          "33": 139,
+          "34": 255,
+          "35": 255,
+          "36": 53,
+          "37": 96,
+          "38": 18,
+          "39": 133,
+          "40": 73,
+          "41": 60,
+          "42": 45,
+          "43": 33,
+          "44": 159
         },
         "avatar": "https://avatars.steamstatic.com/7439fbe789b12830670240f4aa2694e39dcddccf_full.jpg",
         "faceit_skill_level": 0,
@@ -25659,7 +26024,9 @@
             "kills": 10,
             "deaths": 16,
             "assists": 5,
-            "headshots": 6
+            "headshots": 6,
+            "kd": 0.63,
+            "adr": 57.7
           },
           "bo": {
             "1": {
@@ -25667,10 +26034,26 @@
                 "kills": 10,
                 "deaths": 16,
                 "assists": 5,
-                "headshots": 6
+                "headshots": 6,
+                "kd": 0.63,
+                "adr": 57.7
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 367,
+          "awards": [],
+          "showcase": [],
+          "registered": 1780952400,
+          "pet": false,
+          "server": null
         }
       },
       "76561198064889555": {
@@ -25678,46 +26061,46 @@
         "name": "msn",
         "pings": {
           "0": 108,
-          "1": 14,
-          "2": 35,
+          "1": 13,
+          "2": 29,
           "3": 60,
-          "4": 53,
-          "5": 16,
-          "6": 67,
-          "7": 67,
-          "8": 52,
-          "9": 53,
-          "10": 39,
+          "4": 71,
+          "5": 13,
+          "6": 56,
+          "7": 70,
+          "8": 55,
+          "9": 57,
+          "10": 41,
           "11": 67,
           "13": 96,
-          "15": 70,
-          "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
-          "23": 25,
+          "15": 79,
+          "16": 36,
+          "17": 59,
+          "18": 137,
+          "19": 218,
+          "20": 160,
+          "21": 153,
+          "23": 32,
           "24": 105,
-          "25": 94,
-          "26": 226,
-          "27": 225,
-          "28": 60,
+          "25": 103,
+          "26": 255,
+          "27": 248,
+          "28": 65,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
-          "34": 234,
-          "35": 174,
-          "36": 49,
-          "37": 88,
-          "38": 14,
-          "39": 130,
-          "40": 141,
-          "41": 133,
-          "42": 49,
-          "43": 27,
-          "44": 83
+          "30": 255,
+          "31": 153,
+          "33": 139,
+          "34": 255,
+          "35": 255,
+          "36": 53,
+          "37": 96,
+          "38": 18,
+          "39": 133,
+          "40": 73,
+          "41": 60,
+          "42": 45,
+          "43": 33,
+          "44": 159
         },
         "avatar": "https://avatars.steamstatic.com/f17a59ee1255119a2d956a911537cfb543c40b61_full.jpg",
         "faceit_skill_level": 1,
@@ -25753,7 +26136,9 @@
             "kills": 19,
             "deaths": 15,
             "assists": 10,
-            "headshots": 7
+            "headshots": 7,
+            "kd": 1.27,
+            "adr": 98.7
           },
           "bo": {
             "1": {
@@ -25761,10 +26146,31 @@
                 "kills": 19,
                 "deaths": 15,
                 "assists": 10,
-                "headshots": 7
+                "headshots": 7,
+                "kd": 1.27,
+                "adr": 98.7
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 4,
+          "awards": [
+            {
+              "id": "chicken_owner",
+              "tier": 1
+            }
+          ],
+          "showcase": [],
+          "registered": 1780952400,
+          "pet": true,
+          "server": null
         }
       },
       "76561198303379150": {
@@ -25772,46 +26178,46 @@
         "name": "MrDrolik",
         "pings": {
           "0": 108,
-          "1": 14,
-          "2": 35,
+          "1": 13,
+          "2": 29,
           "3": 60,
-          "4": 53,
-          "5": 16,
-          "6": 67,
-          "7": 67,
-          "8": 52,
-          "9": 53,
-          "10": 39,
+          "4": 71,
+          "5": 13,
+          "6": 56,
+          "7": 70,
+          "8": 55,
+          "9": 57,
+          "10": 41,
           "11": 67,
           "13": 96,
-          "15": 70,
-          "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
-          "23": 25,
+          "15": 79,
+          "16": 36,
+          "17": 59,
+          "18": 137,
+          "19": 218,
+          "20": 160,
+          "21": 153,
+          "23": 32,
           "24": 105,
-          "25": 94,
-          "26": 226,
-          "27": 225,
-          "28": 60,
+          "25": 103,
+          "26": 255,
+          "27": 248,
+          "28": 65,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
-          "34": 234,
-          "35": 174,
-          "36": 49,
-          "37": 88,
-          "38": 14,
-          "39": 130,
-          "40": 141,
-          "41": 133,
-          "42": 49,
-          "43": 27,
-          "44": 83
+          "30": 255,
+          "31": 153,
+          "33": 139,
+          "34": 255,
+          "35": 255,
+          "36": 53,
+          "37": 96,
+          "38": 18,
+          "39": 133,
+          "40": 73,
+          "41": 60,
+          "42": 45,
+          "43": 33,
+          "44": 159
         },
         "avatar": "https://avatars.steamstatic.com/67ab27a1b897b10b69b09af009e0fdfa7cc447a7_full.jpg",
         "faceit_skill_level": 0,
@@ -25847,7 +26253,9 @@
             "kills": 15,
             "deaths": 14,
             "assists": 4,
-            "headshots": 4
+            "headshots": 4,
+            "kd": 1.07,
+            "adr": 62.4
           },
           "bo": {
             "1": {
@@ -25855,10 +26263,26 @@
                 "kills": 15,
                 "deaths": 14,
                 "assists": 4,
-                "headshots": 4
+                "headshots": 4,
+                "kd": 1.07,
+                "adr": 62.4
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 0,
+          "awards": [],
+          "showcase": [],
+          "registered": 1780952400,
+          "pet": false,
+          "server": null
         }
       },
       "76561198681103731": {
@@ -25866,46 +26290,46 @@
         "name": "Анальный бур",
         "pings": {
           "0": 108,
-          "1": 14,
-          "2": 35,
+          "1": 13,
+          "2": 29,
           "3": 60,
-          "4": 53,
-          "5": 16,
-          "6": 67,
-          "7": 67,
-          "8": 52,
-          "9": 53,
-          "10": 39,
+          "4": 71,
+          "5": 13,
+          "6": 56,
+          "7": 70,
+          "8": 55,
+          "9": 57,
+          "10": 41,
           "11": 67,
           "13": 96,
-          "15": 70,
-          "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
-          "23": 25,
+          "15": 79,
+          "16": 36,
+          "17": 59,
+          "18": 137,
+          "19": 218,
+          "20": 160,
+          "21": 153,
+          "23": 32,
           "24": 105,
-          "25": 94,
-          "26": 226,
-          "27": 225,
-          "28": 60,
+          "25": 103,
+          "26": 255,
+          "27": 248,
+          "28": 65,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
-          "34": 234,
-          "35": 174,
-          "36": 49,
-          "37": 88,
-          "38": 14,
-          "39": 130,
-          "40": 141,
-          "41": 133,
-          "42": 49,
-          "43": 27,
-          "44": 83
+          "30": 255,
+          "31": 153,
+          "33": 139,
+          "34": 255,
+          "35": 255,
+          "36": 53,
+          "37": 96,
+          "38": 18,
+          "39": 133,
+          "40": 73,
+          "41": 60,
+          "42": 45,
+          "43": 33,
+          "44": 159
         },
         "avatar": "https://avatars.steamstatic.com/223552981f404181495a99c93e375a29df6d467f_full.jpg",
         "faceit_skill_level": 0,
@@ -25941,7 +26365,9 @@
             "kills": 7,
             "deaths": 20,
             "assists": 6,
-            "headshots": 3
+            "headshots": 3,
+            "kd": 0.35,
+            "adr": 51.1
           },
           "bo": {
             "1": {
@@ -25949,59 +26375,75 @@
                 "kills": 7,
                 "deaths": 20,
                 "assists": 6,
-                "headshots": 3
+                "headshots": 3,
+                "kd": 0.35,
+                "adr": 51.1
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 131,
+          "awards": [],
+          "showcase": [],
+          "registered": 1783198800,
+          "pet": false,
+          "server": null
         }
       },
       "76561199482946683": {
         "steamid64": "76561199482946683",
-        "name": "OlegEbasher",
+        "name": "Oleg123",
         "pings": {
           "0": 108,
-          "1": 14,
-          "2": 35,
+          "1": 13,
+          "2": 29,
           "3": 60,
-          "4": 53,
-          "5": 16,
-          "6": 67,
-          "7": 67,
-          "8": 52,
-          "9": 53,
-          "10": 39,
+          "4": 71,
+          "5": 13,
+          "6": 56,
+          "7": 70,
+          "8": 55,
+          "9": 57,
+          "10": 41,
           "11": 67,
           "13": 96,
-          "15": 70,
-          "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
-          "23": 25,
+          "15": 79,
+          "16": 36,
+          "17": 59,
+          "18": 137,
+          "19": 218,
+          "20": 160,
+          "21": 153,
+          "23": 32,
           "24": 105,
-          "25": 94,
-          "26": 226,
-          "27": 225,
-          "28": 60,
+          "25": 103,
+          "26": 255,
+          "27": 248,
+          "28": 65,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
-          "34": 234,
-          "35": 174,
-          "36": 49,
-          "37": 88,
-          "38": 14,
-          "39": 130,
-          "40": 141,
-          "41": 133,
-          "42": 49,
-          "43": 27,
-          "44": 83
+          "30": 255,
+          "31": 153,
+          "33": 139,
+          "34": 255,
+          "35": 255,
+          "36": 53,
+          "37": 96,
+          "38": 18,
+          "39": 133,
+          "40": 73,
+          "41": 60,
+          "42": 45,
+          "43": 33,
+          "44": 159
         },
-        "avatar": "https://avatars.steamstatic.com/abc582034a639957c070cbad1655f397d6050099_full.jpg",
+        "avatar": "https://avatars.steamstatic.com/e1a875d389d3e036d0f057ba421b07dfb1ab4236_full.jpg",
         "faceit_skill_level": 2,
         "faceit_elo": 636,
         "data": {
@@ -26035,7 +26477,9 @@
             "kills": 6,
             "deaths": 17,
             "assists": 2,
-            "headshots": 5
+            "headshots": 5,
+            "kd": 0.35,
+            "adr": 36.2
           },
           "bo": {
             "1": {
@@ -26043,10 +26487,26 @@
                 "kills": 6,
                 "deaths": 17,
                 "assists": 2,
-                "headshots": 5
+                "headshots": 5,
+                "kd": 0.35,
+                "adr": 36.2
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "Oleg123",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 120,
+          "awards": [],
+          "showcase": [],
+          "registered": 1776373200,
+          "pet": false,
+          "server": null
         }
       },
       "76561199852434358": {
@@ -26054,46 +26514,46 @@
         "name": "Volbe",
         "pings": {
           "0": 108,
-          "1": 14,
-          "2": 35,
+          "1": 13,
+          "2": 29,
           "3": 60,
-          "4": 53,
-          "5": 16,
-          "6": 67,
-          "7": 67,
-          "8": 52,
-          "9": 53,
-          "10": 39,
+          "4": 71,
+          "5": 13,
+          "6": 56,
+          "7": 70,
+          "8": 55,
+          "9": 57,
+          "10": 41,
           "11": 67,
           "13": 96,
-          "15": 70,
-          "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
-          "23": 25,
+          "15": 79,
+          "16": 36,
+          "17": 59,
+          "18": 137,
+          "19": 218,
+          "20": 160,
+          "21": 153,
+          "23": 32,
           "24": 105,
-          "25": 94,
-          "26": 226,
-          "27": 225,
-          "28": 60,
+          "25": 103,
+          "26": 255,
+          "27": 248,
+          "28": 65,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
-          "34": 234,
-          "35": 174,
-          "36": 49,
-          "37": 88,
-          "38": 14,
-          "39": 130,
-          "40": 141,
-          "41": 133,
-          "42": 49,
-          "43": 27,
-          "44": 83
+          "30": 255,
+          "31": 153,
+          "33": 139,
+          "34": 255,
+          "35": 255,
+          "36": 53,
+          "37": 96,
+          "38": 18,
+          "39": 133,
+          "40": 73,
+          "41": 60,
+          "42": 45,
+          "43": 33,
+          "44": 159
         },
         "avatar": "https://avatars.steamstatic.com/7e815800f879b127ed7e97aa5bdfaf0377f29d33_full.jpg",
         "faceit_skill_level": 1,
@@ -26130,7 +26590,9 @@
             "kills": 16,
             "deaths": 18,
             "assists": 5,
-            "headshots": 5
+            "headshots": 5,
+            "kd": 0.89,
+            "adr": 74.2
           },
           "bo": {
             "1": {
@@ -26138,10 +26600,44 @@
                 "kills": 16,
                 "deaths": 18,
                 "assists": 5,
-                "headshots": 5
+                "headshots": 5,
+                "kd": 0.89,
+                "adr": 74.2
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "VIP",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 33,
+          "awards": [
+            {
+              "id": "premium",
+              "tier": 1
+            },
+            {
+              "id": "ace",
+              "tier": 1
+            },
+            {
+              "id": "tenure",
+              "tier": 2,
+              "value": 18,
+              "progress": [
+                6,
+                12
+              ]
+            }
+          ],
+          "showcase": [],
+          "registered": 1747256400,
+          "pet": false,
+          "server": null
         }
       }
     },
@@ -26165,186 +26661,6 @@
           "location": "moscow"
         },
         {
-          "id": 23,
-          "country": "lt",
-          "country_full": "Lithuania",
-          "city": "Vilnius",
-          "group": 23,
-          "group_priority": 1,
-          "name_websocket": "Vilnius",
-          "location": "lithuania"
-        },
-        {
-          "id": 37,
-          "country": "ru",
-          "country_full": "Russia",
-          "city": "Yakutsk",
-          "group": 33,
-          "group_priority": 1,
-          "name_websocket": "YAKUTSK",
-          "location": "yakutsk"
-        },
-        {
-          "id": 6,
-          "country": "kz",
-          "country_full": "Kazakhstan",
-          "city": "Almaty",
-          "group": 6,
-          "group_priority": 1,
-          "name_websocket": "Almaty",
-          "location": "kazakhstan"
-        },
-        {
-          "id": 5,
-          "country": "ru",
-          "country_full": "Russia",
-          "city": "Ekaterinburg",
-          "group": 5,
-          "group_priority": 1,
-          "name_websocket": "Ekaterinburg",
-          "location": "ekaterinburg"
-        },
-        {
-          "id": 16,
-          "country": "se",
-          "country_full": "Sweden",
-          "city": "Stockholm",
-          "group": 16,
-          "group_priority": 1,
-          "name_websocket": "Stockholm",
-          "location": "sweden"
-        },
-        {
-          "id": 17,
-          "country": "nl",
-          "country_full": "Netherlands",
-          "city": "Amsterdam",
-          "group": 17,
-          "group_priority": 1,
-          "name_websocket": "AMSTERDAM",
-          "location": "amsterdam"
-        },
-        {
-          "id": 36,
-          "country": "kz",
-          "country_full": "Kazakhstan",
-          "city": "Astana",
-          "group": 32,
-          "group_priority": 1,
-          "name_websocket": "ASTANA",
-          "location": "astana"
-        },
-        {
-          "id": 39,
-          "country": "mn",
-          "country_full": "Mongolia",
-          "city": "Ulaanbaatar",
-          "group": 34,
-          "group_priority": 1,
-          "name_websocket": "Ulaanbaatar",
-          "location": "ulaanbaatar"
-        },
-        {
-          "id": 40,
-          "country": "uz",
-          "country_full": "Uzbekistan",
-          "city": "Tashkent",
-          "group": 35,
-          "group_priority": 1,
-          "name_websocket": "Tashkent",
-          "location": "tashkent"
-        },
-        {
-          "id": 8,
-          "country": "de",
-          "country_full": "Germany",
-          "city": "Falkenstein",
-          "group": 8,
-          "group_priority": 1,
-          "name_websocket": "Frankfurt",
-          "location": "germany"
-        },
-        {
-          "id": 41,
-          "country": "lu",
-          "country_full": "Luxembourg",
-          "city": "Luxembourg",
-          "group": 36,
-          "group_priority": 1,
-          "name_websocket": "Luxembourg",
-          "location": "luxembourg"
-        },
-        {
-          "id": 42,
-          "country": "dk",
-          "country_full": "Denmark ",
-          "city": "Copenhagen",
-          "group": 37,
-          "group_priority": 1,
-          "name_websocket": "Copenhagen",
-          "location": "copenhagen"
-        },
-        {
-          "id": 2,
-          "country": "ru",
-          "country_full": "Russia",
-          "city": "Novosibirsk",
-          "group": 2,
-          "group_priority": 1,
-          "name_websocket": "Novosibirsk",
-          "location": "novosibirsk"
-        },
-        {
-          "id": 11,
-          "country": "ua",
-          "country_full": "Ukraine",
-          "city": "Kiev",
-          "group": 11,
-          "group_priority": 1,
-          "name_websocket": "Kiev",
-          "location": "kiev"
-        },
-        {
-          "id": 3,
-          "country": "fr",
-          "country_full": "France",
-          "city": "Gravelines",
-          "group": 3,
-          "group_priority": 1,
-          "name_websocket": "France",
-          "location": "france"
-        },
-        {
-          "id": 9,
-          "country": "de",
-          "country_full": "Germany",
-          "city": "Limburg",
-          "group": 9,
-          "group_priority": 1,
-          "name_websocket": "Limburg",
-          "location": "limburg"
-        },
-        {
-          "id": 13,
-          "country": "ge",
-          "country_full": "Georgia",
-          "city": "Tbilisi",
-          "group": 13,
-          "group_priority": 1,
-          "name_websocket": "Tbilisi",
-          "location": "georgia"
-        },
-        {
-          "id": 4,
-          "country": "pl",
-          "country_full": "Poland",
-          "city": "Warsaw",
-          "group": 4,
-          "group_priority": 1,
-          "name_websocket": "Warsaw",
-          "location": "warsaw"
-        },
-        {
           "id": 10,
           "country": "fi",
           "country_full": "Finland",
@@ -26365,6 +26681,26 @@
           "location": "new-york"
         },
         {
+          "id": 11,
+          "country": "ua",
+          "country_full": "Ukraine",
+          "city": "Kiev",
+          "group": 11,
+          "group_priority": 1,
+          "name_websocket": "Kiev",
+          "location": "kiev"
+        },
+        {
+          "id": 6,
+          "country": "kz",
+          "country_full": "Kazakhstan",
+          "city": "Almaty",
+          "group": 6,
+          "group_priority": 1,
+          "name_websocket": "Almaty",
+          "location": "kazakhstan"
+        },
+        {
           "id": 31,
           "country": "us",
           "country_full": "USA",
@@ -26375,14 +26711,84 @@
           "location": "chicago"
         },
         {
-          "id": 34,
-          "country": "us",
-          "country_full": "USA",
-          "city": "Los Angeles",
-          "group": 30,
+          "id": 2,
+          "country": "ru",
+          "country_full": "Russia",
+          "city": "Novosibirsk",
+          "group": 2,
           "group_priority": 1,
-          "name_websocket": "LOS-ANGELES",
-          "location": "los-angeles"
+          "name_websocket": "Novosibirsk",
+          "location": "novosibirsk"
+        },
+        {
+          "id": 16,
+          "country": "se",
+          "country_full": "Sweden",
+          "city": "Stockholm",
+          "group": 16,
+          "group_priority": 1,
+          "name_websocket": "Stockholm",
+          "location": "sweden"
+        },
+        {
+          "id": 5,
+          "country": "ru",
+          "country_full": "Russia",
+          "city": "Ekaterinburg",
+          "group": 5,
+          "group_priority": 1,
+          "name_websocket": "Ekaterinburg",
+          "location": "ekaterinburg"
+        },
+        {
+          "id": 13,
+          "country": "ge",
+          "country_full": "Georgia",
+          "city": "Tbilisi",
+          "group": 13,
+          "group_priority": 1,
+          "name_websocket": "Tbilisi",
+          "location": "georgia"
+        },
+        {
+          "id": 8,
+          "country": "de",
+          "country_full": "Germany",
+          "city": "Falkenstein",
+          "group": 8,
+          "group_priority": 1,
+          "name_websocket": "Frankfurt",
+          "location": "germany"
+        },
+        {
+          "id": 23,
+          "country": "lt",
+          "country_full": "Lithuania",
+          "city": "Vilnius",
+          "group": 23,
+          "group_priority": 1,
+          "name_websocket": "Vilnius",
+          "location": "lithuania"
+        },
+        {
+          "id": 3,
+          "country": "fr",
+          "country_full": "France",
+          "city": "Gravelines",
+          "group": 3,
+          "group_priority": 1,
+          "name_websocket": "France",
+          "location": "france"
+        },
+        {
+          "id": 4,
+          "country": "pl",
+          "country_full": "Poland",
+          "city": "Warsaw",
+          "group": 4,
+          "group_priority": 1,
+          "name_websocket": "Warsaw",
+          "location": "warsaw"
         },
         {
           "id": 25,
@@ -26395,14 +26801,14 @@
           "location": "turkey"
         },
         {
-          "id": 44,
-          "country": "ro",
-          "country_full": "Romania",
-          "city": "Bucharest",
-          "group": 39,
+          "id": 9,
+          "country": "de",
+          "country_full": "Germany",
+          "city": "Limburg",
+          "group": 9,
           "group_priority": 1,
-          "name_websocket": "Bucharest",
-          "location": "bucharest"
+          "name_websocket": "Limburg",
+          "location": "limburg"
         },
         {
           "id": 43,
@@ -26443,6 +26849,96 @@
           "group_priority": 1,
           "name_websocket": "DALLAS",
           "location": "dallas"
+        },
+        {
+          "id": 34,
+          "country": "us",
+          "country_full": "USA",
+          "city": "Los Angeles",
+          "group": 30,
+          "group_priority": 1,
+          "name_websocket": "LOS-ANGELES",
+          "location": "los-angeles"
+        },
+        {
+          "id": 36,
+          "country": "kz",
+          "country_full": "Kazakhstan",
+          "city": "Astana",
+          "group": 32,
+          "group_priority": 1,
+          "name_websocket": "ASTANA",
+          "location": "astana"
+        },
+        {
+          "id": 37,
+          "country": "ru",
+          "country_full": "Russia",
+          "city": "Yakutsk",
+          "group": 33,
+          "group_priority": 1,
+          "name_websocket": "YAKUTSK",
+          "location": "yakutsk"
+        },
+        {
+          "id": 39,
+          "country": "mn",
+          "country_full": "Mongolia",
+          "city": "Ulaanbaatar",
+          "group": 34,
+          "group_priority": 1,
+          "name_websocket": "Ulaanbaatar",
+          "location": "ulaanbaatar"
+        },
+        {
+          "id": 40,
+          "country": "uz",
+          "country_full": "Uzbekistan",
+          "city": "Tashkent",
+          "group": 35,
+          "group_priority": 1,
+          "name_websocket": "Tashkent",
+          "location": "tashkent"
+        },
+        {
+          "id": 41,
+          "country": "lu",
+          "country_full": "Luxembourg",
+          "city": "Luxembourg",
+          "group": 36,
+          "group_priority": 1,
+          "name_websocket": "Luxembourg",
+          "location": "luxembourg"
+        },
+        {
+          "id": 42,
+          "country": "dk",
+          "country_full": "Denmark ",
+          "city": "Copenhagen",
+          "group": 37,
+          "group_priority": 1,
+          "name_websocket": "Copenhagen",
+          "location": "copenhagen"
+        },
+        {
+          "id": 44,
+          "country": "ro",
+          "country_full": "Romania",
+          "city": "Bucharest",
+          "group": 39,
+          "group_priority": 1,
+          "name_websocket": "Bucharest",
+          "location": "bucharest"
+        },
+        {
+          "id": 45,
+          "country": "hk",
+          "country_full": "China",
+          "city": "Hong Kong",
+          "group": 40,
+          "group_priority": 1,
+          "name_websocket": "Hong Kong",
+          "location": "hong-kong"
         }
       ],
       "type_lobby": [
@@ -26694,8 +27190,18 @@
           "unique_name": "filtering.minimum_faceit_elo",
           "type": "number",
           "min": 0,
-          "max": 6000,
+          "max": 7000,
           "default": 0
+        },
+        {
+          "id": 10,
+          "title": "{{MAXIMUM-FACEIT-ELO}}",
+          "name": "{{MAXIMUM-FACEIT-ELO}}",
+          "unique_name": "filtering.maximum_faceit_elo",
+          "type": "number",
+          "min": 0,
+          "max": 7000,
+          "default": 7000
         },
         {
           "id": 4,
@@ -26774,6 +27280,14 @@
           "unique_name": "filtering.only_without_bans",
           "type": "bool",
           "default": false
+        },
+        {
+          "id": 11,
+          "title": "{{ONLY-EXTENSION}}",
+          "name": "{{ONLY-EXTENSION}}",
+          "unique_name": "filtering.only_extension",
+          "type": "bool",
+          "default": false
         }
       ],
       "id_type_match": [
@@ -26790,6 +27304,7 @@
             "de_nuke",
             "de_anubis",
             "de_cache",
+            "de_cbble",
             "cs_shelter",
             "de_boulder",
             "de_fachwerk"
@@ -26800,84 +27315,91 @@
               "name": "de_mirage",
               "id_workshop": null,
               "img": null,
-              "count_matches": 223299
+              "count_matches": 437498
             },
             {
               "id": "de_overpass",
               "name": "de_overpass",
               "id_workshop": null,
               "img": null,
-              "count_matches": 3282
+              "count_matches": 6371
             },
             {
               "id": "de_dust2",
               "name": "de_dust2",
               "id_workshop": null,
               "img": null,
-              "count_matches": 96042
+              "count_matches": 192787
             },
             {
               "id": "de_train",
               "name": "de_train",
               "id_workshop": null,
               "img": null,
-              "count_matches": 1501
+              "count_matches": 2976
             },
             {
               "id": "de_ancient",
               "name": "de_ancient",
               "id_workshop": null,
               "img": null,
-              "count_matches": 13890
+              "count_matches": 29347
             },
             {
               "id": "de_inferno",
               "name": "de_inferno",
               "id_workshop": null,
               "img": null,
-              "count_matches": 20370
+              "count_matches": 41594
             },
             {
               "id": "de_nuke",
               "name": "de_nuke",
               "id_workshop": null,
               "img": null,
-              "count_matches": 22252
+              "count_matches": 43805
             },
             {
               "id": "de_anubis",
               "name": "de_anubis",
               "id_workshop": null,
               "img": null,
-              "count_matches": 15204
+              "count_matches": 32262
             },
             {
               "id": "de_cache",
               "name": "de_cache",
               "id_workshop": null,
               "img": null,
-              "count_matches": 6717
+              "count_matches": 13983
+            },
+            {
+              "id": "de_cbble",
+              "name": "de_cbble",
+              "id_workshop": null,
+              "img": null,
+              "count_matches": 2911
             },
             {
               "id": "cs_shelter",
               "name": "cs_shelter",
               "id_workshop": null,
               "img": null,
-              "count_matches": 321
+              "count_matches": 496
             },
             {
               "id": "de_boulder",
               "name": "de_boulder",
               "id_workshop": null,
               "img": null,
-              "count_matches": 370
+              "count_matches": 642
             },
             {
               "id": "de_fachwerk",
               "name": "de_fachwerk",
               "id_workshop": null,
               "img": null,
-              "count_matches": 290
+              "count_matches": 483
             }
           ],
           "is_default": true
@@ -26897,7 +27419,8 @@
             "cs_office",
             "cs_shelter",
             "de_boulder",
-            "de_fachwerk"
+            "de_fachwerk",
+            "de_cbble"
           ],
           "maps_list": [
             {
@@ -26905,84 +27428,91 @@
               "name": "de_mirage",
               "id_workshop": null,
               "img": null,
-              "count_matches": 223299
+              "count_matches": 437498
             },
             {
               "id": "de_dust2",
               "name": "de_dust2",
               "id_workshop": null,
               "img": null,
-              "count_matches": 96042
+              "count_matches": 192787
             },
             {
               "id": "de_inferno",
               "name": "de_inferno",
               "id_workshop": null,
               "img": null,
-              "count_matches": 20370
+              "count_matches": 41594
             },
             {
               "id": "de_nuke",
               "name": "de_nuke",
               "id_workshop": null,
               "img": null,
-              "count_matches": 22252
+              "count_matches": 43805
             },
             {
               "id": "de_vertigo",
               "name": "de_vertigo",
               "id_workshop": null,
               "img": null,
-              "count_matches": 3677
+              "count_matches": 6780
             },
             {
               "id": "de_ancient",
               "name": "de_ancient",
               "id_workshop": null,
               "img": null,
-              "count_matches": 13890
+              "count_matches": 29347
             },
             {
               "id": "de_anubis",
               "name": "de_anubis",
               "id_workshop": null,
               "img": null,
-              "count_matches": 15204
+              "count_matches": 32262
             },
             {
               "id": "de_overpass",
               "name": "de_overpass",
               "id_workshop": null,
               "img": null,
-              "count_matches": 3282
+              "count_matches": 6371
             },
             {
               "id": "cs_office",
               "name": "cs_office",
               "id_workshop": null,
               "img": null,
-              "count_matches": 2385
+              "count_matches": 4601
             },
             {
               "id": "cs_shelter",
               "name": "cs_shelter",
               "id_workshop": null,
               "img": null,
-              "count_matches": 321
+              "count_matches": 496
             },
             {
               "id": "de_boulder",
               "name": "de_boulder",
               "id_workshop": null,
               "img": null,
-              "count_matches": 370
+              "count_matches": 642
             },
             {
               "id": "de_fachwerk",
               "name": "de_fachwerk",
               "id_workshop": null,
               "img": null,
-              "count_matches": 290
+              "count_matches": 483
+            },
+            {
+              "id": "de_cbble",
+              "name": "de_cbble",
+              "id_workshop": null,
+              "img": null,
+              "count_matches": 2911
             }
           ]
         },
@@ -27010,28 +27540,28 @@
               "name": "aim_map_s2",
               "id_workshop": "3074525246",
               "img": "https://cloud.cybershoke.net/img/maps/2/3074525246.jpg",
-              "count_matches": 32
+              "count_matches": 87
             },
             {
               "id": "aim_map_carton",
               "name": "aim_map_carton",
               "id_workshop": "3218219558",
               "img": "https://cloud.cybershoke.net/img/maps/2/3218219558.jpg",
-              "count_matches": 47
+              "count_matches": 85
             },
             {
               "id": "aim_redline_carton",
               "name": "aim_redline_carton",
               "id_workshop": "3226057020",
               "img": "https://cloud.cybershoke.net/img/maps/2/3226057020.jpg",
-              "count_matches": 17
+              "count_matches": 34
             },
             {
               "id": "aim_studio",
               "name": "aim_studio",
               "id_workshop": "3256163624",
               "img": "https://cloud.cybershoke.net/img/maps/2/3256163624.jpg",
-              "count_matches": 6
+              "count_matches": 23
             },
             {
               "id": "aim_ramps",
@@ -27045,56 +27575,56 @@
               "name": "aim_awp_row",
               "id_workshop": "3074538728",
               "img": "https://cloud.cybershoke.net/img/maps/2/3074538728.jpg",
-              "count_matches": 17
+              "count_matches": 66
             },
             {
               "id": "aim_allpistols_s2",
               "name": "aim_allpistols_s2",
               "id_workshop": "3074787696",
               "img": "https://cloud.cybershoke.net/img/maps/2/3074787696.jpg",
-              "count_matches": 1
+              "count_matches": 4
             },
             {
               "id": "aim_japan",
               "name": "aim_japan",
               "id_workshop": "3283121847",
               "img": "https://cloud.cybershoke.net/img/maps/2/3283121847.jpg",
-              "count_matches": 1
+              "count_matches": 10
             },
             {
               "id": "aim_kingdom",
               "name": "aim_kingdom",
               "id_workshop": "3322402053",
               "img": "https://cloud.cybershoke.net/img/maps/2/3322402053.jpg",
-              "count_matches": 4
+              "count_matches": 12
             },
             {
               "id": "aim_map_deadlock",
               "name": "aim_map_deadlock",
               "id_workshop": "3345398704",
               "img": "https://cloud.cybershoke.net/img/maps/2/3345398704.jpg",
-              "count_matches": 8
+              "count_matches": 18
             },
             {
               "id": "awp_lego_2",
               "name": "awp_lego_2",
               "id_workshop": "3768794477",
               "img": "https://cloud.cybershoke.net/img/maps/2/3768794477.jpg",
-              "count_matches": 2
+              "count_matches": 35
             },
             {
               "id": "aim_map",
               "name": "aim_map",
               "id_workshop": "3497546246",
               "img": "https://cloud.cybershoke.net/img/maps/2/3497546246.jpg",
-              "count_matches": 2
+              "count_matches": 3
             },
             {
               "id": "awp_india_hd",
               "name": "awp_india_hd",
               "id_workshop": "3070764704",
               "img": "https://cloud.cybershoke.net/img/maps/2/3070764704.jpg",
-              "count_matches": 24
+              "count_matches": 49
             }
           ]
         },
@@ -27113,7 +27643,8 @@
             "de_vertigo",
             "de_lake",
             "de_eldorado",
-            "de_debris"
+            "de_debris",
+            "de_cbble"
           ],
           "maps_list": [
             {
@@ -27121,35 +27652,35 @@
               "name": "de_nuke",
               "id_workshop": null,
               "img": null,
-              "count_matches": 22252
+              "count_matches": 43805
             },
             {
               "id": "de_inferno",
               "name": "de_inferno",
               "id_workshop": null,
               "img": null,
-              "count_matches": 20370
+              "count_matches": 41594
             },
             {
               "id": "de_dust2_wingman",
               "name": "de_dust2_wingman",
               "id_workshop": "3607203422",
               "img": "https://cloud.cybershoke.net/img/maps/2/3607203422.jpg",
-              "count_matches": 2
+              "count_matches": 9
             },
             {
               "id": "de_mirage_wingman",
               "name": "de_mirage_wingman",
               "id_workshop": "3607111961",
               "img": "https://cloud.cybershoke.net/img/maps/2/3607111961.jpg",
-              "count_matches": 1
+              "count_matches": 2
             },
             {
               "id": "de_train_wingman",
               "name": "de_train_wingman",
               "id_workshop": "3608859758",
               "img": "https://cloud.cybershoke.net/img/maps/2/3608859758.jpg",
-              "count_matches": 0
+              "count_matches": 3
             },
             {
               "id": "de_anubis_wingman",
@@ -27163,42 +27694,49 @@
               "name": "gd_rialto",
               "id_workshop": "3358474789",
               "img": "https://cloud.cybershoke.net/img/maps/2/3358474789.jpg",
-              "count_matches": 0
+              "count_matches": 1
             },
             {
               "id": "de_overpass",
               "name": "de_overpass",
               "id_workshop": null,
               "img": null,
-              "count_matches": 3282
+              "count_matches": 6371
             },
             {
               "id": "de_vertigo",
               "name": "de_vertigo",
               "id_workshop": null,
               "img": null,
-              "count_matches": 3677
+              "count_matches": 6780
             },
             {
               "id": "de_lake",
               "name": "de_lake",
               "id_workshop": "3219506727",
               "img": "https://cloud.cybershoke.net/img/maps/2/3219506727.jpg",
-              "count_matches": 389
+              "count_matches": 676
             },
             {
               "id": "de_eldorado",
               "name": "de_eldorado",
               "id_workshop": null,
               "img": null,
-              "count_matches": 769
+              "count_matches": 1581
             },
             {
               "id": "de_debris",
               "name": "de_debris",
               "id_workshop": null,
               "img": null,
-              "count_matches": 379
+              "count_matches": 789
+            },
+            {
+              "id": "de_cbble",
+              "name": "de_cbble",
+              "id_workshop": null,
+              "img": null,
+              "count_matches": 2911
             }
           ]
         }
@@ -27338,23 +27876,11 @@
         "max": 60,
         "default": 15
       },
-      "cvar_count_pause_for_team": {
-        "type": "number",
-        "min": 1,
-        "max": 9,
-        "default": 4
-      },
       "cvar_money_in_overtimes": {
         "type": "number",
         "min": 0,
         "max": 16000,
         "default": 10000
-      },
-      "cvar_timeout_for_spec": {
-        "type": "number",
-        "min": 1,
-        "max": 120,
-        "default": 60
       },
       "cvar_damage_headshot_only": {
         "type": "bool",
@@ -27368,6 +27894,10 @@
         "type": "bool",
         "desc": "<>{{LOBBY-BACKUP-INFO}}</>",
         "default": true
+      },
+      "enable_return_to_match": {
+        "type": "bool",
+        "default": false
       },
       "enable_search_players": {
         "type": "bool",
@@ -27394,13 +27924,17 @@
       ],
       "cvar_friendlyfire": [
         {
+          "id": 0,
+          "name": "{{OFF-2}}"
+        },
+        {
           "id": 1,
           "name": "{{ENABLED-1}}",
           "is_default": true
         },
         {
-          "id": 0,
-          "name": "{{OFF-2}}"
+          "id": 2,
+          "name": "{{FRIENDLY-FIRE-OPTIMAL}}"
         }
       ],
       "recreate_match": [
@@ -27479,6 +28013,10 @@
           "name": "de_cache"
         },
         {
+          "id": "de_cbble",
+          "name": "de_cbble"
+        },
+        {
           "id": "cs_shelter",
           "name": "cs_shelter"
         },
@@ -27495,102 +28033,107 @@
         {
           "id": "cs_office",
           "name": "cs_office",
-          "count_matches": 2385
+          "count_matches": 4601
         },
         {
           "id": "cs_shelter",
           "name": "cs_shelter",
-          "count_matches": 321
+          "count_matches": 496
         },
         {
           "id": "de_ancient",
           "name": "de_ancient",
-          "count_matches": 13890
+          "count_matches": 29347
         },
         {
           "id": "de_anubis",
           "name": "de_anubis",
-          "count_matches": 15204
+          "count_matches": 32262
         },
         {
           "id": "de_basalt",
           "name": "de_basalt",
-          "count_matches": 296
+          "count_matches": 301
         },
         {
           "id": "de_boulder",
           "name": "de_boulder",
-          "count_matches": 370
+          "count_matches": 642
         },
         {
           "id": "de_cache",
           "name": "de_cache",
-          "count_matches": 6717
+          "count_matches": 13983
+        },
+        {
+          "id": "de_cbble",
+          "name": "de_cbble",
+          "count_matches": 2911
         },
         {
           "id": "de_debris",
           "name": "de_debris",
-          "count_matches": 379
+          "count_matches": 789
         },
         {
           "id": "de_dust2",
           "name": "de_dust2",
-          "count_matches": 96042
+          "count_matches": 192787
         },
         {
           "id": "de_edin",
           "name": "de_edin",
-          "count_matches": 176
+          "count_matches": 177
         },
         {
           "id": "de_eldorado",
           "name": "de_eldorado",
-          "count_matches": 769
+          "count_matches": 1581
         },
         {
           "id": "de_fachwerk",
           "name": "de_fachwerk",
-          "count_matches": 290
+          "count_matches": 483
         },
         {
           "id": "de_inferno",
           "name": "de_inferno",
-          "count_matches": 20370
+          "count_matches": 41594
         },
         {
           "id": "de_mills",
           "name": "de_mills",
-          "count_matches": 186
+          "count_matches": 188
         },
         {
           "id": "de_mirage",
           "name": "de_mirage",
-          "count_matches": 223299
+          "count_matches": 437498
         },
         {
           "id": "de_nuke",
           "name": "de_nuke",
-          "count_matches": 22252
+          "count_matches": 43805
         },
         {
           "id": "de_overpass",
           "name": "de_overpass",
-          "count_matches": 3282
+          "count_matches": 6371
         },
         {
           "id": "de_thera",
           "name": "de_thera",
-          "count_matches": 185
+          "count_matches": 189
         },
         {
           "id": "de_train",
           "name": "de_train",
-          "count_matches": 1501
+          "count_matches": 2976
         },
         {
           "id": "de_vertigo",
           "name": "de_vertigo",
-          "count_matches": 3677
+          "count_matches": 6780
         }
       ],
       "bo": [
@@ -27858,14 +28401,6 @@
         "location": "sweden"
       },
       {
-        "id_data_center": 17,
-        "country": "nl",
-        "key": "AMSTERDAM",
-        "country_full": "Netherlands",
-        "city": "Amsterdam",
-        "location": "amsterdam"
-      },
-      {
         "id_data_center": 23,
         "country": "lt",
         "key": "Vilnius",
@@ -27992,6 +28527,14 @@
         "country_full": "Romania",
         "city": "Bucharest",
         "location": "bucharest"
+      },
+      {
+        "id_data_center": 45,
+        "country": "hk",
+        "key": "Hong Kong",
+        "country_full": "China",
+        "city": "Hong Kong",
+        "location": "hong-kong"
       }
     ],
     "ip_pings_data_center": {}

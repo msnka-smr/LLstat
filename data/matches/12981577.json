@@ -5,6 +5,7 @@
       "ip": null,
       "port": null
     },
+    "players_reserved": {},
     "id_lobby": 12981577,
     "id_bo": 1,
     "lobby_status": 3,
@@ -168,18 +169,18 @@
           "id_match": 12672110,
           "id_bo": 1,
           "state": "ready",
-          "version": 1,
+          "version": 11,
           "stats": {
-            "version": 1,
+            "version": 11,
             "id_match": 12672110,
             "id_lobby": 12981577,
             "id_bo": 1,
-            "unixtime_build": 1792607051,
+            "unixtime_build": 1796220370,
             "map": {
               "name": "de_cache",
               "radar": {
-                "calibrated": false,
-                "name": ""
+                "calibrated": true,
+                "name": "de_cache"
               }
             },
             "duration_sec": 1834,
@@ -188,6 +189,7 @@
             "teams": {
               "winner": "team_3",
               "mapping": "result",
+              "surrender": false,
               "team_3": {
                 "place": 3,
                 "demo_team": "team1",
@@ -1673,7 +1675,9 @@
                   "hs_kills": 10,
                   "hs_pc": 36,
                   "kast": 81,
+                  "rws": 17.18,
                   "impact": 2.49,
+                  "swing": 10.91,
                   "mvp": 3,
                   "os": 5,
                   "ns": 0,
@@ -1706,6 +1710,7 @@
                   "head_acc_pc": 19,
                   "spray_pc": 26,
                   "spray_ctrl_pc": 50,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 80,
                   "crosshair_deg": 4.96,
                   "ttd_ms": 254,
@@ -1733,6 +1738,8 @@
                   "total_damage": 2159,
                   "utility_damage": 0,
                   "rounds_survived": 11,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 20,
                   "killer_zone": "BombsiteB (32%)",
                   "equip_value": 4219,
@@ -1754,6 +1761,12 @@
                   "util_damage_taken": 35,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 0,
                   "flashes_landed": 3,
                   "enemies_flashed": 6,
@@ -1831,7 +1844,9 @@
                   "hs_kills": 10,
                   "hs_pc": 50,
                   "kast": 76,
+                  "rws": 16.23,
                   "impact": 1.8,
+                  "swing": 7,
                   "mvp": 4,
                   "os": 5,
                   "ns": 0,
@@ -1864,6 +1879,7 @@
                   "head_acc_pc": 15,
                   "spray_pc": 12,
                   "spray_ctrl_pc": 37,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 73,
                   "crosshair_deg": 2.87,
                   "ttd_ms": 240,
@@ -1891,6 +1907,8 @@
                   "total_damage": 2395,
                   "utility_damage": 121,
                   "rounds_survived": 5,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 18.8,
                   "killer_zone": "BombsiteB (25%)",
                   "equip_value": 3240,
@@ -1912,6 +1930,12 @@
                   "util_damage_taken": 8,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 29,
                   "flashes_landed": 0,
                   "enemies_flashed": 0,
@@ -1989,7 +2013,9 @@
                   "hs_kills": 15,
                   "hs_pc": 83,
                   "kast": 71,
+                  "rws": 8.59,
                   "impact": 1.48,
+                  "swing": 0.42,
                   "mvp": 0,
                   "os": 12,
                   "ns": 0,
@@ -2022,6 +2048,7 @@
                   "head_acc_pc": 36,
                   "spray_pc": 13,
                   "spray_ctrl_pc": 55,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 72,
                   "crosshair_deg": 1.35,
                   "ttd_ms": 289,
@@ -2049,6 +2076,8 @@
                   "total_damage": 1833,
                   "utility_damage": 29,
                   "rounds_survived": 3,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 19.4,
                   "killer_zone": "Toxic (11%)",
                   "equip_value": 3071,
@@ -2070,6 +2099,12 @@
                   "util_damage_taken": 16,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 7,
                   "flashes_landed": 2,
                   "enemies_flashed": 3,
@@ -2147,7 +2182,9 @@
                   "hs_kills": 5,
                   "hs_pc": 42,
                   "kast": 81,
+                  "rws": 9.16,
                   "impact": 0.95,
+                  "swing": -0.02,
                   "mvp": 2,
                   "os": 1,
                   "ns": 0,
@@ -2180,6 +2217,7 @@
                   "head_acc_pc": 15,
                   "spray_pc": 17,
                   "spray_ctrl_pc": 49,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 76,
                   "crosshair_deg": 2.21,
                   "ttd_ms": 233,
@@ -2207,6 +2245,8 @@
                   "total_damage": 1682,
                   "utility_damage": 36,
                   "rounds_survived": 8,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 14.9,
                   "killer_zone": "BombsiteA (25%)",
                   "equip_value": 3810,
@@ -2228,6 +2268,12 @@
                   "util_damage_taken": 0,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 9,
                   "flashes_landed": 3,
                   "enemies_flashed": 3,
@@ -2305,7 +2351,9 @@
                   "hs_kills": 9,
                   "hs_pc": 53,
                   "kast": 67,
+                  "rws": 8.78,
                   "impact": 1.43,
+                  "swing": -0.89,
                   "mvp": 1,
                   "os": 3,
                   "ns": 0,
@@ -2338,6 +2386,7 @@
                   "head_acc_pc": 21,
                   "spray_pc": 15,
                   "spray_ctrl_pc": 39,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 65,
                   "crosshair_deg": 3.16,
                   "ttd_ms": 299,
@@ -2365,6 +2414,8 @@
                   "total_damage": 1870,
                   "utility_damage": 54,
                   "rounds_survived": 3,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 19.7,
                   "killer_zone": "BombsiteB (18%)",
                   "equip_value": 3193,
@@ -2386,6 +2437,12 @@
                   "util_damage_taken": 118,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 8,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 13,
                   "flashes_landed": 5,
                   "enemies_flashed": 9,
@@ -2463,7 +2520,9 @@
                   "hs_kills": 10,
                   "hs_pc": 63,
                   "kast": 71,
+                  "rws": 13.43,
                   "impact": 1.29,
+                  "swing": -1.46,
                   "mvp": 4,
                   "os": 5,
                   "ns": 0,
@@ -2496,6 +2555,7 @@
                   "head_acc_pc": 22,
                   "spray_pc": 19,
                   "spray_ctrl_pc": 43,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 78,
                   "crosshair_deg": 4.2,
                   "ttd_ms": 284,
@@ -2523,6 +2583,8 @@
                   "total_damage": 1836,
                   "utility_damage": 56,
                   "rounds_survived": 4,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 19.3,
                   "killer_zone": "Garage (13%)",
                   "equip_value": 3060,
@@ -2544,6 +2606,12 @@
                   "util_damage_taken": 40,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 13,
                   "flashes_landed": 0,
                   "enemies_flashed": 0,
@@ -2621,7 +2689,9 @@
                   "hs_kills": 5,
                   "hs_pc": 45,
                   "kast": 67,
+                  "rws": 9.5,
                   "impact": 0.79,
+                  "swing": -2.86,
                   "mvp": 2,
                   "os": 0,
                   "ns": 0,
@@ -2654,6 +2724,7 @@
                   "head_acc_pc": 13,
                   "spray_pc": 23,
                   "spray_ctrl_pc": 45,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 75,
                   "crosshair_deg": 2.92,
                   "ttd_ms": 238,
@@ -2681,6 +2752,8 @@
                   "total_damage": 1414,
                   "utility_damage": 0,
                   "rounds_survived": 4,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 17.2,
                   "killer_zone": "BombsiteB (27%)",
                   "equip_value": 3064,
@@ -2702,6 +2775,12 @@
                   "util_damage_taken": 56,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 0,
                   "flashes_landed": 6,
                   "enemies_flashed": 9,
@@ -2779,7 +2858,9 @@
                   "hs_kills": 5,
                   "hs_pc": 50,
                   "kast": 71,
+                  "rws": 5.91,
                   "impact": 0.68,
+                  "swing": -2.77,
                   "mvp": 0,
                   "os": 2,
                   "ns": 0,
@@ -2812,6 +2893,7 @@
                   "head_acc_pc": 11,
                   "spray_pc": 26,
                   "spray_ctrl_pc": 61,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 67,
                   "crosshair_deg": 4.93,
                   "ttd_ms": 254,
@@ -2839,6 +2921,8 @@
                   "total_damage": 975,
                   "utility_damage": 87,
                   "rounds_survived": 7,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 20.4,
                   "killer_zone": "BombsiteB (40%)",
                   "equip_value": 3712,
@@ -2860,6 +2944,12 @@
                   "util_damage_taken": 80,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 21,
                   "flashes_landed": 1,
                   "enemies_flashed": 1,
@@ -2937,7 +3027,9 @@
                   "hs_kills": 3,
                   "hs_pc": 25,
                   "kast": 57,
+                  "rws": 6.23,
                   "impact": 0.87,
+                  "swing": -5.81,
                   "mvp": 3,
                   "os": 1,
                   "ns": 0,
@@ -2970,6 +3062,7 @@
                   "head_acc_pc": 15,
                   "spray_pc": 21,
                   "spray_ctrl_pc": 44,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 84,
                   "crosshair_deg": 5.98,
                   "ttd_ms": 307,
@@ -2997,6 +3090,8 @@
                   "total_damage": 1072,
                   "utility_damage": 47,
                   "rounds_survived": 4,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 18.9,
                   "killer_zone": "Checkers (25%)",
                   "equip_value": 3345,
@@ -3018,6 +3113,12 @@
                   "util_damage_taken": 37,
                   "util_team_damage": 8,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 11,
                   "flashes_landed": 4,
                   "enemies_flashed": 4,
@@ -3095,7 +3196,9 @@
                   "hs_kills": 2,
                   "hs_pc": 18,
                   "kast": 57,
+                  "rws": 5,
                   "impact": 0.75,
+                  "swing": -4.52,
                   "mvp": 2,
                   "os": 1,
                   "ns": 0,
@@ -3128,6 +3231,7 @@
                   "head_acc_pc": 4,
                   "spray_pc": 24,
                   "spray_ctrl_pc": 49,
+                  "spotted_acc_pc": null,
                   "counter_strafe_pc": 70,
                   "crosshair_deg": 3,
                   "ttd_ms": 246,
@@ -3155,6 +3259,8 @@
                   "total_damage": 1120,
                   "utility_damage": 36,
                   "rounds_survived": 5,
+                  "rounds_won": null,
+                  "deaths_from_players": null,
                   "avg_kill_distance": 14.7,
                   "killer_zone": "BMain (27%)",
                   "equip_value": 3302,
@@ -3176,6 +3282,12 @@
                   "util_damage_taken": 69,
                   "util_team_damage": 0,
                   "util_team_damage_taken": 0,
+                  "fire_hits": null,
+                  "fire_hits_team": null,
+                  "fire_hits_self": null,
+                  "he_hits": null,
+                  "he_hits_team": null,
+                  "he_hits_self": null,
                   "util_rating": 9,
                   "flashes_landed": 3,
                   "enemies_flashed": 4,
@@ -3229,6 +3341,7 @@
                   "zeus_kills": 0
                 }
               ],
+              "sides": null,
               "tabs": [
                 {
                   "key": "overview",
@@ -3305,6 +3418,12 @@
                       "type_sort": "descending",
                       "desc": "{{MSTAT-KAST-DESC}}"
                     },
+                    "rws": {
+                      "name": "{{MSTAT-RWS}}",
+                      "type": "float2",
+                      "type_sort": "descending",
+                      "desc": "{{MSTAT-RWS-DESC}}"
+                    },
                     "impact": {
                       "name": "{{MSTAT-IMPACT}}",
                       "type": "float2",
@@ -3331,8 +3450,9 @@
                     "9": "hs_kills",
                     "10": "hs_pc",
                     "11": "kast",
-                    "12": "impact",
-                    "13": "mvp"
+                    "12": "rws",
+                    "13": "impact",
+                    "14": "mvp"
                   }
                 },
                 {
@@ -3673,6 +3793,12 @@
                       "type_sort": "descending",
                       "desc": "{{MSTAT-SPRAY-CTRL-DESC}}"
                     },
+                    "spotted_acc_pc": {
+                      "name": "{{MSTAT-SPOTTED-ACC}}",
+                      "type": "pc",
+                      "type_sort": "descending",
+                      "desc": "{{MSTAT-SPOTTED-ACC-DESC}}"
+                    },
                     "counter_strafe_pc": {
                       "name": "{{MSTAT-COUNTER-STRAFE}}",
                       "type": "pc",
@@ -3725,13 +3851,14 @@
                     "5": "hs_pc",
                     "6": "spray_pc",
                     "7": "spray_ctrl_pc",
-                    "8": "counter_strafe_pc",
-                    "9": "crosshair_deg",
-                    "10": "ttd_ms",
-                    "11": "ttk_ms",
-                    "12": "shots_fired",
-                    "13": "hits",
-                    "14": "damage_per_shot"
+                    "8": "spotted_acc_pc",
+                    "9": "counter_strafe_pc",
+                    "10": "crosshair_deg",
+                    "11": "ttd_ms",
+                    "12": "ttk_ms",
+                    "13": "shots_fired",
+                    "14": "hits",
+                    "15": "damage_per_shot"
                   }
                 },
                 {
@@ -3935,6 +4062,18 @@
                       "type_sort": "descending",
                       "desc": "{{MSTAT-ROUNDS-SURVIVED-DESC}}"
                     },
+                    "rounds_won": {
+                      "name": "{{MSTAT-ROUNDS-WON}}",
+                      "type": "int",
+                      "type_sort": "descending",
+                      "desc": "{{MSTAT-ROUNDS-WON-DESC}}"
+                    },
+                    "deaths_from_players": {
+                      "name": "{{MSTAT-DEATHS-FROM-PLAYERS}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-DEATHS-FROM-PLAYERS-DESC}}"
+                    },
                     "avg_kill_distance": {
                       "name": "{{MSTAT-AVG-KILL-DISTANCE}}",
                       "type": "m",
@@ -3954,8 +4093,10 @@
                     "2": "total_damage",
                     "3": "utility_damage",
                     "4": "rounds_survived",
-                    "5": "avg_kill_distance",
-                    "6": "killer_zone"
+                    "5": "rounds_won",
+                    "6": "deaths_from_players",
+                    "7": "avg_kill_distance",
+                    "8": "killer_zone"
                   }
                 },
                 {
@@ -4112,6 +4253,42 @@
                       "type_sort": "ascending",
                       "desc": "{{MSTAT-UTIL-TEAM-DAMAGE-TAKEN-DESC}}"
                     },
+                    "fire_hits": {
+                      "name": "{{MSTAT-FIRE-HITS}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-FIRE-HITS-DESC}}"
+                    },
+                    "fire_hits_team": {
+                      "name": "{{MSTAT-FIRE-HITS-TEAM}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-FIRE-HITS-TEAM-DESC}}"
+                    },
+                    "fire_hits_self": {
+                      "name": "{{MSTAT-FIRE-HITS-SELF}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-FIRE-HITS-SELF-DESC}}"
+                    },
+                    "he_hits": {
+                      "name": "{{MSTAT-HE-HITS}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-HE-HITS-DESC}}"
+                    },
+                    "he_hits_team": {
+                      "name": "{{MSTAT-HE-HITS-TEAM}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-HE-HITS-TEAM-DESC}}"
+                    },
+                    "he_hits_self": {
+                      "name": "{{MSTAT-HE-HITS-SELF}}",
+                      "type": "int",
+                      "type_sort": "ascending",
+                      "desc": "{{MSTAT-HE-HITS-SELF-DESC}}"
+                    },
                     "util_rating": {
                       "name": "{{MSTAT-UTIL-RATING}}",
                       "type": "int",
@@ -4137,7 +4314,13 @@
                     "14": "util_damage_taken",
                     "15": "util_team_damage",
                     "16": "util_team_damage_taken",
-                    "17": "util_rating"
+                    "17": "fire_hits",
+                    "18": "fire_hits_team",
+                    "19": "fire_hits_self",
+                    "20": "he_hits",
+                    "21": "he_hits_team",
+                    "22": "he_hits_self",
+                    "23": "util_rating"
                   }
                 },
                 {
@@ -4640,6 +4823,56 @@
               ]
             },
             "rounds": {
+              "players_keys": [
+                "rating",
+                "k",
+                "d",
+                "a",
+                "adr",
+                "kast",
+                "hs_pc",
+                "influence",
+                "ttk_ms",
+                "ttd_ms",
+                "accuracy_pc",
+                "first_shot_pc",
+                "head_acc_pc",
+                "spray_ctrl_pc",
+                "counter_strafe_pc",
+                "flash_assists",
+                "enemies_flashed",
+                "blind_time",
+                "he_damage",
+                "thrown",
+                "util_success_rate_pc",
+                "fk",
+                "fd",
+                "entry_diff",
+                "attempts",
+                "attempt_rate_pc",
+                "success_rate_pc",
+                "trade_kills",
+                "traded_deaths",
+                "traded_entry_kills",
+                "traded_entry_deaths",
+                "trade_attempts_pc",
+                "trade_success_pc",
+                "v5",
+                "v4",
+                "v3",
+                "v2",
+                "v1",
+                "clutch_situations",
+                "clutch_rate_pc",
+                "mk_rounds",
+                "mk_rate_pc",
+                "k5",
+                "k4",
+                "k3",
+                "k2",
+                "swing",
+                "impact"
+              ],
               "timeline": [
                 {
                   "round": 1,
@@ -4901,7 +5134,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 2,
@@ -5140,7 +5374,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 3,
@@ -5327,7 +5562,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 4,
@@ -5537,7 +5773,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 5,
@@ -5695,7 +5932,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 6,
@@ -5904,7 +6142,8 @@
                       "context": []
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 7,
@@ -6115,7 +6354,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 8,
@@ -6349,7 +6589,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 9,
@@ -6580,7 +6821,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 10,
@@ -6819,7 +7061,8 @@
                       "context": []
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 11,
@@ -7024,7 +7267,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 12,
@@ -7288,6 +7532,7 @@
                   "bomb_attempts": [
                     {
                       "tick": 89460,
+                      "time": "00:23:17",
                       "kind": "defuseBegin",
                       "name": "{{MSTAT-BOMB-DEFUSE-BEGIN}}",
                       "player": {
@@ -7300,7 +7545,8 @@
                       },
                       "kit": true
                     }
-                  ]
+                  ],
+                  "players": null
                 },
                 {
                   "round": 13,
@@ -7462,7 +7708,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 14,
@@ -7726,7 +7973,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 15,
@@ -7910,7 +8158,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 16,
@@ -8168,7 +8417,8 @@
                       "context": []
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 17,
@@ -8378,7 +8628,8 @@
                       "context": []
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 18,
@@ -8589,7 +8840,8 @@
                       "context": []
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 19,
@@ -8801,7 +9053,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 },
                 {
                   "round": 20,
@@ -9064,6 +9317,7 @@
                   "bomb_attempts": [
                     {
                       "tick": 131888,
+                      "time": "00:34:20",
                       "kind": "defuseBegin",
                       "name": "{{MSTAT-BOMB-DEFUSE-BEGIN}}",
                       "player": {
@@ -9076,7 +9330,8 @@
                       },
                       "kit": false
                     }
-                  ]
+                  ],
+                  "players": null
                 },
                 {
                   "round": 21,
@@ -9285,7 +9540,8 @@
                       ]
                     }
                   ],
-                  "bomb_attempts": []
+                  "bomb_attempts": [],
+                  "players": null
                 }
               ],
               "economy": {
@@ -11754,15 +12010,15 @@
             },
             "heatmap": {
               "radar": {
-                "calibrated": false,
-                "name": ""
+                "calibrated": true,
+                "name": "de_cache"
               },
               "heatmap": [
                 {
-                  "nx": 0.7811,
-                  "ny": 0.496,
-                  "knx": 0.2308,
-                  "kny": 0.6032,
+                  "nx": 0.54,
+                  "ny": 0.5133,
+                  "knx": 0.2784,
+                  "kny": 0.5833,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "USP-S",
@@ -11771,10 +12027,10 @@
                   "place": "Garage"
                 },
                 {
-                  "nx": 0.2286,
-                  "ny": 0.5971,
-                  "knx": 0.703,
-                  "kny": 0.5215,
+                  "nx": 0.2774,
+                  "ny": 0.5793,
+                  "knx": 0.5028,
+                  "kny": 0.53,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Glock-18",
@@ -11783,10 +12039,10 @@
                   "place": "Connector"
                 },
                 {
-                  "nx": 0.5822,
-                  "ny": 0.1341,
-                  "knx": 0.454,
-                  "kny": 0.2409,
+                  "nx": 0.4454,
+                  "ny": 0.2771,
+                  "knx": 0.3845,
+                  "kny": 0.3468,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "USP-S",
@@ -11795,10 +12051,10 @@
                   "place": "AMain"
                 },
                 {
-                  "nx": 0.2825,
-                  "ny": 0.2471,
-                  "knx": 0.379,
-                  "kny": 0.4947,
+                  "nx": 0.303,
+                  "ny": 0.3508,
+                  "knx": 0.3489,
+                  "kny": 0.5125,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Glock-18",
@@ -11807,10 +12063,10 @@
                   "place": "Toxic"
                 },
                 {
-                  "nx": 0.0329,
-                  "ny": 0.309,
-                  "knx": 0.1027,
-                  "kny": 0.6676,
+                  "nx": 0.1843,
+                  "ny": 0.3913,
+                  "knx": 0.2175,
+                  "kny": 0.6254,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "USP-S",
@@ -11819,10 +12075,10 @@
                   "place": "Truck"
                 },
                 {
-                  "nx": 0.3869,
-                  "ny": 0.2257,
-                  "knx": 0.3141,
-                  "kny": 0.3464,
+                  "nx": 0.3526,
+                  "ny": 0.3369,
+                  "knx": 0.318,
+                  "kny": 0.4157,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Glock-18",
@@ -11831,10 +12087,10 @@
                   "place": "ForkLift"
                 },
                 {
-                  "nx": 0.0212,
-                  "ny": 0.5005,
-                  "knx": 0.0593,
-                  "kny": 0.2031,
+                  "nx": 0.1788,
+                  "ny": 0.5163,
+                  "knx": 0.1969,
+                  "kny": 0.3221,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Glock-18",
@@ -11843,10 +12099,10 @@
                   "place": "CTLane"
                 },
                 {
-                  "nx": 0.5279,
-                  "ny": 0.2215,
-                  "knx": 0.3516,
-                  "kny": 0.223,
+                  "nx": 0.4196,
+                  "ny": 0.3341,
+                  "knx": 0.3358,
+                  "kny": 0.3351,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "USP-S",
@@ -11855,10 +12111,10 @@
                   "place": "ForkLift"
                 },
                 {
-                  "nx": 0.2563,
-                  "ny": 0.0086,
-                  "knx": 0.2529,
-                  "kny": 0.1792,
+                  "nx": 0.2905,
+                  "ny": 0.1951,
+                  "knx": 0.2889,
+                  "kny": 0.3065,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "USP-S",
@@ -11867,10 +12123,10 @@
                   "place": "Quad"
                 },
                 {
-                  "nx": 0.2941,
-                  "ny": 0.2753,
-                  "knx": 0.3917,
-                  "kny": 0.5368,
+                  "nx": 0.3085,
+                  "ny": 0.3693,
+                  "knx": 0.3549,
+                  "kny": 0.54,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -11879,10 +12135,10 @@
                   "place": "ElectricalBox"
                 },
                 {
-                  "nx": 0.4099,
-                  "ny": 0.7011,
-                  "knx": 0.5073,
-                  "kny": 0.6938,
+                  "nx": 0.3635,
+                  "ny": 0.6473,
+                  "knx": 0.4098,
+                  "kny": 0.6425,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -11891,10 +12147,10 @@
                   "place": "Checkers"
                 },
                 {
-                  "nx": 0.3812,
-                  "ny": 0.878,
-                  "knx": 0.1177,
-                  "kny": 0.8351,
+                  "nx": 0.3499,
+                  "ny": 0.7628,
+                  "knx": 0.2247,
+                  "kny": 0.7347,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "MP9",
@@ -11903,10 +12159,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.292,
-                  "ny": 0.1291,
-                  "knx": 0.3944,
-                  "kny": 0.6049,
+                  "nx": 0.3075,
+                  "ny": 0.2738,
+                  "knx": 0.3562,
+                  "kny": 0.5844,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -11915,10 +12171,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.0646,
-                  "ny": 0.7542,
-                  "knx": 0.1332,
-                  "kny": 0.8639,
+                  "nx": 0.1994,
+                  "ny": 0.682,
+                  "knx": 0.232,
+                  "kny": 0.7535,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "Galil AR",
@@ -11927,10 +12183,10 @@
                   "place": "TreeRoom"
                 },
                 {
-                  "nx": 0.2354,
-                  "ny": 0.8593,
-                  "knx": 0.2446,
-                  "kny": 0.9094,
+                  "nx": 0.2806,
+                  "ny": 0.7506,
+                  "knx": 0.2849,
+                  "kny": 0.7832,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -11939,10 +12195,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.2473,
-                  "ny": 0.9356,
-                  "knx": 0.3497,
-                  "kny": 0.6968,
+                  "nx": 0.2863,
+                  "ny": 0.8004,
+                  "knx": 0.3349,
+                  "kny": 0.6444,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "MP9",
@@ -11951,10 +12207,10 @@
                   "place": "Headshot"
                 },
                 {
-                  "nx": 0.3853,
-                  "ny": 0.6966,
-                  "knx": 0.1853,
-                  "kny": 0.8602,
+                  "nx": 0.3518,
+                  "ny": 0.6443,
+                  "knx": 0.2568,
+                  "kny": 0.7511,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -11963,10 +12219,10 @@
                   "place": "Checkers"
                 },
                 {
-                  "nx": 0.6513,
-                  "ny": 0.511,
-                  "knx": 0.2795,
-                  "kny": 0.4765,
+                  "nx": 0.4783,
+                  "ny": 0.5231,
+                  "knx": 0.3015,
+                  "kny": 0.5006,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "FAMAS",
@@ -11975,10 +12231,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.4364,
-                  "ny": 0.1069,
-                  "knx": 0.4137,
-                  "kny": 0.2371,
+                  "nx": 0.3761,
+                  "ny": 0.2593,
+                  "knx": 0.3653,
+                  "kny": 0.3443,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "FAMAS",
@@ -11987,10 +12243,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.6506,
-                  "ny": 0.0968,
-                  "knx": 0.647,
-                  "kny": 0.4236,
+                  "nx": 0.478,
+                  "ny": 0.2527,
+                  "knx": 0.4763,
+                  "kny": 0.4661,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "M4A4",
@@ -11999,10 +12255,10 @@
                   "place": "AMain"
                 },
                 {
-                  "nx": 0.3822,
-                  "ny": 0.0538,
-                  "knx": 0.2612,
-                  "kny": 0.1011,
+                  "nx": 0.3504,
+                  "ny": 0.2247,
+                  "knx": 0.2928,
+                  "kny": 0.2555,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "FAMAS",
@@ -12011,10 +12267,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.2919,
-                  "ny": 0.6116,
-                  "knx": 0.4448,
-                  "kny": 0.4736,
+                  "nx": 0.3075,
+                  "ny": 0.5888,
+                  "knx": 0.3801,
+                  "kny": 0.4987,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12023,10 +12279,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.3118,
-                  "ny": 0.5017,
-                  "knx": 0.7707,
-                  "kny": 0.5329,
+                  "nx": 0.3169,
+                  "ny": 0.517,
+                  "knx": 0.535,
+                  "kny": 0.5374,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "M4A4",
@@ -12035,10 +12291,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.3561,
-                  "ny": 0.6897,
-                  "knx": 0.2527,
-                  "kny": 0.9521,
+                  "nx": 0.3379,
+                  "ny": 0.6398,
+                  "knx": 0.2888,
+                  "kny": 0.8111,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "M4A1",
@@ -12047,10 +12303,10 @@
                   "place": "Checkers"
                 },
                 {
-                  "nx": 0.3442,
-                  "ny": 0.5926,
-                  "knx": 0.7236,
-                  "kny": 0.5277,
+                  "nx": 0.3323,
+                  "ny": 0.5764,
+                  "knx": 0.5126,
+                  "kny": 0.5341,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Desert Eagle",
@@ -12059,10 +12315,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.2362,
-                  "ny": 0.9154,
-                  "knx": 0.3897,
-                  "kny": 0.6721,
+                  "nx": 0.2809,
+                  "ny": 0.7871,
+                  "knx": 0.3539,
+                  "kny": 0.6283,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Glock-18",
@@ -12071,10 +12327,10 @@
                   "place": "Headshot"
                 },
                 {
-                  "nx": 0.4695,
-                  "ny": 0.833,
-                  "knx": 0.0843,
-                  "kny": 0.8378,
+                  "nx": 0.3919,
+                  "ny": 0.7334,
+                  "knx": 0.2087,
+                  "kny": 0.7365,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "FAMAS",
@@ -12083,10 +12339,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.32,
-                  "ny": 0.6254,
-                  "knx": 0.1441,
-                  "kny": 0.5275,
+                  "nx": 0.3208,
+                  "ny": 0.5978,
+                  "knx": 0.2372,
+                  "kny": 0.5339,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12095,10 +12351,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.4012,
-                  "ny": 0.8341,
-                  "knx": 0.0587,
-                  "kny": 0.8162,
+                  "nx": 0.3594,
+                  "ny": 0.7341,
+                  "knx": 0.1966,
+                  "kny": 0.7224,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "FAMAS",
@@ -12107,10 +12363,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.528,
-                  "ny": 0.6944,
-                  "knx": 0.3501,
-                  "kny": 0.6946,
+                  "nx": 0.4197,
+                  "ny": 0.6429,
+                  "knx": 0.3351,
+                  "kny": 0.643,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12119,10 +12375,10 @@
                   "place": "Checkers"
                 },
                 {
-                  "nx": 0.3649,
-                  "ny": 0.5929,
-                  "knx": 0.4441,
-                  "kny": 0.6325,
+                  "nx": 0.3422,
+                  "ny": 0.5766,
+                  "knx": 0.3798,
+                  "kny": 0.6024,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12131,10 +12387,10 @@
                   "place": "Sandbags"
                 },
                 {
-                  "nx": 0.5022,
-                  "ny": 0.2312,
-                  "knx": 0.6407,
-                  "kny": 0.0509,
+                  "nx": 0.4074,
+                  "ny": 0.3405,
+                  "knx": 0.4732,
+                  "kny": 0.2227,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12143,10 +12399,10 @@
                   "place": "ForkLift"
                 },
                 {
-                  "nx": 0.5448,
-                  "ny": 0.0702,
-                  "knx": 0.5795,
-                  "kny": 0.1278,
+                  "nx": 0.4277,
+                  "ny": 0.2353,
+                  "knx": 0.4442,
+                  "kny": 0.2729,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12155,10 +12411,10 @@
                   "place": "ABoost"
                 },
                 {
-                  "nx": 0.2587,
-                  "ny": 0.9619,
-                  "knx": 0.3684,
-                  "kny": 0.6682,
+                  "nx": 0.2916,
+                  "ny": 0.8175,
+                  "knx": 0.3438,
+                  "kny": 0.6258,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12167,10 +12423,10 @@
                   "place": "Headshot"
                 },
                 {
-                  "nx": 0.1219,
-                  "ny": 0.5276,
-                  "knx": 0.2483,
-                  "kny": 0.5849,
+                  "nx": 0.2266,
+                  "ny": 0.534,
+                  "knx": 0.2867,
+                  "kny": 0.5714,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12179,10 +12435,10 @@
                   "place": "Connector"
                 },
                 {
-                  "nx": 0.342,
-                  "ny": 0.7397,
-                  "knx": 0.7437,
-                  "kny": 0.8703,
+                  "nx": 0.3313,
+                  "ny": 0.6724,
+                  "knx": 0.5222,
+                  "kny": 0.7577,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12191,10 +12447,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.6807,
-                  "ny": 0.5177,
-                  "knx": 0.3497,
-                  "kny": 0.456,
+                  "nx": 0.4923,
+                  "ny": 0.5275,
+                  "knx": 0.3349,
+                  "kny": 0.4873,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "Desert Eagle",
@@ -12203,10 +12459,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.3499,
-                  "ny": 0.4556,
-                  "knx": 0.7818,
-                  "kny": 0.5457,
+                  "nx": 0.335,
+                  "ny": 0.487,
+                  "knx": 0.5403,
+                  "kny": 0.5458,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -12215,10 +12471,10 @@
                   "place": "Highway"
                 },
                 {
-                  "nx": 0.7515,
-                  "ny": 0.5768,
-                  "knx": 0.9082,
-                  "kny": 0.594,
+                  "nx": 0.5259,
+                  "ny": 0.5661,
+                  "knx": 0.6004,
+                  "kny": 0.5774,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "M4A1",
@@ -12227,10 +12483,10 @@
                   "place": "Garage"
                 },
                 {
-                  "nx": 0.715,
-                  "ny": 0.5157,
-                  "knx": 0.8376,
-                  "kny": 0.598,
+                  "nx": 0.5086,
+                  "ny": 0.5262,
+                  "knx": 0.5668,
+                  "kny": 0.58,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "M4A1",
@@ -12239,10 +12495,10 @@
                   "place": "Garage"
                 },
                 {
-                  "nx": 0.3607,
-                  "ny": 0.0536,
-                  "knx": 0.1989,
-                  "kny": 0.2276,
+                  "nx": 0.3402,
+                  "ny": 0.2245,
+                  "knx": 0.2632,
+                  "kny": 0.3381,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AWP",
@@ -12251,10 +12507,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.3621,
-                  "ny": 0.7342,
-                  "knx": 0.4224,
-                  "kny": 0.9242,
+                  "nx": 0.3408,
+                  "ny": 0.6689,
+                  "knx": 0.3695,
+                  "kny": 0.7929,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "MP9",
@@ -12263,10 +12519,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.6065,
-                  "ny": 0.865,
-                  "knx": 0.355,
-                  "kny": 0.7081,
+                  "nx": 0.457,
+                  "ny": 0.7543,
+                  "knx": 0.3375,
+                  "kny": 0.6518,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AWP",
@@ -12275,10 +12531,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.5983,
-                  "ny": 0.8375,
-                  "knx": 0.3476,
-                  "kny": 0.7038,
+                  "nx": 0.4531,
+                  "ny": 0.7363,
+                  "knx": 0.3339,
+                  "kny": 0.649,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AWP",
@@ -12287,10 +12543,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.5059,
-                  "ny": 0.7009,
-                  "knx": 0.3926,
-                  "kny": 0.6776,
+                  "nx": 0.4092,
+                  "ny": 0.6471,
+                  "knx": 0.3553,
+                  "kny": 0.6319,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AWP",
@@ -12299,10 +12555,10 @@
                   "place": "Checkers"
                 },
                 {
-                  "nx": 0.3872,
-                  "ny": 0.6976,
-                  "knx": 0.5236,
-                  "kny": 0.6937,
+                  "nx": 0.3527,
+                  "ny": 0.645,
+                  "knx": 0.4176,
+                  "kny": 0.6425,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12311,10 +12567,10 @@
                   "place": "Checkers"
                 },
                 {
-                  "nx": 0.422,
-                  "ny": 0.9835,
-                  "knx": 0.4643,
-                  "kny": 0.9556,
+                  "nx": 0.3693,
+                  "ny": 0.8316,
+                  "knx": 0.3894,
+                  "kny": 0.8134,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "M4A1",
@@ -12323,10 +12579,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.4674,
-                  "ny": 0.9656,
-                  "knx": 0.3617,
-                  "kny": 0.7638,
+                  "nx": 0.3909,
+                  "ny": 0.82,
+                  "knx": 0.3406,
+                  "kny": 0.6882,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12335,10 +12591,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.328,
-                  "ny": 0.8239,
-                  "knx": 0.0357,
-                  "kny": 0.8148,
+                  "nx": 0.3246,
+                  "ny": 0.7275,
+                  "knx": 0.1857,
+                  "kny": 0.7215,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AWP",
@@ -12347,10 +12603,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.5524,
-                  "ny": 0.7384,
-                  "knx": 0.6661,
-                  "kny": 0.9613,
+                  "nx": 0.4313,
+                  "ny": 0.6716,
+                  "knx": 0.4853,
+                  "kny": 0.8171,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "MAC-10",
@@ -12359,10 +12615,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.3644,
-                  "ny": 0.5996,
-                  "knx": 0.7591,
-                  "kny": 0.4924,
+                  "nx": 0.3419,
+                  "ny": 0.581,
+                  "knx": 0.5295,
+                  "kny": 0.511,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Desert Eagle",
@@ -12371,10 +12627,10 @@
                   "place": "Sandbags"
                 },
                 {
-                  "nx": 0.4778,
-                  "ny": 0.0612,
-                  "knx": 0.3557,
-                  "kny": 0.2705,
+                  "nx": 0.3958,
+                  "ny": 0.2295,
+                  "knx": 0.3378,
+                  "kny": 0.3661,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12383,10 +12639,10 @@
                   "place": "Squeaky"
                 },
                 {
-                  "nx": 0.5146,
-                  "ny": 0.5696,
-                  "knx": 0.1917,
-                  "kny": 0.5831,
+                  "nx": 0.4133,
+                  "ny": 0.5614,
+                  "knx": 0.2598,
+                  "kny": 0.5702,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AWP",
@@ -12395,10 +12651,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.3402,
-                  "ny": 0.3237,
-                  "knx": 0.3726,
-                  "kny": 0.2309,
+                  "nx": 0.3304,
+                  "ny": 0.4009,
+                  "knx": 0.3458,
+                  "kny": 0.3403,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "MAC-10",
@@ -12407,10 +12663,10 @@
                   "place": "Highway"
                 },
                 {
-                  "nx": 0.2742,
-                  "ny": 0.2797,
-                  "knx": 0.0333,
-                  "kny": 0.2947,
+                  "nx": 0.299,
+                  "ny": 0.3722,
+                  "knx": 0.1845,
+                  "kny": 0.3819,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AWP",
@@ -12419,10 +12675,10 @@
                   "place": "Highway"
                 },
                 {
-                  "nx": 0.2422,
-                  "ny": 0.1939,
-                  "knx": 0.2511,
-                  "kny": 0.0003,
+                  "nx": 0.2838,
+                  "ny": 0.3161,
+                  "knx": 0.2881,
+                  "kny": 0.1897,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "MAC-10",
@@ -12431,10 +12687,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.5596,
-                  "ny": 0.1475,
-                  "knx": 0.6208,
-                  "kny": 0.1629,
+                  "nx": 0.4347,
+                  "ny": 0.2858,
+                  "knx": 0.4638,
+                  "kny": 0.2959,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "MAC-10",
@@ -12443,10 +12699,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.5742,
-                  "ny": 0.5762,
-                  "knx": 0.7791,
-                  "kny": 0.505,
+                  "nx": 0.4416,
+                  "ny": 0.5657,
+                  "knx": 0.5391,
+                  "kny": 0.5192,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12455,10 +12711,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.7665,
-                  "ny": 0.5292,
-                  "knx": 0.3696,
-                  "kny": 0.4582,
+                  "nx": 0.533,
+                  "ny": 0.5351,
+                  "knx": 0.3444,
+                  "kny": 0.4886,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AWP",
@@ -12467,10 +12723,10 @@
                   "place": "Garage"
                 },
                 {
-                  "nx": 0.2713,
-                  "ny": 0.6991,
-                  "knx": 0.2711,
-                  "kny": 0.7078,
+                  "nx": 0.2977,
+                  "ny": 0.6459,
+                  "knx": 0.2976,
+                  "kny": 0.6516,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12479,10 +12735,10 @@
                   "place": "Checkers"
                 },
                 {
-                  "nx": 0.2721,
-                  "ny": 0.9558,
-                  "knx": 0.3556,
-                  "kny": 0.6669,
+                  "nx": 0.298,
+                  "ny": 0.8135,
+                  "knx": 0.3377,
+                  "kny": 0.6249,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -12491,10 +12747,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.2762,
-                  "ny": 0.3502,
-                  "knx": 0.4019,
-                  "kny": 0.2124,
+                  "nx": 0.3,
+                  "ny": 0.4182,
+                  "knx": 0.3597,
+                  "kny": 0.3282,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "M4A1",
@@ -12503,10 +12759,10 @@
                   "place": "Highway"
                 },
                 {
-                  "nx": 0.3048,
-                  "ny": 0.9606,
-                  "knx": 0.2069,
-                  "kny": 0.7512,
+                  "nx": 0.3136,
+                  "ny": 0.8167,
+                  "knx": 0.267,
+                  "kny": 0.6799,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AWP",
@@ -12515,10 +12771,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.1321,
-                  "ny": 0.6613,
-                  "knx": 0.035,
-                  "kny": 0.7319,
+                  "nx": 0.2315,
+                  "ny": 0.6212,
+                  "knx": 0.1853,
+                  "kny": 0.6674,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -12527,10 +12783,10 @@
                   "place": "Bear"
                 },
                 {
-                  "nx": 0.18,
-                  "ny": 0.7767,
-                  "knx": 0.5718,
-                  "kny": 0.7887,
+                  "nx": 0.2543,
+                  "ny": 0.6966,
+                  "knx": 0.4405,
+                  "kny": 0.7044,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -12539,10 +12795,10 @@
                   "place": "Heaven"
                 },
                 {
-                  "nx": 0.2614,
-                  "ny": 0.6088,
-                  "knx": 0.7449,
-                  "kny": 0.4365,
+                  "nx": 0.2929,
+                  "ny": 0.587,
+                  "knx": 0.5228,
+                  "kny": 0.4745,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "M4A1",
@@ -12551,10 +12807,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.79,
-                  "ny": 0.5526,
-                  "knx": 0.3549,
-                  "kny": 0.4567,
+                  "nx": 0.5442,
+                  "ny": 0.5503,
+                  "knx": 0.3374,
+                  "kny": 0.4877,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "Desert Eagle",
@@ -12563,10 +12819,10 @@
                   "place": "Garage"
                 },
                 {
-                  "nx": 0.6695,
-                  "ny": 0.4103,
-                  "knx": 0.6023,
-                  "kny": 0.2809,
+                  "nx": 0.487,
+                  "ny": 0.4574,
+                  "knx": 0.455,
+                  "kny": 0.3729,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "M4A1",
@@ -12575,10 +12831,10 @@
                   "place": "AStairs"
                 },
                 {
-                  "nx": 0.3519,
-                  "ny": 0.4828,
-                  "knx": 0.7496,
-                  "kny": 0.5384,
+                  "nx": 0.336,
+                  "ny": 0.5047,
+                  "knx": 0.525,
+                  "kny": 0.541,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -12587,10 +12843,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.8946,
-                  "ny": 0.4417,
-                  "knx": 0.7995,
-                  "kny": 0.4505,
+                  "nx": 0.5939,
+                  "ny": 0.4779,
+                  "knx": 0.5487,
+                  "kny": 0.4837,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "M4A1",
@@ -12599,10 +12855,10 @@
                   "place": "OutsideA"
                 },
                 {
-                  "nx": 0.7969,
-                  "ny": 0.4481,
-                  "knx": 0.8311,
-                  "kny": 0.3615,
+                  "nx": 0.5475,
+                  "ny": 0.4821,
+                  "knx": 0.5638,
+                  "kny": 0.4255,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12611,10 +12867,10 @@
                   "place": "OutsideA"
                 },
                 {
-                  "nx": 0.9008,
-                  "ny": 0.5737,
-                  "knx": 1,
-                  "kny": 0.393,
+                  "nx": 0.5969,
+                  "ny": 0.5641,
+                  "knx": 0.644,
+                  "kny": 0.4461,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12623,10 +12879,10 @@
                   "place": "Garage"
                 },
                 {
-                  "nx": 0.7711,
-                  "ny": 0.5314,
-                  "knx": 0.8384,
-                  "kny": 0.6224,
+                  "nx": 0.5353,
+                  "ny": 0.5365,
+                  "knx": 0.5672,
+                  "kny": 0.5959,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "USP-S",
@@ -12635,10 +12891,10 @@
                   "place": "Garage"
                 },
                 {
-                  "nx": 0.6043,
-                  "ny": 0.6326,
-                  "knx": 0.274,
-                  "kny": 0.3923,
+                  "nx": 0.456,
+                  "ny": 0.6025,
+                  "knx": 0.299,
+                  "kny": 0.4456,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12647,10 +12903,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.387,
-                  "ny": 0.1324,
-                  "knx": 0.3626,
-                  "kny": 0.2818,
+                  "nx": 0.3527,
+                  "ny": 0.2759,
+                  "knx": 0.3411,
+                  "kny": 0.3735,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12659,10 +12915,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.478,
-                  "ny": 0.0416,
-                  "knx": 0.3404,
-                  "kny": 0.2759,
+                  "nx": 0.3959,
+                  "ny": 0.2167,
+                  "knx": 0.3305,
+                  "kny": 0.3696,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12671,10 +12927,10 @@
                   "place": "Squeaky"
                 },
                 {
-                  "nx": 0.3198,
-                  "ny": 0.254,
-                  "knx": 0.537,
-                  "kny": 0.198,
+                  "nx": 0.3207,
+                  "ny": 0.3553,
+                  "knx": 0.424,
+                  "kny": 0.3188,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Desert Eagle",
@@ -12683,10 +12939,10 @@
                   "place": "Toxic"
                 },
                 {
-                  "nx": 0.5456,
-                  "ny": 0.2305,
-                  "knx": 0.0403,
-                  "kny": 0.2761,
+                  "nx": 0.428,
+                  "ny": 0.34,
+                  "knx": 0.1879,
+                  "kny": 0.3698,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "M4A1",
@@ -12695,10 +12951,10 @@
                   "place": "ForkLift"
                 },
                 {
-                  "nx": 0.0403,
-                  "ny": 0.2761,
-                  "knx": 0.4315,
-                  "kny": 0.2353,
+                  "nx": 0.1879,
+                  "ny": 0.3698,
+                  "knx": 0.3738,
+                  "kny": 0.3431,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12707,10 +12963,10 @@
                   "place": "Truck"
                 },
                 {
-                  "nx": 0.3738,
-                  "ny": 0.2405,
-                  "knx": 0.4169,
-                  "kny": 0.0016,
+                  "nx": 0.3464,
+                  "ny": 0.3466,
+                  "knx": 0.3669,
+                  "kny": 0.1906,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12719,10 +12975,10 @@
                   "place": "Toxic"
                 },
                 {
-                  "nx": 0.5493,
-                  "ny": 0.8526,
-                  "knx": 0.5034,
-                  "kny": 0.6943,
+                  "nx": 0.4298,
+                  "ny": 0.7462,
+                  "knx": 0.408,
+                  "kny": 0.6428,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "M4A4",
@@ -12731,10 +12987,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.5034,
-                  "ny": 0.6943,
-                  "knx": 0.5454,
-                  "kny": 0.8871,
+                  "nx": 0.408,
+                  "ny": 0.6428,
+                  "knx": 0.428,
+                  "kny": 0.7687,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -12743,10 +12999,10 @@
                   "place": "Checkers"
                 },
                 {
-                  "nx": 0.4542,
-                  "ny": 0.9775,
-                  "knx": 0.4167,
-                  "kny": 0.7492,
+                  "nx": 0.3846,
+                  "ny": 0.8277,
+                  "knx": 0.3668,
+                  "kny": 0.6787,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -12755,10 +13011,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.2511,
-                  "ny": 0.9678,
-                  "knx": 0.4187,
-                  "kny": 0.8941,
+                  "nx": 0.2881,
+                  "ny": 0.8213,
+                  "knx": 0.3677,
+                  "kny": 0.7733,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -12767,10 +13023,10 @@
                   "place": "Headshot"
                 },
                 {
-                  "nx": 0.4171,
-                  "ny": 0.902,
-                  "knx": 0.1873,
-                  "kny": 0.7685,
+                  "nx": 0.367,
+                  "ny": 0.7784,
+                  "knx": 0.2577,
+                  "kny": 0.6912,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12779,10 +13035,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.277,
-                  "ny": 0.4885,
-                  "knx": 0.6881,
-                  "kny": 0.5218,
+                  "nx": 0.3004,
+                  "ny": 0.5084,
+                  "knx": 0.4958,
+                  "kny": 0.5302,
                   "team": "team_3",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12791,10 +13047,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.4071,
-                  "ny": 0.8644,
-                  "knx": 0.1954,
-                  "kny": 0.7768,
+                  "nx": 0.3622,
+                  "ny": 0.7539,
+                  "knx": 0.2616,
+                  "kny": 0.6967,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12803,10 +13059,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.5112,
-                  "ny": 0.7511,
-                  "knx": 0.1281,
-                  "kny": 0.8693,
+                  "nx": 0.4117,
+                  "ny": 0.6799,
+                  "knx": 0.2296,
+                  "kny": 0.757,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12815,10 +13071,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.3909,
-                  "ny": 0.9012,
-                  "knx": 0.2027,
-                  "kny": 0.8403,
+                  "nx": 0.3545,
+                  "ny": 0.7779,
+                  "knx": 0.265,
+                  "kny": 0.7382,
                   "team": "team_2",
                   "side": "T",
                   "weapon": "AK-47",
@@ -12827,10 +13083,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.0508,
-                  "ny": 0.5519,
-                  "knx": 0.1883,
-                  "kny": 0.5429,
+                  "nx": 0.1928,
+                  "ny": 0.5499,
+                  "knx": 0.2582,
+                  "kny": 0.544,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Tec-9",
@@ -12839,10 +13095,10 @@
                   "place": "CTLane"
                 },
                 {
-                  "nx": 0.349,
-                  "ny": 0.072,
-                  "knx": 0.5491,
-                  "kny": 0.1027,
+                  "nx": 0.3346,
+                  "ny": 0.2365,
+                  "knx": 0.4297,
+                  "kny": 0.2566,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Glock-18",
@@ -12851,10 +13107,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.0436,
-                  "ny": 0.5133,
-                  "knx": 0.1888,
-                  "kny": 0.5484,
+                  "nx": 0.1894,
+                  "ny": 0.5246,
+                  "knx": 0.2584,
+                  "kny": 0.5475,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Tec-9",
@@ -12863,10 +13119,10 @@
                   "place": "CTLane"
                 },
                 {
-                  "nx": 0.0237,
-                  "ny": 0.3265,
-                  "knx": 0.118,
-                  "kny": 0.2275,
+                  "nx": 0.1799,
+                  "ny": 0.4027,
+                  "knx": 0.2248,
+                  "kny": 0.3381,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Glock-18",
@@ -12875,10 +13131,10 @@
                   "place": "Truck"
                 },
                 {
-                  "nx": 0.1027,
-                  "ny": 0.7668,
-                  "knx": 0.0317,
-                  "kny": 0.5115,
+                  "nx": 0.2175,
+                  "ny": 0.6902,
+                  "knx": 0.1838,
+                  "kny": 0.5235,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Tec-9",
@@ -12887,10 +13143,10 @@
                   "place": "TreeRoom"
                 },
                 {
-                  "nx": 0.4747,
-                  "ny": 0.2365,
-                  "knx": 0.5785,
-                  "kny": 0.1427,
+                  "nx": 0.3943,
+                  "ny": 0.3439,
+                  "knx": 0.4437,
+                  "kny": 0.2827,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Tec-9",
@@ -12899,10 +13155,10 @@
                   "place": "Catwalk"
                 },
                 {
-                  "nx": 0.5618,
-                  "ny": 0.7466,
-                  "knx": 0.5686,
-                  "kny": 0.8326,
+                  "nx": 0.4357,
+                  "ny": 0.6769,
+                  "knx": 0.439,
+                  "kny": 0.7331,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -12911,10 +13167,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.5514,
-                  "ny": 0.8329,
-                  "knx": 0.478,
-                  "kny": 0.7774,
+                  "nx": 0.4308,
+                  "ny": 0.7333,
+                  "knx": 0.3959,
+                  "kny": 0.6971,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "Nova",
@@ -12923,10 +13179,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.464,
-                  "ny": 0.0919,
-                  "knx": 0.3437,
-                  "kny": 0.0646,
+                  "nx": 0.3892,
+                  "ny": 0.2495,
+                  "knx": 0.3321,
+                  "kny": 0.2317,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "USP-S",
@@ -12935,10 +13191,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.4577,
-                  "ny": 0.7781,
-                  "knx": 0.7859,
-                  "kny": 0.9137,
+                  "nx": 0.3862,
+                  "ny": 0.6975,
+                  "knx": 0.5423,
+                  "kny": 0.7861,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12947,10 +13203,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.3595,
-                  "ny": 0.0469,
-                  "knx": 0.2338,
-                  "kny": 0.0474,
+                  "nx": 0.3396,
+                  "ny": 0.2201,
+                  "knx": 0.2798,
+                  "kny": 0.2204,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Tec-9",
@@ -12959,10 +13215,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.09,
-                  "ny": 0.2812,
-                  "knx": 0.0382,
-                  "kny": 0.3156,
+                  "nx": 0.2115,
+                  "ny": 0.3731,
+                  "knx": 0.1869,
+                  "kny": 0.3956,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "Desert Eagle",
@@ -12971,10 +13227,10 @@
                   "place": "Truck"
                 },
                 {
-                  "nx": 0.2692,
-                  "ny": 0.1765,
-                  "knx": 0.0403,
-                  "kny": 0.3158,
+                  "nx": 0.2967,
+                  "ny": 0.3047,
+                  "knx": 0.1879,
+                  "kny": 0.3957,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "Desert Eagle",
@@ -12983,10 +13239,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.041,
-                  "ny": 0.3163,
-                  "knx": 0.3896,
-                  "kny": 0.1743,
+                  "nx": 0.1882,
+                  "ny": 0.3961,
+                  "knx": 0.3539,
+                  "kny": 0.3033,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -12995,10 +13251,10 @@
                   "place": "Truck"
                 },
                 {
-                  "nx": 0.5108,
-                  "ny": 0,
-                  "knx": 0.3192,
-                  "kny": 0.3197,
+                  "nx": 0.4115,
+                  "ny": 0.1895,
+                  "knx": 0.3204,
+                  "kny": 0.3982,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13007,10 +13263,10 @@
                   "place": "Squeaky"
                 },
                 {
-                  "nx": 0.2456,
-                  "ny": 0.037,
-                  "knx": 0.6312,
-                  "kny": 0.148,
+                  "nx": 0.2855,
+                  "ny": 0.2137,
+                  "knx": 0.4687,
+                  "kny": 0.2861,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13019,10 +13275,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.5383,
-                  "ny": 0.1817,
-                  "knx": 0.4656,
-                  "kny": 0.2251,
+                  "nx": 0.4246,
+                  "ny": 0.3082,
+                  "knx": 0.39,
+                  "kny": 0.3365,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13031,10 +13287,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.6565,
-                  "ny": 0.1522,
-                  "knx": 0.3408,
-                  "kny": 0.0684,
+                  "nx": 0.4808,
+                  "ny": 0.2889,
+                  "knx": 0.3307,
+                  "kny": 0.2342,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13043,10 +13299,10 @@
                   "place": "AMain"
                 },
                 {
-                  "nx": 0.5531,
-                  "ny": 0.7746,
-                  "knx": 0.4969,
-                  "kny": 0.681,
+                  "nx": 0.4316,
+                  "ny": 0.6953,
+                  "knx": 0.4049,
+                  "kny": 0.6341,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "MP9",
@@ -13055,10 +13311,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.585,
-                  "ny": 0.1465,
-                  "knx": 0.4645,
-                  "kny": 0.2195,
+                  "nx": 0.4468,
+                  "ny": 0.2852,
+                  "knx": 0.3895,
+                  "kny": 0.3328,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13067,10 +13323,10 @@
                   "place": "AMain"
                 },
                 {
-                  "nx": 0.241,
-                  "ny": 0.8347,
-                  "knx": 0.4415,
-                  "kny": 0.766,
+                  "nx": 0.2833,
+                  "ny": 0.7345,
+                  "knx": 0.3786,
+                  "kny": 0.6896,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Tec-9",
@@ -13079,10 +13335,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.2454,
-                  "ny": 0.8258,
-                  "knx": 0.4465,
-                  "kny": 0.772,
+                  "nx": 0.2853,
+                  "ny": 0.7287,
+                  "knx": 0.3809,
+                  "kny": 0.6935,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Glock-18",
@@ -13091,10 +13347,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.1041,
-                  "ny": 0.6423,
-                  "knx": 0,
-                  "kny": 0.8628,
+                  "nx": 0.2182,
+                  "ny": 0.6089,
+                  "knx": 0.1687,
+                  "kny": 0.7528,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13103,10 +13359,10 @@
                   "place": "CTLane"
                 },
                 {
-                  "nx": 0.7663,
-                  "ny": 0.9438,
-                  "knx": 0.7481,
-                  "kny": 0.7126,
+                  "nx": 0.533,
+                  "ny": 0.8057,
+                  "knx": 0.5243,
+                  "kny": 0.6547,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13115,10 +13371,10 @@
                   "place": "SunRoom"
                 },
                 {
-                  "nx": 0.5495,
-                  "ny": 0.7373,
-                  "knx": 0.5932,
-                  "kny": 0.8636,
+                  "nx": 0.4299,
+                  "ny": 0.6709,
+                  "knx": 0.4507,
+                  "kny": 0.7534,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13127,10 +13383,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.0331,
-                  "ny": 0.3472,
-                  "knx": 0.0348,
-                  "kny": 0.828,
+                  "nx": 0.1844,
+                  "ny": 0.4162,
+                  "knx": 0.1852,
+                  "kny": 0.7301,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13139,10 +13395,10 @@
                   "place": "Truck"
                 },
                 {
-                  "nx": 0.1333,
-                  "ny": 0.8374,
-                  "knx": 0.5279,
-                  "kny": 0.7815,
+                  "nx": 0.232,
+                  "ny": 0.7363,
+                  "knx": 0.4196,
+                  "kny": 0.6998,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13151,10 +13407,10 @@
                   "place": "TreeRoom"
                 },
                 {
-                  "nx": 0.2511,
-                  "ny": 0.9565,
-                  "knx": 0.3314,
-                  "kny": 0.7905,
+                  "nx": 0.2881,
+                  "ny": 0.814,
+                  "knx": 0.3262,
+                  "kny": 0.7056,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13163,10 +13419,10 @@
                   "place": "Headshot"
                 },
                 {
-                  "nx": 0.3837,
-                  "ny": 0.9021,
-                  "knx": 0.0433,
-                  "kny": 0.7872,
+                  "nx": 0.3511,
+                  "ny": 0.7785,
+                  "knx": 0.1893,
+                  "kny": 0.7035,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13175,10 +13431,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.4344,
-                  "ny": 0.5709,
-                  "knx": 0.7717,
-                  "kny": 0.5164,
+                  "nx": 0.3752,
+                  "ny": 0.5622,
+                  "knx": 0.5355,
+                  "kny": 0.5266,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13187,10 +13443,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.3547,
-                  "ny": 0.6121,
-                  "knx": 0.6438,
-                  "kny": 0.4734,
+                  "nx": 0.3373,
+                  "ny": 0.5891,
+                  "knx": 0.4747,
+                  "kny": 0.4986,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13199,10 +13455,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.3023,
-                  "ny": 0.1389,
-                  "knx": 0.3356,
-                  "kny": 0.5237,
+                  "nx": 0.3124,
+                  "ny": 0.2802,
+                  "knx": 0.3282,
+                  "kny": 0.5314,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13211,10 +13467,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.2641,
-                  "ny": 0.236,
-                  "knx": 0.0404,
-                  "kny": 0.3081,
+                  "nx": 0.2942,
+                  "ny": 0.3436,
+                  "knx": 0.1879,
+                  "kny": 0.3907,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "Desert Eagle",
@@ -13223,10 +13479,10 @@
                   "place": "Ladder"
                 },
                 {
-                  "nx": 0.2126,
-                  "ny": 0.2288,
-                  "knx": 0.0418,
-                  "kny": 0.3128,
+                  "nx": 0.2697,
+                  "ny": 0.3389,
+                  "knx": 0.1886,
+                  "kny": 0.3938,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "Desert Eagle",
@@ -13235,10 +13491,10 @@
                   "place": "Highway"
                 },
                 {
-                  "nx": 0.0445,
-                  "ny": 0.5929,
-                  "knx": 0.1582,
-                  "kny": 0.5253,
+                  "nx": 0.1899,
+                  "ny": 0.5766,
+                  "knx": 0.2439,
+                  "kny": 0.5324,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13247,10 +13503,10 @@
                   "place": "CTLane"
                 },
                 {
-                  "nx": 0.0454,
-                  "ny": 0.3351,
-                  "knx": 0.0967,
-                  "kny": 0.5482,
+                  "nx": 0.1903,
+                  "ny": 0.4083,
+                  "knx": 0.2147,
+                  "kny": 0.5474,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13259,10 +13515,10 @@
                   "place": "Truck"
                 },
                 {
-                  "nx": 0.5888,
-                  "ny": 0.6286,
-                  "knx": 0.3128,
-                  "kny": 0.4365,
+                  "nx": 0.4486,
+                  "ny": 0.5999,
+                  "knx": 0.3174,
+                  "kny": 0.4745,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13271,10 +13527,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.5214,
-                  "ny": 0.5406,
-                  "knx": 0.3043,
-                  "kny": 0.4633,
+                  "nx": 0.4165,
+                  "ny": 0.5424,
+                  "knx": 0.3133,
+                  "kny": 0.492,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13283,10 +13539,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.3523,
-                  "ny": 0.405,
-                  "knx": 0.3692,
-                  "kny": 0.5,
+                  "nx": 0.3361,
+                  "ny": 0.454,
+                  "knx": 0.3442,
+                  "kny": 0.516,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13295,10 +13551,10 @@
                   "place": "Highway"
                 },
                 {
-                  "nx": 0.4167,
-                  "ny": 0.183,
-                  "knx": 0.0422,
-                  "kny": 0.3049,
+                  "nx": 0.3668,
+                  "ny": 0.309,
+                  "knx": 0.1888,
+                  "kny": 0.3886,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "Desert Eagle",
@@ -13307,10 +13563,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.5475,
-                  "ny": 0.2063,
-                  "knx": 0.3786,
-                  "kny": 0.0679,
+                  "nx": 0.4289,
+                  "ny": 0.3242,
+                  "knx": 0.3487,
+                  "kny": 0.2338,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "MP9",
@@ -13319,10 +13575,10 @@
                   "place": "ForkLift"
                 },
                 {
-                  "nx": 0.289,
-                  "ny": 0.0932,
-                  "knx": 0.3061,
-                  "kny": 0.3278,
+                  "nx": 0.306,
+                  "ny": 0.2504,
+                  "knx": 0.3142,
+                  "kny": 0.4035,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13331,10 +13587,10 @@
                   "place": "BombsiteA"
                 },
                 {
-                  "nx": 0.3341,
-                  "ny": 0.2916,
-                  "knx": 0.0804,
-                  "kny": 0.2028,
+                  "nx": 0.3275,
+                  "ny": 0.3799,
+                  "knx": 0.2069,
+                  "kny": 0.322,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "Desert Eagle",
@@ -13343,10 +13599,10 @@
                   "place": "Highway"
                 },
                 {
-                  "nx": 0.3673,
-                  "ny": 0.5966,
-                  "knx": 0.7531,
-                  "kny": 0.4945,
+                  "nx": 0.3433,
+                  "ny": 0.579,
+                  "knx": 0.5267,
+                  "kny": 0.5124,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Desert Eagle",
@@ -13355,10 +13611,10 @@
                   "place": "Sandbags"
                 },
                 {
-                  "nx": 0.0357,
-                  "ny": 0.8038,
-                  "knx": 0.0783,
-                  "kny": 0.8143,
+                  "nx": 0.1857,
+                  "ny": 0.7143,
+                  "knx": 0.2059,
+                  "kny": 0.7212,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "Nova",
@@ -13367,10 +13623,10 @@
                   "place": "TreeRoom"
                 },
                 {
-                  "nx": 0.1956,
-                  "ny": 0.7616,
-                  "knx": 0.4325,
-                  "kny": 1,
+                  "nx": 0.2617,
+                  "ny": 0.6867,
+                  "knx": 0.3743,
+                  "kny": 0.8424,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -13379,10 +13635,10 @@
                   "place": "Heaven"
                 },
                 {
-                  "nx": 0.246,
-                  "ny": 0.8338,
-                  "knx": 0.2361,
-                  "kny": 0.7799,
+                  "nx": 0.2856,
+                  "ny": 0.7339,
+                  "knx": 0.2809,
+                  "kny": 0.6987,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Tec-9",
@@ -13391,10 +13647,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.2187,
-                  "ny": 0.8404,
-                  "knx": 0.2648,
-                  "kny": 0.7897,
+                  "nx": 0.2727,
+                  "ny": 0.7382,
+                  "knx": 0.2946,
+                  "kny": 0.7051,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Tec-9",
@@ -13403,10 +13659,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.4614,
-                  "ny": 0.9724,
-                  "knx": 0.2143,
-                  "kny": 0.7708,
+                  "nx": 0.388,
+                  "ny": 0.8244,
+                  "knx": 0.2706,
+                  "kny": 0.6928,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13415,10 +13671,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.1987,
-                  "ny": 0.7822,
-                  "knx": 0.5565,
-                  "kny": 0.7925,
+                  "nx": 0.2632,
+                  "ny": 0.7002,
+                  "knx": 0.4332,
+                  "kny": 0.7069,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Desert Eagle",
@@ -13427,10 +13683,10 @@
                   "place": "Heaven"
                 },
                 {
-                  "nx": 0.613,
-                  "ny": 0.8463,
-                  "knx": 0.3675,
-                  "kny": 0.7216,
+                  "nx": 0.4601,
+                  "ny": 0.7421,
+                  "knx": 0.3434,
+                  "kny": 0.6606,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13439,10 +13695,10 @@
                   "place": "BHalls"
                 },
                 {
-                  "nx": 0.5435,
-                  "ny": 0.7468,
-                  "knx": 0.5558,
-                  "kny": 0.8599,
+                  "nx": 0.4271,
+                  "ny": 0.6771,
+                  "knx": 0.4329,
+                  "kny": 0.7509,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13451,10 +13707,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.5645,
-                  "ny": 0.8239,
-                  "knx": 0.4747,
-                  "kny": 0.7687,
+                  "nx": 0.437,
+                  "ny": 0.7274,
+                  "knx": 0.3943,
+                  "kny": 0.6914,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13463,10 +13719,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.6313,
-                  "ny": 0.8506,
-                  "knx": 0.3675,
-                  "kny": 0.7216,
+                  "nx": 0.4688,
+                  "ny": 0.7449,
+                  "knx": 0.3434,
+                  "kny": 0.6606,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13475,10 +13731,10 @@
                   "place": "BHalls"
                 },
                 {
-                  "nx": 0.5204,
-                  "ny": 0.7807,
-                  "knx": 0.5471,
-                  "kny": 0.835,
+                  "nx": 0.4161,
+                  "ny": 0.6992,
+                  "knx": 0.4288,
+                  "kny": 0.7347,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13487,10 +13743,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.2757,
-                  "ny": 0.4773,
-                  "knx": 0.6524,
-                  "kny": 0.5735,
+                  "nx": 0.2997,
+                  "ny": 0.5011,
+                  "knx": 0.4788,
+                  "kny": 0.564,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "FAMAS",
@@ -13499,10 +13755,10 @@
                   "place": "Mid"
                 },
                 {
-                  "nx": 0.5413,
-                  "ny": 0.8447,
-                  "knx": 0.4899,
-                  "kny": 0.762,
+                  "nx": 0.426,
+                  "ny": 0.741,
+                  "knx": 0.4015,
+                  "kny": 0.687,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13511,10 +13767,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.5171,
-                  "ny": 0.7415,
-                  "knx": 0.502,
-                  "kny": 0.686,
+                  "nx": 0.4145,
+                  "ny": 0.6736,
+                  "knx": 0.4073,
+                  "kny": 0.6374,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "FAMAS",
@@ -13523,10 +13779,10 @@
                   "place": "BMain"
                 },
                 {
-                  "nx": 0.3012,
-                  "ny": 0.9349,
-                  "knx": 0.2398,
-                  "kny": 0.8673,
+                  "nx": 0.3119,
+                  "ny": 0.7999,
+                  "knx": 0.2827,
+                  "kny": 0.7558,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "MP9",
@@ -13535,10 +13791,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.4707,
-                  "ny": 0.7621,
-                  "knx": 0.7802,
-                  "kny": 0.9185,
+                  "nx": 0.3924,
+                  "ny": 0.6871,
+                  "knx": 0.5396,
+                  "kny": 0.7892,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -13547,10 +13803,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.4521,
-                  "ny": 0.7612,
-                  "knx": 0.7733,
-                  "kny": 0.9253,
+                  "nx": 0.3836,
+                  "ny": 0.6865,
+                  "knx": 0.5363,
+                  "kny": 0.7937,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -13559,10 +13815,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.4287,
-                  "ny": 0.7981,
-                  "knx": 0.1066,
-                  "kny": 0.8368,
+                  "nx": 0.3725,
+                  "ny": 0.7106,
+                  "knx": 0.2194,
+                  "kny": 0.7359,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "M4A1",
@@ -13571,10 +13827,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.4056,
-                  "ny": 0.8911,
-                  "knx": 0.1966,
-                  "kny": 0.7676,
+                  "nx": 0.3615,
+                  "ny": 0.7713,
+                  "knx": 0.2621,
+                  "kny": 0.6907,
                   "team": "team_3",
                   "side": "T",
                   "weapon": "MP9",
@@ -13583,10 +13839,10 @@
                   "place": "BombsiteB"
                 },
                 {
-                  "nx": 0.0828,
-                  "ny": 0.7691,
-                  "knx": 0.0047,
-                  "kny": 0.8126,
+                  "nx": 0.2081,
+                  "ny": 0.6917,
+                  "knx": 0.1709,
+                  "kny": 0.72,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -13595,10 +13851,10 @@
                   "place": "TreeRoom"
                 },
                 {
-                  "nx": 0.6887,
-                  "ny": 0.8565,
-                  "knx": 0.8212,
-                  "kny": 0.9487,
+                  "nx": 0.4961,
+                  "ny": 0.7487,
+                  "knx": 0.5591,
+                  "kny": 0.8089,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "AK-47",
@@ -13607,10 +13863,10 @@
                   "place": "BHalls"
                 },
                 {
-                  "nx": 0.0997,
-                  "ny": 0.6829,
-                  "knx": 0.0333,
-                  "kny": 0.7543,
+                  "nx": 0.2161,
+                  "ny": 0.6354,
+                  "knx": 0.1845,
+                  "kny": 0.682,
                   "team": "team_2",
                   "side": "CT",
                   "weapon": "Galil AR",
@@ -13622,170 +13878,170 @@
               "zones_centroids": [
                 {
                   "zone": "BombsiteB",
-                  "nx": 0.3692,
-                  "ny": 0.8647,
+                  "nx": 0.3442,
+                  "ny": 0.7541,
                   "count": 27
                 },
                 {
                   "zone": "Mid",
-                  "nx": 0.4328,
-                  "ny": 0.5616,
+                  "nx": 0.3744,
+                  "ny": 0.5562,
                   "count": 17
                 },
                 {
                   "zone": "BombsiteA",
-                  "nx": 0.3684,
-                  "ny": 0.1149,
+                  "nx": 0.3438,
+                  "ny": 0.2645,
                   "count": 16
                 },
                 {
                   "zone": "BMain",
-                  "nx": 0.5514,
-                  "ny": 0.791,
+                  "nx": 0.4308,
+                  "ny": 0.7059,
                   "count": 14
                 },
                 {
                   "zone": "Checkers",
-                  "nx": 0.4184,
-                  "ny": 0.6967,
+                  "nx": 0.3676,
+                  "ny": 0.6444,
                   "count": 8
                 },
                 {
                   "zone": "Garage",
-                  "nx": 0.7823,
-                  "ny": 0.5393,
+                  "nx": 0.5406,
+                  "ny": 0.5417,
                   "count": 7
                 },
                 {
                   "zone": "Highway",
-                  "nx": 0.3056,
-                  "ny": 0.3335,
+                  "nx": 0.314,
+                  "ny": 0.4073,
                   "count": 7
                 },
                 {
                   "zone": "Truck",
-                  "nx": 0.0438,
-                  "ny": 0.3131,
+                  "nx": 0.1895,
+                  "ny": 0.3939,
                   "count": 7
                 },
                 {
                   "zone": "CTLane",
-                  "nx": 0.0607,
-                  "ny": 0.5806,
+                  "nx": 0.1975,
+                  "ny": 0.5686,
                   "count": 6
                 },
                 {
                   "zone": "ForkLift",
-                  "nx": 0.502,
-                  "ny": 0.223,
+                  "nx": 0.4073,
+                  "ny": 0.3351,
                   "count": 5
                 },
                 {
                   "zone": "Headshot",
-                  "nx": 0.2489,
-                  "ny": 0.9474,
+                  "nx": 0.287,
+                  "ny": 0.8081,
                   "count": 5
                 },
                 {
                   "zone": "TreeRoom",
-                  "nx": 0.0838,
-                  "ny": 0.7863,
+                  "nx": 0.2085,
+                  "ny": 0.7029,
                   "count": 5
                 },
                 {
                   "zone": "AMain",
-                  "nx": 0.6186,
-                  "ny": 0.1324,
+                  "nx": 0.4628,
+                  "ny": 0.276,
                   "count": 4
                 },
                 {
                   "zone": "BHalls",
-                  "nx": 0.6443,
-                  "ny": 0.8511,
+                  "nx": 0.475,
+                  "ny": 0.7452,
                   "count": 3
                 },
                 {
                   "zone": "Heaven",
-                  "nx": 0.1914,
-                  "ny": 0.7735,
+                  "nx": 0.2597,
+                  "ny": 0.6945,
                   "count": 3
                 },
                 {
                   "zone": "Sandbags",
-                  "nx": 0.3655,
-                  "ny": 0.5964,
+                  "nx": 0.3425,
+                  "ny": 0.5789,
                   "count": 3
                 },
                 {
                   "zone": "Squeaky",
-                  "nx": 0.4889,
-                  "ny": 0.0343,
+                  "nx": 0.4011,
+                  "ny": 0.2119,
                   "count": 3
                 },
                 {
                   "zone": "Toxic",
-                  "nx": 0.3254,
-                  "ny": 0.2472,
+                  "nx": 0.3234,
+                  "ny": 0.3509,
                   "count": 3
                 },
                 {
                   "zone": "Connector",
-                  "nx": 0.1753,
-                  "ny": 0.5623,
+                  "nx": 0.252,
+                  "ny": 0.5567,
                   "count": 2
                 },
                 {
                   "zone": "OutsideA",
-                  "nx": 0.8458,
-                  "ny": 0.4449,
+                  "nx": 0.5707,
+                  "ny": 0.48,
                   "count": 2
                 },
                 {
                   "zone": "ABoost",
-                  "nx": 0.5448,
-                  "ny": 0.0702,
+                  "nx": 0.4277,
+                  "ny": 0.2353,
                   "count": 1
                 },
                 {
                   "zone": "AStairs",
-                  "nx": 0.6695,
-                  "ny": 0.4103,
+                  "nx": 0.487,
+                  "ny": 0.4574,
                   "count": 1
                 },
                 {
                   "zone": "Bear",
-                  "nx": 0.1321,
-                  "ny": 0.6613,
+                  "nx": 0.2315,
+                  "ny": 0.6212,
                   "count": 1
                 },
                 {
                   "zone": "Catwalk",
-                  "nx": 0.4747,
-                  "ny": 0.2365,
+                  "nx": 0.3943,
+                  "ny": 0.3439,
                   "count": 1
                 },
                 {
                   "zone": "ElectricalBox",
-                  "nx": 0.2941,
-                  "ny": 0.2753,
+                  "nx": 0.3085,
+                  "ny": 0.3693,
                   "count": 1
                 },
                 {
                   "zone": "Ladder",
-                  "nx": 0.2641,
-                  "ny": 0.236,
+                  "nx": 0.2942,
+                  "ny": 0.3436,
                   "count": 1
                 },
                 {
                   "zone": "Quad",
-                  "nx": 0.2563,
-                  "ny": 0.0086,
+                  "nx": 0.2905,
+                  "ny": 0.1951,
                   "count": 1
                 },
                 {
                   "zone": "SunRoom",
-                  "nx": 0.7663,
-                  "ny": 0.9438,
+                  "nx": 0.533,
+                  "ny": 0.8057,
                   "count": 1
                 }
               ],
@@ -14079,6 +14335,7 @@
                   }
                 }
               },
+              "sides": null,
               "h2h": {
                 "list": [
                   {
@@ -15279,7 +15536,9 @@
                   "name": "sajyyee",
                   "avatar": "https://avatars.steamstatic.com/8b8123d38d30034c7049b8d84f5b8cfc9bb9863f_full.jpg",
                   "team": "team_3",
-                  "is_bot": false
+                  "is_bot": false,
+                  "rank": 5,
+                  "xp": 12202
                 },
                 "mvp_rating": 1.89,
                 "mvp_kd": 2.8,
@@ -24732,64 +24991,8 @@
         }
       }
     },
-    "highlight": {
-      "id_match": 12672110,
-      "status": 1,
-      "state": "queued",
-      "steamid64": "76561198017244485",
-      "moment": {
-        "steamid64": "76561198017244485",
-        "player_name": "moloko_",
-        "team": "team1",
-        "round": 21,
-        "kills": 4,
-        "tags": [
-          "4k",
-          "hs",
-          "smoke",
-          "onetap"
-        ],
-        "reason": "4K · сквозь дым, ван-тап",
-        "weapons": [
-          "Galil AR"
-        ],
-        "place": "CTLane",
-        "duration_seconds": 12.6
-      },
-      "url": "",
-      "thumbnail_url": "",
-      "unixtime_ready": 0
-    },
-    "highlights": {
-      "1": {
-        "id_match": 12672110,
-        "status": 1,
-        "state": "queued",
-        "steamid64": "76561198017244485",
-        "moment": {
-          "steamid64": "76561198017244485",
-          "player_name": "moloko_",
-          "team": "team1",
-          "round": 21,
-          "kills": 4,
-          "tags": [
-            "4k",
-            "hs",
-            "smoke",
-            "onetap"
-          ],
-          "reason": "4K · сквозь дым, ван-тап",
-          "weapons": [
-            "Galil AR"
-          ],
-          "place": "CTLane",
-          "duration_seconds": 12.6
-        },
-        "url": "",
-        "thumbnail_url": "",
-        "unixtime_ready": 0
-      }
-    },
+    "highlight": null,
+    "highlights": {},
     "dates": {
       "unixtime_lobby_create": 1792604503,
       "unixtime_lobby_auto_remove": 1792605454,
@@ -24824,35 +25027,35 @@
           "8": 52,
           "9": 53,
           "10": 39,
-          "11": 67,
+          "11": 87,
           "13": 96,
-          "15": 70,
+          "15": 66,
           "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
+          "17": 54,
+          "18": 165,
+          "19": 232,
+          "20": 181,
+          "21": 177,
           "23": 25,
           "24": 105,
           "25": 94,
-          "26": 226,
-          "27": 225,
+          "26": 255,
+          "27": 255,
           "28": 60,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
+          "30": 255,
+          "31": 137,
+          "33": 122,
           "34": 234,
-          "35": 174,
+          "35": 171,
           "36": 49,
           "37": 88,
           "38": 14,
           "39": 130,
           "40": 141,
           "41": 133,
-          "42": 49,
-          "43": 27,
+          "42": 42,
+          "43": 24,
           "44": 83
         },
         "avatar": "https://avatars.steamstatic.com/891fadfd3613da77999db6a383c7c86e3be7549a_full.jpg",
@@ -24890,7 +25093,9 @@
             "kills": 11,
             "deaths": 17,
             "assists": 5,
-            "headshots": 5
+            "headshots": 5,
+            "kd": 0.65,
+            "adr": 67.3
           },
           "bo": {
             "1": {
@@ -24898,10 +25103,31 @@
                 "kills": 11,
                 "deaths": 17,
                 "assists": 5,
-                "headshots": 5
+                "headshots": 5,
+                "kd": 0.65,
+                "adr": 67.3
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 74,
+          "awards": [
+            {
+              "id": "ace",
+              "tier": 1
+            }
+          ],
+          "showcase": [],
+          "registered": 1780952400,
+          "pet": false,
+          "server": null
         }
       },
       "76561199852434358": {
@@ -24919,35 +25145,35 @@
           "8": 52,
           "9": 53,
           "10": 39,
-          "11": 67,
+          "11": 87,
           "13": 96,
-          "15": 70,
+          "15": 66,
           "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
+          "17": 54,
+          "18": 165,
+          "19": 232,
+          "20": 181,
+          "21": 177,
           "23": 25,
           "24": 105,
           "25": 94,
-          "26": 226,
-          "27": 225,
+          "26": 255,
+          "27": 255,
           "28": 60,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
+          "30": 255,
+          "31": 137,
+          "33": 122,
           "34": 234,
-          "35": 174,
+          "35": 171,
           "36": 49,
           "37": 88,
           "38": 14,
           "39": 130,
           "40": 141,
           "41": 133,
-          "42": 49,
-          "43": 27,
+          "42": 42,
+          "43": 24,
           "44": 83
         },
         "avatar": "https://avatars.steamstatic.com/7e815800f879b127ed7e97aa5bdfaf0377f29d33_full.jpg",
@@ -24985,7 +25211,9 @@
             "kills": 10,
             "deaths": 14,
             "assists": 4,
-            "headshots": 5
+            "headshots": 5,
+            "kd": 0.71,
+            "adr": 46.4
           },
           "bo": {
             "1": {
@@ -24993,10 +25221,44 @@
                 "kills": 10,
                 "deaths": 14,
                 "assists": 4,
-                "headshots": 5
+                "headshots": 5,
+                "kd": 0.71,
+                "adr": 46.4
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "VIP",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 33,
+          "awards": [
+            {
+              "id": "premium",
+              "tier": 1
+            },
+            {
+              "id": "ace",
+              "tier": 1
+            },
+            {
+              "id": "tenure",
+              "tier": 2,
+              "value": 18,
+              "progress": [
+                6,
+                12
+              ]
+            }
+          ],
+          "showcase": [],
+          "registered": 1747256400,
+          "pet": false,
+          "server": null
         }
       },
       "76561198007494757": {
@@ -25014,35 +25276,35 @@
           "8": 52,
           "9": 53,
           "10": 39,
-          "11": 67,
+          "11": 87,
           "13": 96,
-          "15": 70,
+          "15": 66,
           "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
+          "17": 54,
+          "18": 165,
+          "19": 232,
+          "20": 181,
+          "21": 177,
           "23": 25,
           "24": 105,
           "25": 94,
-          "26": 226,
-          "27": 225,
+          "26": 255,
+          "27": 255,
           "28": 60,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
+          "30": 255,
+          "31": 137,
+          "33": 122,
           "34": 234,
-          "35": 174,
+          "35": 171,
           "36": 49,
           "37": 88,
           "38": 14,
           "39": 130,
           "40": 141,
           "41": 133,
-          "42": 49,
-          "43": 27,
+          "42": 42,
+          "43": 24,
           "44": 83
         },
         "avatar": "https://avatars.steamstatic.com/b26d79a8a530a0381fa9f36fcb0cad71cf6738ab_full.jpg",
@@ -25080,7 +25342,9 @@
             "kills": 12,
             "deaths": 17,
             "assists": 3,
-            "headshots": 3
+            "headshots": 3,
+            "kd": 0.71,
+            "adr": 51
           },
           "bo": {
             "1": {
@@ -25088,10 +25352,26 @@
                 "kills": 12,
                 "deaths": 17,
                 "assists": 3,
-                "headshots": 3
+                "headshots": 3,
+                "kd": 0.71,
+                "adr": 51
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 0,
+          "awards": [],
+          "showcase": [],
+          "registered": 1784581200,
+          "pet": false,
+          "server": null
         }
       },
       "76561198017244485": {
@@ -25109,38 +25389,38 @@
           "8": 52,
           "9": 53,
           "10": 39,
-          "11": 67,
+          "11": 87,
           "13": 96,
-          "15": 70,
+          "15": 66,
           "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
+          "17": 54,
+          "18": 165,
+          "19": 232,
+          "20": 181,
+          "21": 177,
           "23": 25,
           "24": 105,
           "25": 94,
-          "26": 226,
-          "27": 225,
+          "26": 255,
+          "27": 255,
           "28": 60,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
+          "30": 255,
+          "31": 137,
+          "33": 122,
           "34": 234,
-          "35": 174,
+          "35": 171,
           "36": 49,
           "37": 88,
           "38": 14,
           "39": 130,
           "40": 141,
           "41": 133,
-          "42": 49,
-          "43": 27,
+          "42": 42,
+          "43": 24,
           "44": 83
         },
-        "avatar": "https://avatars.steamstatic.com/aac4d2ed3d536c8e9f15a23fef2a171ecdf2e254_full.jpg",
+        "avatar": "https://avatars.steamstatic.com/7439fbe789b12830670240f4aa2694e39dcddccf_full.jpg",
         "faceit_skill_level": 0,
         "faceit_elo": 0,
         "data": {
@@ -25175,7 +25455,9 @@
             "kills": 20,
             "deaths": 16,
             "assists": 9,
-            "headshots": 10
+            "headshots": 10,
+            "kd": 1.25,
+            "adr": 114
           },
           "bo": {
             "1": {
@@ -25183,10 +25465,26 @@
                 "kills": 20,
                 "deaths": 16,
                 "assists": 9,
-                "headshots": 10
+                "headshots": 10,
+                "kd": 1.25,
+                "adr": 114
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 367,
+          "awards": [],
+          "showcase": [],
+          "registered": 1780952400,
+          "pet": false,
+          "server": null
         }
       },
       "76561198048534904": {
@@ -25204,35 +25502,35 @@
           "8": 52,
           "9": 53,
           "10": 39,
-          "11": 67,
+          "11": 87,
           "13": 96,
-          "15": 70,
+          "15": 66,
           "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
+          "17": 54,
+          "18": 165,
+          "19": 232,
+          "20": 181,
+          "21": 177,
           "23": 25,
           "24": 105,
           "25": 94,
-          "26": 226,
-          "27": 225,
+          "26": 255,
+          "27": 255,
           "28": 60,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
+          "30": 255,
+          "31": 137,
+          "33": 122,
           "34": 234,
-          "35": 174,
+          "35": 171,
           "36": 49,
           "37": 88,
           "38": 14,
           "39": 130,
           "40": 141,
           "41": 133,
-          "42": 49,
-          "43": 27,
+          "42": 42,
+          "43": 24,
           "44": 83
         },
         "avatar": "https://avatars.steamstatic.com/7b3bf09a1a529b13453f4aa8948230762a046c1c_full.jpg",
@@ -25270,7 +25568,9 @@
             "kills": 16,
             "deaths": 17,
             "assists": 4,
-            "headshots": 10
+            "headshots": 10,
+            "kd": 0.94,
+            "adr": 87.4
           },
           "bo": {
             "1": {
@@ -25278,10 +25578,36 @@
                 "kills": 16,
                 "deaths": 17,
                 "assists": 4,
-                "headshots": 10
+                "headshots": 10,
+                "kd": 0.94,
+                "adr": 87.4
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 0,
+          "awards": [
+            {
+              "id": "tenure",
+              "tier": 2,
+              "value": 15,
+              "progress": [
+                3,
+                12
+              ]
+            }
+          ],
+          "showcase": [],
+          "registered": 1754341200,
+          "pet": false,
+          "server": null
         }
       },
       "76561198054359751": {
@@ -25299,35 +25625,35 @@
           "8": 52,
           "9": 53,
           "10": 39,
-          "11": 67,
+          "11": 87,
           "13": 96,
-          "15": 70,
+          "15": 66,
           "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
+          "17": 54,
+          "18": 165,
+          "19": 232,
+          "20": 181,
+          "21": 177,
           "23": 25,
           "24": 105,
           "25": 94,
-          "26": 226,
-          "27": 225,
+          "26": 255,
+          "27": 255,
           "28": 60,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
+          "30": 255,
+          "31": 137,
+          "33": 122,
           "34": 234,
-          "35": 174,
+          "35": 171,
           "36": 49,
           "37": 88,
           "38": 14,
           "39": 130,
           "40": 141,
           "41": 133,
-          "42": 49,
-          "43": 27,
+          "42": 42,
+          "43": 24,
           "44": 83
         },
         "avatar": "https://avatars.steamstatic.com/8f955f6630d15174548594666e7b1df17d2ff40b_full.jpg",
@@ -25365,7 +25691,9 @@
             "kills": 18,
             "deaths": 18,
             "assists": 3,
-            "headshots": 15
+            "headshots": 15,
+            "kd": 1,
+            "adr": 87.3
           },
           "bo": {
             "1": {
@@ -25373,10 +25701,36 @@
                 "kills": 18,
                 "deaths": 18,
                 "assists": 3,
-                "headshots": 15
+                "headshots": 15,
+                "kd": 1,
+                "adr": 87.3
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 0,
+          "awards": [
+            {
+              "id": "tenure",
+              "tier": 2,
+              "value": 15,
+              "progress": [
+                3,
+                12
+              ]
+            }
+          ],
+          "showcase": [],
+          "registered": 1754341200,
+          "pet": false,
+          "server": null
         }
       },
       "76561198064889555": {
@@ -25394,35 +25748,35 @@
           "8": 52,
           "9": 53,
           "10": 39,
-          "11": 67,
+          "11": 87,
           "13": 96,
-          "15": 70,
+          "15": 66,
           "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
+          "17": 54,
+          "18": 165,
+          "19": 232,
+          "20": 181,
+          "21": 177,
           "23": 25,
           "24": 105,
           "25": 94,
-          "26": 226,
-          "27": 225,
+          "26": 255,
+          "27": 255,
           "28": 60,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
+          "30": 255,
+          "31": 137,
+          "33": 122,
           "34": 234,
-          "35": 174,
+          "35": 171,
           "36": 49,
           "37": 88,
           "38": 14,
           "39": 130,
           "40": 141,
           "41": 133,
-          "42": 49,
-          "43": 27,
+          "42": 42,
+          "43": 24,
           "44": 83
         },
         "avatar": "https://avatars.steamstatic.com/f17a59ee1255119a2d956a911537cfb543c40b61_full.jpg",
@@ -25460,7 +25814,9 @@
             "kills": 12,
             "deaths": 13,
             "assists": 7,
-            "headshots": 5
+            "headshots": 5,
+            "kd": 0.92,
+            "adr": 80.1
           },
           "bo": {
             "1": {
@@ -25468,10 +25824,31 @@
                 "kills": 12,
                 "deaths": 13,
                 "assists": 7,
-                "headshots": 5
+                "headshots": 5,
+                "kd": 0.92,
+                "adr": 80.1
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 4,
+          "awards": [
+            {
+              "id": "chicken_owner",
+              "tier": 1
+            }
+          ],
+          "showcase": [],
+          "registered": 1780952400,
+          "pet": true,
+          "server": null
         }
       },
       "76561198129162397": {
@@ -25489,35 +25866,35 @@
           "8": 52,
           "9": 53,
           "10": 39,
-          "11": 67,
+          "11": 87,
           "13": 96,
-          "15": 70,
+          "15": 66,
           "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
+          "17": 54,
+          "18": 165,
+          "19": 232,
+          "20": 181,
+          "21": 177,
           "23": 25,
           "24": 105,
           "25": 94,
-          "26": 226,
-          "27": 225,
+          "26": 255,
+          "27": 255,
           "28": 60,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
+          "30": 255,
+          "31": 137,
+          "33": 122,
           "34": 234,
-          "35": 174,
+          "35": 171,
           "36": 49,
           "37": 88,
           "38": 14,
           "39": 130,
           "40": 141,
           "41": 133,
-          "42": 49,
-          "43": 27,
+          "42": 42,
+          "43": 24,
           "44": 83
         },
         "avatar": "https://avatars.steamstatic.com/8b8123d38d30034c7049b8d84f5b8cfc9bb9863f_full.jpg",
@@ -25555,7 +25932,9 @@
             "kills": 28,
             "deaths": 10,
             "assists": 3,
-            "headshots": 10
+            "headshots": 10,
+            "kd": 2.8,
+            "adr": 102.8
           },
           "bo": {
             "1": {
@@ -25563,10 +25942,44 @@
                 "kills": 28,
                 "deaths": 10,
                 "assists": 3,
-                "headshots": 10
+                "headshots": 10,
+                "kd": 2.8,
+                "adr": 102.8
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "sajyyee",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 5,
+          "xp": 12202,
+          "awards": [
+            {
+              "id": "chicken_owner",
+              "tier": 1
+            },
+            {
+              "id": "extension",
+              "tier": 1
+            },
+            {
+              "id": "tenure",
+              "tier": 4,
+              "value": 46,
+              "progress": [
+                10,
+                12
+              ]
+            }
+          ],
+          "showcase": [],
+          "registered": 1674334800,
+          "pet": true,
+          "server": null
         }
       },
       "76561198197222927": {
@@ -25584,35 +25997,35 @@
           "8": 52,
           "9": 53,
           "10": 39,
-          "11": 67,
+          "11": 87,
           "13": 96,
-          "15": 70,
+          "15": 66,
           "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
+          "17": 54,
+          "18": 165,
+          "19": 232,
+          "20": 181,
+          "21": 177,
           "23": 25,
           "24": 105,
           "25": 94,
-          "26": 226,
-          "27": 225,
+          "26": 255,
+          "27": 255,
           "28": 60,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
+          "30": 255,
+          "31": 137,
+          "33": 122,
           "34": 234,
-          "35": 174,
+          "35": 171,
           "36": 49,
           "37": 88,
           "38": 14,
           "39": 130,
           "40": 141,
           "41": 133,
-          "42": 49,
-          "43": 27,
+          "42": 42,
+          "43": 24,
           "44": 83
         },
         "avatar": "https://avatars.steamstatic.com/daf37b42bc2d77f0e9604a25c2d5a30f0bc31187_full.jpg",
@@ -25650,7 +26063,9 @@
             "kills": 17,
             "deaths": 18,
             "assists": 6,
-            "headshots": 9
+            "headshots": 9,
+            "kd": 0.94,
+            "adr": 89
           },
           "bo": {
             "1": {
@@ -25658,10 +26073,31 @@
                 "kills": 17,
                 "deaths": 18,
                 "assists": 6,
-                "headshots": 9
+                "headshots": 9,
+                "kd": 0.94,
+                "adr": 89
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 3,
+          "xp": 2574,
+          "awards": [
+            {
+              "id": "chicken_owner",
+              "tier": 1
+            }
+          ],
+          "showcase": [],
+          "registered": 1776373200,
+          "pet": true,
+          "server": null
         }
       },
       "76561198681103731": {
@@ -25679,35 +26115,35 @@
           "8": 52,
           "9": 53,
           "10": 39,
-          "11": 67,
+          "11": 87,
           "13": 96,
-          "15": 70,
+          "15": 66,
           "16": 31,
-          "17": 64,
-          "18": 126,
-          "19": 210,
-          "20": 148,
-          "21": 156,
+          "17": 54,
+          "18": 165,
+          "19": 232,
+          "20": 181,
+          "21": 177,
           "23": 25,
           "24": 105,
           "25": 94,
-          "26": 226,
-          "27": 225,
+          "26": 255,
+          "27": 255,
           "28": 60,
           "29": 255,
-          "30": 254,
-          "31": 145,
-          "33": 135,
+          "30": 255,
+          "31": 137,
+          "33": 122,
           "34": 234,
-          "35": 174,
+          "35": 171,
           "36": 49,
           "37": 88,
           "38": 14,
           "39": 130,
           "40": 141,
           "41": 133,
-          "42": 49,
-          "43": 27,
+          "42": 42,
+          "43": 24,
           "44": 83
         },
         "avatar": "https://avatars.steamstatic.com/223552981f404181495a99c93e375a29df6d467f_full.jpg",
@@ -25745,7 +26181,9 @@
             "kills": 11,
             "deaths": 16,
             "assists": 2,
-            "headshots": 2
+            "headshots": 2,
+            "kd": 0.69,
+            "adr": 53.3
           },
           "bo": {
             "1": {
@@ -25753,10 +26191,26 @@
                 "kills": 11,
                 "deaths": 16,
                 "assists": 2,
-                "headshots": 2
+                "headshots": 2,
+                "kd": 0.69,
+                "adr": 53.3
               }
             }
           }
+        },
+        "verified": false,
+        "card": {
+          "name_unique": "",
+          "verified": false,
+          "vip_group": "",
+          "background": "https://cloud.cybershoke.net/img/p_background/small/de_dust2_b.jpg",
+          "rank": 1,
+          "xp": 131,
+          "awards": [],
+          "showcase": [],
+          "registered": 1783198800,
+          "pet": false,
+          "server": null
         }
       }
     },
@@ -25830,6 +26284,16 @@
           "location": "chicago"
         },
         {
+          "id": 2,
+          "country": "ru",
+          "country_full": "Russia",
+          "city": "Novosibirsk",
+          "group": 2,
+          "group_priority": 1,
+          "name_websocket": "Novosibirsk",
+          "location": "novosibirsk"
+        },
+        {
           "id": 16,
           "country": "se",
           "country_full": "Sweden",
@@ -25838,6 +26302,16 @@
           "group_priority": 1,
           "name_websocket": "Stockholm",
           "location": "sweden"
+        },
+        {
+          "id": 5,
+          "country": "ru",
+          "country_full": "Russia",
+          "city": "Ekaterinburg",
+          "group": 5,
+          "group_priority": 1,
+          "name_websocket": "Ekaterinburg",
+          "location": "ekaterinburg"
         },
         {
           "id": 13,
@@ -25870,24 +26344,14 @@
           "location": "lithuania"
         },
         {
-          "id": 2,
-          "country": "ru",
-          "country_full": "Russia",
-          "city": "Novosibirsk",
-          "group": 2,
+          "id": 3,
+          "country": "fr",
+          "country_full": "France",
+          "city": "Gravelines",
+          "group": 3,
           "group_priority": 1,
-          "name_websocket": "Novosibirsk",
-          "location": "novosibirsk"
-        },
-        {
-          "id": 5,
-          "country": "ru",
-          "country_full": "Russia",
-          "city": "Ekaterinburg",
-          "group": 5,
-          "group_priority": 1,
-          "name_websocket": "Ekaterinburg",
-          "location": "ekaterinburg"
+          "name_websocket": "France",
+          "location": "france"
         },
         {
           "id": 4,
@@ -25898,16 +26362,6 @@
           "group_priority": 1,
           "name_websocket": "Warsaw",
           "location": "warsaw"
-        },
-        {
-          "id": 3,
-          "country": "fr",
-          "country_full": "France",
-          "city": "Gravelines",
-          "group": 3,
-          "group_priority": 1,
-          "name_websocket": "France",
-          "location": "france"
         },
         {
           "id": 25,
@@ -26030,16 +26484,6 @@
           "location": "luxembourg"
         },
         {
-          "id": 17,
-          "country": "nl",
-          "country_full": "Netherlands",
-          "city": "Amsterdam",
-          "group": 17,
-          "group_priority": 1,
-          "name_websocket": "AMSTERDAM",
-          "location": "amsterdam"
-        },
-        {
           "id": 42,
           "country": "dk",
           "country_full": "Denmark ",
@@ -26058,6 +26502,16 @@
           "group_priority": 1,
           "name_websocket": "Bucharest",
           "location": "bucharest"
+        },
+        {
+          "id": 45,
+          "country": "hk",
+          "country_full": "China",
+          "city": "Hong Kong",
+          "group": 40,
+          "group_priority": 1,
+          "name_websocket": "Hong Kong",
+          "location": "hong-kong"
         }
       ],
       "type_lobby": [
@@ -26277,6 +26731,24 @@
           "unique_name": "knockback",
           "icon": "//cloud.cybershoke.net/pages/matches/modifications/kick.png",
           "img": "//cloud.cybershoke.net/pages/matches/modifications/kick.png"
+        },
+        {
+          "id": 17,
+          "title": "{{LOBBY-MOD-HEAD-S-T}}",
+          "name": "{{LOBBY-MOD-HEAD-S-T}}",
+          "desc": "{{LOBBY-MOD-HEAD-S-D}}",
+          "unique_name": "head_scale",
+          "icon": "//cloud.cybershoke.net/pages/matches/modifications/head_scale.png",
+          "img": "//cloud.cybershoke.net/pages/matches/modifications/head_scale.png"
+        },
+        {
+          "id": 18,
+          "title": "{{LOBBY-MOD-RADARH-T}}",
+          "name": "{{LOBBY-MOD-RADARH-T}}",
+          "desc": "{{LOBBY-MOD-RADARH-D}}",
+          "unique_name": "radar_show_enemies",
+          "icon": "//cloud.cybershoke.net/pages/matches/modifications/radar_show_enemies.png",
+          "img": "//cloud.cybershoke.net/pages/matches/modifications/radar_show_enemies.png"
         }
       ],
       "enable_filtering": {
@@ -26291,8 +26763,18 @@
           "unique_name": "filtering.minimum_faceit_elo",
           "type": "number",
           "min": 0,
-          "max": 6000,
+          "max": 7000,
           "default": 0
+        },
+        {
+          "id": 10,
+          "title": "{{MAXIMUM-FACEIT-ELO}}",
+          "name": "{{MAXIMUM-FACEIT-ELO}}",
+          "unique_name": "filtering.maximum_faceit_elo",
+          "type": "number",
+          "min": 0,
+          "max": 7000,
+          "default": 7000
         },
         {
           "id": 4,
@@ -26371,6 +26853,14 @@
           "unique_name": "filtering.only_without_bans",
           "type": "bool",
           "default": false
+        },
+        {
+          "id": 11,
+          "title": "{{ONLY-EXTENSION}}",
+          "name": "{{ONLY-EXTENSION}}",
+          "unique_name": "filtering.only_extension",
+          "type": "bool",
+          "default": false
         }
       ],
       "id_type_match": [
@@ -26387,6 +26877,7 @@
             "de_nuke",
             "de_anubis",
             "de_cache",
+            "de_cbble",
             "cs_shelter",
             "de_boulder",
             "de_fachwerk"
@@ -26397,84 +26888,91 @@
               "name": "de_mirage",
               "id_workshop": null,
               "img": null,
-              "count_matches": 172300
+              "count_matches": 437498
             },
             {
               "id": "de_overpass",
               "name": "de_overpass",
               "id_workshop": null,
               "img": null,
-              "count_matches": 2588
+              "count_matches": 6371
             },
             {
               "id": "de_dust2",
               "name": "de_dust2",
               "id_workshop": null,
               "img": null,
-              "count_matches": 74797
+              "count_matches": 192787
             },
             {
               "id": "de_train",
               "name": "de_train",
               "id_workshop": null,
               "img": null,
-              "count_matches": 1189
+              "count_matches": 2976
             },
             {
               "id": "de_ancient",
               "name": "de_ancient",
               "id_workshop": null,
               "img": null,
-              "count_matches": 10707
+              "count_matches": 29347
             },
             {
               "id": "de_inferno",
               "name": "de_inferno",
               "id_workshop": null,
               "img": null,
-              "count_matches": 15751
+              "count_matches": 41594
             },
             {
               "id": "de_nuke",
               "name": "de_nuke",
               "id_workshop": null,
               "img": null,
-              "count_matches": 17221
+              "count_matches": 43805
             },
             {
               "id": "de_anubis",
               "name": "de_anubis",
               "id_workshop": null,
               "img": null,
-              "count_matches": 11589
+              "count_matches": 32262
             },
             {
               "id": "de_cache",
               "name": "de_cache",
               "id_workshop": null,
               "img": null,
-              "count_matches": 5207
+              "count_matches": 13983
+            },
+            {
+              "id": "de_cbble",
+              "name": "de_cbble",
+              "id_workshop": null,
+              "img": null,
+              "count_matches": 2911
             },
             {
               "id": "cs_shelter",
               "name": "cs_shelter",
               "id_workshop": null,
               "img": null,
-              "count_matches": 239
+              "count_matches": 496
             },
             {
               "id": "de_boulder",
               "name": "de_boulder",
               "id_workshop": null,
               "img": null,
-              "count_matches": 244
+              "count_matches": 642
             },
             {
               "id": "de_fachwerk",
               "name": "de_fachwerk",
               "id_workshop": null,
               "img": null,
-              "count_matches": 210
+              "count_matches": 483
             }
           ],
           "is_default": true
@@ -26494,7 +26992,8 @@
             "cs_office",
             "cs_shelter",
             "de_boulder",
-            "de_fachwerk"
+            "de_fachwerk",
+            "de_cbble"
           ],
           "maps_list": [
             {
@@ -26502,84 +27001,91 @@
               "name": "de_mirage",
               "id_workshop": null,
               "img": null,
-              "count_matches": 172300
+              "count_matches": 437498
             },
             {
               "id": "de_dust2",
               "name": "de_dust2",
               "id_workshop": null,
               "img": null,
-              "count_matches": 74797
+              "count_matches": 192787
             },
             {
               "id": "de_inferno",
               "name": "de_inferno",
               "id_workshop": null,
               "img": null,
-              "count_matches": 15751
+              "count_matches": 41594
             },
             {
               "id": "de_nuke",
               "name": "de_nuke",
               "id_workshop": null,
               "img": null,
-              "count_matches": 17221
+              "count_matches": 43805
             },
             {
               "id": "de_vertigo",
               "name": "de_vertigo",
               "id_workshop": null,
               "img": null,
-              "count_matches": 2831
+              "count_matches": 6780
             },
             {
               "id": "de_ancient",
               "name": "de_ancient",
               "id_workshop": null,
               "img": null,
-              "count_matches": 10707
+              "count_matches": 29347
             },
             {
               "id": "de_anubis",
               "name": "de_anubis",
               "id_workshop": null,
               "img": null,
-              "count_matches": 11589
+              "count_matches": 32262
             },
             {
               "id": "de_overpass",
               "name": "de_overpass",
               "id_workshop": null,
               "img": null,
-              "count_matches": 2588
+              "count_matches": 6371
             },
             {
               "id": "cs_office",
               "name": "cs_office",
               "id_workshop": null,
               "img": null,
-              "count_matches": 1870
+              "count_matches": 4601
             },
             {
               "id": "cs_shelter",
               "name": "cs_shelter",
               "id_workshop": null,
               "img": null,
-              "count_matches": 239
+              "count_matches": 496
             },
             {
               "id": "de_boulder",
               "name": "de_boulder",
               "id_workshop": null,
               "img": null,
-              "count_matches": 244
+              "count_matches": 642
             },
             {
               "id": "de_fachwerk",
               "name": "de_fachwerk",
               "id_workshop": null,
               "img": null,
-              "count_matches": 210
+              "count_matches": 483
+            },
+            {
+              "id": "de_cbble",
+              "name": "de_cbble",
+              "id_workshop": null,
+              "img": null,
+              "count_matches": 2911
             }
           ]
         },
@@ -26607,28 +27113,28 @@
               "name": "aim_map_s2",
               "id_workshop": "3074525246",
               "img": "https://cloud.cybershoke.net/img/maps/2/3074525246.jpg",
-              "count_matches": 12
+              "count_matches": 87
             },
             {
               "id": "aim_map_carton",
               "name": "aim_map_carton",
               "id_workshop": "3218219558",
               "img": "https://cloud.cybershoke.net/img/maps/2/3218219558.jpg",
-              "count_matches": 40
+              "count_matches": 85
             },
             {
               "id": "aim_redline_carton",
               "name": "aim_redline_carton",
               "id_workshop": "3226057020",
               "img": "https://cloud.cybershoke.net/img/maps/2/3226057020.jpg",
-              "count_matches": 8
+              "count_matches": 34
             },
             {
               "id": "aim_studio",
               "name": "aim_studio",
               "id_workshop": "3256163624",
               "img": "https://cloud.cybershoke.net/img/maps/2/3256163624.jpg",
-              "count_matches": 4
+              "count_matches": 23
             },
             {
               "id": "aim_ramps",
@@ -26642,56 +27148,56 @@
               "name": "aim_awp_row",
               "id_workshop": "3074538728",
               "img": "https://cloud.cybershoke.net/img/maps/2/3074538728.jpg",
-              "count_matches": 8
+              "count_matches": 66
             },
             {
               "id": "aim_allpistols_s2",
               "name": "aim_allpistols_s2",
               "id_workshop": "3074787696",
               "img": "https://cloud.cybershoke.net/img/maps/2/3074787696.jpg",
-              "count_matches": 1
+              "count_matches": 4
             },
             {
               "id": "aim_japan",
               "name": "aim_japan",
               "id_workshop": "3283121847",
               "img": "https://cloud.cybershoke.net/img/maps/2/3283121847.jpg",
-              "count_matches": 0
+              "count_matches": 10
             },
             {
               "id": "aim_kingdom",
               "name": "aim_kingdom",
               "id_workshop": "3322402053",
               "img": "https://cloud.cybershoke.net/img/maps/2/3322402053.jpg",
-              "count_matches": 2
+              "count_matches": 12
             },
             {
               "id": "aim_map_deadlock",
               "name": "aim_map_deadlock",
               "id_workshop": "3345398704",
               "img": "https://cloud.cybershoke.net/img/maps/2/3345398704.jpg",
-              "count_matches": 6
+              "count_matches": 18
             },
             {
               "id": "awp_lego_2",
               "name": "awp_lego_2",
               "id_workshop": "3768794477",
               "img": "https://cloud.cybershoke.net/img/maps/2/3768794477.jpg",
-              "count_matches": 2
+              "count_matches": 35
             },
             {
               "id": "aim_map",
               "name": "aim_map",
               "id_workshop": "3497546246",
               "img": "https://cloud.cybershoke.net/img/maps/2/3497546246.jpg",
-              "count_matches": 1
+              "count_matches": 3
             },
             {
               "id": "awp_india_hd",
               "name": "awp_india_hd",
               "id_workshop": "3070764704",
               "img": "https://cloud.cybershoke.net/img/maps/2/3070764704.jpg",
-              "count_matches": 14
+              "count_matches": 49
             }
           ]
         },
@@ -26710,7 +27216,8 @@
             "de_vertigo",
             "de_lake",
             "de_eldorado",
-            "de_debris"
+            "de_debris",
+            "de_cbble"
           ],
           "maps_list": [
             {
@@ -26718,35 +27225,35 @@
               "name": "de_nuke",
               "id_workshop": null,
               "img": null,
-              "count_matches": 17221
+              "count_matches": 43805
             },
             {
               "id": "de_inferno",
               "name": "de_inferno",
               "id_workshop": null,
               "img": null,
-              "count_matches": 15751
+              "count_matches": 41594
             },
             {
               "id": "de_dust2_wingman",
               "name": "de_dust2_wingman",
               "id_workshop": "3607203422",
               "img": "https://cloud.cybershoke.net/img/maps/2/3607203422.jpg",
-              "count_matches": 2
+              "count_matches": 9
             },
             {
               "id": "de_mirage_wingman",
               "name": "de_mirage_wingman",
               "id_workshop": "3607111961",
               "img": "https://cloud.cybershoke.net/img/maps/2/3607111961.jpg",
-              "count_matches": 1
+              "count_matches": 2
             },
             {
               "id": "de_train_wingman",
               "name": "de_train_wingman",
               "id_workshop": "3608859758",
               "img": "https://cloud.cybershoke.net/img/maps/2/3608859758.jpg",
-              "count_matches": 0
+              "count_matches": 3
             },
             {
               "id": "de_anubis_wingman",
@@ -26760,42 +27267,49 @@
               "name": "gd_rialto",
               "id_workshop": "3358474789",
               "img": "https://cloud.cybershoke.net/img/maps/2/3358474789.jpg",
-              "count_matches": 0
+              "count_matches": 1
             },
             {
               "id": "de_overpass",
               "name": "de_overpass",
               "id_workshop": null,
               "img": null,
-              "count_matches": 2588
+              "count_matches": 6371
             },
             {
               "id": "de_vertigo",
               "name": "de_vertigo",
               "id_workshop": null,
               "img": null,
-              "count_matches": 2831
+              "count_matches": 6780
             },
             {
               "id": "de_lake",
               "name": "de_lake",
               "id_workshop": "3219506727",
               "img": "https://cloud.cybershoke.net/img/maps/2/3219506727.jpg",
-              "count_matches": 290
+              "count_matches": 676
             },
             {
               "id": "de_eldorado",
               "name": "de_eldorado",
               "id_workshop": null,
               "img": null,
-              "count_matches": 552
+              "count_matches": 1581
             },
             {
               "id": "de_debris",
               "name": "de_debris",
               "id_workshop": null,
               "img": null,
-              "count_matches": 261
+              "count_matches": 789
+            },
+            {
+              "id": "de_cbble",
+              "name": "de_cbble",
+              "id_workshop": null,
+              "img": null,
+              "count_matches": 2911
             }
           ]
         }
@@ -26935,23 +27449,11 @@
         "max": 60,
         "default": 15
       },
-      "cvar_count_pause_for_team": {
-        "type": "number",
-        "min": 1,
-        "max": 9,
-        "default": 4
-      },
       "cvar_money_in_overtimes": {
         "type": "number",
         "min": 0,
         "max": 16000,
         "default": 10000
-      },
-      "cvar_timeout_for_spec": {
-        "type": "number",
-        "min": 1,
-        "max": 120,
-        "default": 60
       },
       "cvar_damage_headshot_only": {
         "type": "bool",
@@ -26965,6 +27467,10 @@
         "type": "bool",
         "desc": "<>{{LOBBY-BACKUP-INFO}}</>",
         "default": true
+      },
+      "enable_return_to_match": {
+        "type": "bool",
+        "default": false
       },
       "enable_search_players": {
         "type": "bool",
@@ -26991,13 +27497,17 @@
       ],
       "cvar_friendlyfire": [
         {
+          "id": 0,
+          "name": "{{OFF-2}}"
+        },
+        {
           "id": 1,
           "name": "{{ENABLED-1}}",
           "is_default": true
         },
         {
-          "id": 0,
-          "name": "{{OFF-2}}"
+          "id": 2,
+          "name": "{{FRIENDLY-FIRE-OPTIMAL}}"
         }
       ],
       "recreate_match": [
@@ -27076,6 +27586,10 @@
           "name": "de_cache"
         },
         {
+          "id": "de_cbble",
+          "name": "de_cbble"
+        },
+        {
           "id": "cs_shelter",
           "name": "cs_shelter"
         },
@@ -27092,102 +27606,107 @@
         {
           "id": "cs_office",
           "name": "cs_office",
-          "count_matches": 1870
+          "count_matches": 4601
         },
         {
           "id": "cs_shelter",
           "name": "cs_shelter",
-          "count_matches": 239
+          "count_matches": 496
         },
         {
           "id": "de_ancient",
           "name": "de_ancient",
-          "count_matches": 10707
+          "count_matches": 29347
         },
         {
           "id": "de_anubis",
           "name": "de_anubis",
-          "count_matches": 11589
+          "count_matches": 32262
         },
         {
           "id": "de_basalt",
           "name": "de_basalt",
-          "count_matches": 296
+          "count_matches": 301
         },
         {
           "id": "de_boulder",
           "name": "de_boulder",
-          "count_matches": 244
+          "count_matches": 642
         },
         {
           "id": "de_cache",
           "name": "de_cache",
-          "count_matches": 5207
+          "count_matches": 13983
+        },
+        {
+          "id": "de_cbble",
+          "name": "de_cbble",
+          "count_matches": 2911
         },
         {
           "id": "de_debris",
           "name": "de_debris",
-          "count_matches": 261
+          "count_matches": 789
         },
         {
           "id": "de_dust2",
           "name": "de_dust2",
-          "count_matches": 74797
+          "count_matches": 192787
         },
         {
           "id": "de_edin",
           "name": "de_edin",
-          "count_matches": 176
+          "count_matches": 177
         },
         {
           "id": "de_eldorado",
           "name": "de_eldorado",
-          "count_matches": 552
+          "count_matches": 1581
         },
         {
           "id": "de_fachwerk",
           "name": "de_fachwerk",
-          "count_matches": 210
+          "count_matches": 483
         },
         {
           "id": "de_inferno",
           "name": "de_inferno",
-          "count_matches": 15751
+          "count_matches": 41594
         },
         {
           "id": "de_mills",
           "name": "de_mills",
-          "count_matches": 186
+          "count_matches": 188
         },
         {
           "id": "de_mirage",
           "name": "de_mirage",
-          "count_matches": 172300
+          "count_matches": 437498
         },
         {
           "id": "de_nuke",
           "name": "de_nuke",
-          "count_matches": 17221
+          "count_matches": 43805
         },
         {
           "id": "de_overpass",
           "name": "de_overpass",
-          "count_matches": 2588
+          "count_matches": 6371
         },
         {
           "id": "de_thera",
           "name": "de_thera",
-          "count_matches": 184
+          "count_matches": 189
         },
         {
           "id": "de_train",
           "name": "de_train",
-          "count_matches": 1189
+          "count_matches": 2976
         },
         {
           "id": "de_vertigo",
           "name": "de_vertigo",
-          "count_matches": 2831
+          "count_matches": 6780
         }
       ],
       "bo": [
@@ -27336,6 +27855,24 @@
           "unique_name": "knockback",
           "icon": "//cloud.cybershoke.net/pages/matches/modifications/kick.png",
           "img": "//cloud.cybershoke.net/pages/matches/modifications/kick.png"
+        },
+        {
+          "id": 17,
+          "title": "{{LOBBY-MOD-HEAD-S-T}}",
+          "name": "{{LOBBY-MOD-HEAD-S-T}}",
+          "desc": "{{LOBBY-MOD-HEAD-S-D}}",
+          "unique_name": "head_scale",
+          "icon": "//cloud.cybershoke.net/pages/matches/modifications/head_scale.png",
+          "img": "//cloud.cybershoke.net/pages/matches/modifications/head_scale.png"
+        },
+        {
+          "id": 18,
+          "title": "{{LOBBY-MOD-RADARH-T}}",
+          "name": "{{LOBBY-MOD-RADARH-T}}",
+          "desc": "{{LOBBY-MOD-RADARH-D}}",
+          "unique_name": "radar_show_enemies",
+          "icon": "//cloud.cybershoke.net/pages/matches/modifications/radar_show_enemies.png",
+          "img": "//cloud.cybershoke.net/pages/matches/modifications/radar_show_enemies.png"
         }
       ]
     },
@@ -27435,14 +27972,6 @@
         "country_full": "Sweden",
         "city": "Stockholm",
         "location": "sweden"
-      },
-      {
-        "id_data_center": 17,
-        "country": "nl",
-        "key": "AMSTERDAM",
-        "country_full": "Netherlands",
-        "city": "Amsterdam",
-        "location": "amsterdam"
       },
       {
         "id_data_center": 23,
@@ -27571,6 +28100,14 @@
         "country_full": "Romania",
         "city": "Bucharest",
         "location": "bucharest"
+      },
+      {
+        "id_data_center": 45,
+        "country": "hk",
+        "key": "Hong Kong",
+        "country_full": "China",
+        "city": "Hong Kong",
+        "location": "hong-kong"
       }
     ],
     "ip_pings_data_center": {}
