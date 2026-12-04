@@ -14,7 +14,7 @@
     { id: "rifles", label: "Другие винтовки", weapons: ["Galil AR", "FAMAS", "SG 553", "AUG"] },
     { id: "scout", label: "SSG 08", weapons: ["SSG 08"] },
     { id: "pistols", label: "Пистолеты", weapons: ["USP-S", "Glock-18", "P2000", "P250", "Five-SeveN", "Dual Berettas", "Tec-9", "CZ75 Auto"] },
-    { id: "smg", label: "Пистолеты-пулемёты", weapons: ["MP9", "MAC-10", "MP7", "MP5-SD", "P90", "PP-Bizon"] },
+    { id: "smg", label: "Пистолеты-пулемёты", weapons: ["MP9", "MAC-10", "MP7", "MP5-SD", "UMP-45", "P90", "PP-Bizon"] },
     { id: "shotguns", label: "Дробовики", weapons: ["Nova", "XM1014", "MAG-7"] },
     { id: "lmg", label: "Негев", weapons: ["Negev"] },
     { id: "knife", label: "Нож", weapons: ["Knife"], noHs: true },
