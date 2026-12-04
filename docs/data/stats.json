@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T12:47:39.419Z",
+  "generatedAt": "2026-12-04T13:38:56.277Z",
   "totalMapsCollected": 79,
   "qualification": {
     "threshold": 32,
@@ -10,30 +10,6 @@
   },
   "allTime": {
     "players": [
-      {
-        "steamid64": "76561198014367879",
-        "name": "Player",
-        "avatarUrl": "https://avatars.steamstatic.com/891fadfd3613da77999db6a383c7c86e3be7549a_full.jpg",
-        "steamProfileUrl": "https://steamcommunity.com/profiles/76561198014367879",
-        "totalRounds": 1587,
-        "mapsPlayed": 72,
-        "wins": 34,
-        "losses": 38,
-        "winRate": 0.4722222222222222,
-        "k": 1523,
-        "d": 1141,
-        "kd": 1.3347940403155127,
-        "kdDiff": 382,
-        "a": 387,
-        "aPerMap": 5.375,
-        "hsPct": 0.4970453053184504,
-        "adr": 103.32526780088216,
-        "kast": 77.18333333333334,
-        "kastMaps": 63,
-        "rating": 1334,
-        "isQualified": true,
-        "ratingDelta": 0
-      },
       {
         "steamid64": "76561198129162397",
         "name": "sajyyee",
@@ -54,9 +30,33 @@
         "adr": 99.46681766704417,
         "kast": 77.7979094076655,
         "kastMaps": 40,
-        "rating": 1327,
+        "rating": 1628,
         "isQualified": true,
-        "ratingDelta": 24
+        "ratingDelta": -71
+      },
+      {
+        "steamid64": "76561198014367879",
+        "name": "Player",
+        "avatarUrl": "https://avatars.steamstatic.com/891fadfd3613da77999db6a383c7c86e3be7549a_full.jpg",
+        "steamProfileUrl": "https://steamcommunity.com/profiles/76561198014367879",
+        "totalRounds": 1587,
+        "mapsPlayed": 72,
+        "wins": 34,
+        "losses": 38,
+        "winRate": 0.4722222222222222,
+        "k": 1523,
+        "d": 1141,
+        "kd": 1.3347940403155127,
+        "kdDiff": 382,
+        "a": 387,
+        "aPerMap": 5.375,
+        "hsPct": 0.4970453053184504,
+        "adr": 103.32526780088216,
+        "kast": 77.18333333333334,
+        "kastMaps": 63,
+        "rating": 1520,
+        "isQualified": true,
+        "ratingDelta": 0
       },
       {
         "steamid64": "76561198039138241",
@@ -78,9 +78,9 @@
         "adr": 86.48116677235257,
         "kast": 75.03649635036497,
         "kastMaps": 63,
-        "rating": 1144,
+        "rating": 1183,
         "isQualified": true,
-        "ratingDelta": 3
+        "ratingDelta": -13
       },
       {
         "steamid64": "76561198064889555",
@@ -102,9 +102,9 @@
         "adr": 79.62736175115207,
         "kast": 74.31785480706344,
         "kastMaps": 70,
-        "rating": 1091,
+        "rating": 1078,
         "isQualified": true,
-        "ratingDelta": 13
+        "ratingDelta": 0
       },
       {
         "steamid64": "76561198017244485",
@@ -126,9 +126,9 @@
         "adr": 82.62839861751155,
         "kast": 71.81378396288933,
         "kastMaps": 69,
-        "rating": 1061,
+        "rating": 1048,
         "isQualified": true,
-        "ratingDelta": -4
+        "ratingDelta": -28
       },
       {
         "steamid64": "76561198303379150",
@@ -150,9 +150,9 @@
         "adr": 64.37418670438474,
         "kast": 68.32506203473946,
         "kastMaps": 56,
-        "rating": 876,
+        "rating": 804,
         "isQualified": true,
-        "ratingDelta": -28
+        "ratingDelta": -21
       },
       {
         "steamid64": "76561198681103731",
@@ -174,9 +174,9 @@
         "adr": 64.16163594470045,
         "kast": 68.73250490516678,
         "kastMaps": 70,
-        "rating": 789,
+        "rating": 780,
         "isQualified": true,
-        "ratingDelta": -27
+        "ratingDelta": -9
       },
       {
         "steamid64": "76561199852434358",
@@ -198,7 +198,7 @@
         "adr": 56.17922480620156,
         "kast": 66.48235294117647,
         "kastMaps": 50,
-        "rating": 768,
+        "rating": 676,
         "isQualified": true,
         "ratingDelta": 0
       },
@@ -222,9 +222,9 @@
         "adr": 44.11801619433199,
         "kast": 59.886887608069166,
         "kastMaps": 64,
-        "rating": 533,
+        "rating": 468,
         "isQualified": true,
-        "ratingDelta": -38
+        "ratingDelta": 1
       },
       {
         "steamid64": "76561198835346787",
@@ -246,9 +246,9 @@
         "adr": 116.28583617747441,
         "kast": 82.43439716312056,
         "kastMaps": 26,
-        "rating": 1243,
+        "rating": 1807,
         "isQualified": false,
-        "ratingDelta": 41
+        "ratingDelta": 3
       },
       {
         "steamid64": "76561198935567487",
@@ -270,31 +270,31 @@
         "adr": 124.61677852348994,
         "kast": 77.85234899328859,
         "kastMaps": 7,
-        "rating": 1093,
+        "rating": 1688,
         "isQualified": false,
-        "ratingDelta": 93
+        "ratingDelta": null
       },
       {
-        "steamid64": "76561198272167310",
-        "name": "Сережа.",
-        "avatarUrl": "https://avatars.steamstatic.com/0b654d5d5a3d967ec6e57f6ce1f9751afb34f876_full.jpg",
-        "steamProfileUrl": "https://steamcommunity.com/profiles/76561198272167310",
-        "totalRounds": 375,
-        "mapsPlayed": 18,
+        "steamid64": "76561198137980826",
+        "name": "LetsStats",
+        "avatarUrl": "https://avatars.steamstatic.com/97dc87cbf6f9c7d5513b15c6f2f7d4f56a22dd12_full.jpg",
+        "steamProfileUrl": "https://steamcommunity.com/profiles/76561198137980826",
+        "totalRounds": 150,
+        "mapsPlayed": 7,
         "wins": 4,
-        "losses": 14,
-        "winRate": 0.2222222222222222,
-        "k": 388,
-        "d": 258,
-        "kd": 1.503875968992248,
-        "kdDiff": 130,
-        "a": 86,
-        "aPerMap": 4.777777777777778,
-        "hsPct": 0.3634020618556701,
-        "adr": 108.76506666666668,
-        "kast": 82.50558659217877,
-        "kastMaps": 17,
-        "rating": 1087,
+        "losses": 3,
+        "winRate": 0.5714285714285714,
+        "k": 168,
+        "d": 111,
+        "kd": 1.5135135135135136,
+        "kdDiff": 57,
+        "a": 31,
+        "aPerMap": 4.428571428571429,
+        "hsPct": 0.48214285714285715,
+        "adr": 118.62866666666666,
+        "kast": 82.5,
+        "kastMaps": 3,
+        "rating": 1647,
         "isQualified": false,
         "ratingDelta": 0
       },
@@ -318,31 +318,31 @@
         "adr": 105.86666666666666,
         "kast": 93.21428571428571,
         "kastMaps": 3,
-        "rating": 1078,
+        "rating": 1619,
         "isQualified": false,
         "ratingDelta": 0
       },
       {
-        "steamid64": "76561198137980826",
-        "name": "LetsStats",
-        "avatarUrl": "https://avatars.steamstatic.com/97dc87cbf6f9c7d5513b15c6f2f7d4f56a22dd12_full.jpg",
-        "steamProfileUrl": "https://steamcommunity.com/profiles/76561198137980826",
-        "totalRounds": 150,
-        "mapsPlayed": 7,
+        "steamid64": "76561198272167310",
+        "name": "Сережа.",
+        "avatarUrl": "https://avatars.steamstatic.com/0b654d5d5a3d967ec6e57f6ce1f9751afb34f876_full.jpg",
+        "steamProfileUrl": "https://steamcommunity.com/profiles/76561198272167310",
+        "totalRounds": 375,
+        "mapsPlayed": 18,
         "wins": 4,
-        "losses": 3,
-        "winRate": 0.5714285714285714,
-        "k": 168,
-        "d": 111,
-        "kd": 1.5135135135135136,
-        "kdDiff": 57,
-        "a": 31,
-        "aPerMap": 4.428571428571429,
-        "hsPct": 0.48214285714285715,
-        "adr": 118.62866666666666,
-        "kast": 82.5,
-        "kastMaps": 3,
-        "rating": 1069,
+        "losses": 14,
+        "winRate": 0.2222222222222222,
+        "k": 388,
+        "d": 258,
+        "kd": 1.503875968992248,
+        "kdDiff": 130,
+        "a": 86,
+        "aPerMap": 4.777777777777778,
+        "hsPct": 0.3634020618556701,
+        "adr": 108.76506666666668,
+        "kast": 82.50558659217877,
+        "kastMaps": 17,
+        "rating": 1541,
         "isQualified": false,
         "ratingDelta": 0
       },
@@ -366,79 +366,7 @@
         "adr": 109.18608695652173,
         "kast": 78.84347826086956,
         "kastMaps": 6,
-        "rating": 1067,
-        "isQualified": false,
-        "ratingDelta": 0
-      },
-      {
-        "steamid64": "76561198048534904",
-        "name": "SKU4NO",
-        "avatarUrl": "https://avatars.steamstatic.com/7b3bf09a1a529b13453f4aa8948230762a046c1c_full.jpg",
-        "steamProfileUrl": "https://steamcommunity.com/profiles/76561198048534904",
-        "totalRounds": 671,
-        "mapsPlayed": 31,
-        "wins": 13,
-        "losses": 18,
-        "winRate": 0.41935483870967744,
-        "k": 585,
-        "d": 518,
-        "kd": 1.1293436293436294,
-        "kdDiff": 67,
-        "a": 176,
-        "aPerMap": 5.67741935483871,
-        "hsPct": 0.6034188034188034,
-        "adr": 95.71251862891206,
-        "kast": 73.67026194144839,
-        "kastMaps": 30,
-        "rating": 1052,
-        "isQualified": false,
-        "ratingDelta": 0
-      },
-      {
-        "steamid64": "76561198054359751",
-        "name": "Tioma**",
-        "avatarUrl": "https://avatars.steamstatic.com/8f955f6630d15174548594666e7b1df17d2ff40b_full.jpg",
-        "steamProfileUrl": "https://steamcommunity.com/profiles/76561198054359751",
-        "totalRounds": 290,
-        "mapsPlayed": 13,
-        "wins": 4,
-        "losses": 9,
-        "winRate": 0.3076923076923077,
-        "k": 275,
-        "d": 205,
-        "kd": 1.3414634146341464,
-        "kdDiff": 70,
-        "a": 69,
-        "aPerMap": 5.3076923076923075,
-        "hsPct": 0.5745454545454546,
-        "adr": 98.95724137931033,
-        "kast": 72.1896551724138,
-        "kastMaps": 13,
-        "rating": 1040,
-        "isQualified": false,
-        "ratingDelta": 0
-      },
-      {
-        "steamid64": "76561198197222927",
-        "name": "goodipAN",
-        "avatarUrl": "https://avatars.steamstatic.com/daf37b42bc2d77f0e9604a25c2d5a30f0bc31187_full.jpg",
-        "steamProfileUrl": "https://steamcommunity.com/profiles/76561198197222927",
-        "totalRounds": 322,
-        "mapsPlayed": 14,
-        "wins": 7,
-        "losses": 7,
-        "winRate": 0.5,
-        "k": 263,
-        "d": 232,
-        "kd": 1.1336206896551724,
-        "kdDiff": 31,
-        "a": 85,
-        "aPerMap": 6.071428571428571,
-        "hsPct": 0.4372623574144487,
-        "adr": 87.55000000000001,
-        "kast": 74.24666666666667,
-        "kastMaps": 13,
-        "rating": 1026,
+        "rating": 1509,
         "isQualified": false,
         "ratingDelta": 0
       },
@@ -462,7 +390,7 @@
         "adr": 102.81999999999998,
         "kast": 95.25,
         "kastMaps": 3,
-        "rating": 1025,
+        "rating": 1378,
         "isQualified": false,
         "ratingDelta": 0
       },
@@ -486,55 +414,79 @@
         "adr": 97.92366412213741,
         "kast": 100,
         "kastMaps": 2,
-        "rating": 1017,
+        "rating": 1322,
         "isQualified": false,
         "ratingDelta": 0
       },
       {
-        "steamid64": "76561199210250164",
-        "name": "so1sloow",
-        "avatarUrl": "https://avatars.steamstatic.com/aa0116480b634ee43fd274dd56838ca16d920469_full.jpg",
-        "steamProfileUrl": "https://steamcommunity.com/profiles/76561199210250164",
-        "totalRounds": 149,
-        "mapsPlayed": 7,
+        "steamid64": "76561198054359751",
+        "name": "Tioma**",
+        "avatarUrl": "https://avatars.steamstatic.com/8f955f6630d15174548594666e7b1df17d2ff40b_full.jpg",
+        "steamProfileUrl": "https://steamcommunity.com/profiles/76561198054359751",
+        "totalRounds": 290,
+        "mapsPlayed": 13,
         "wins": 4,
-        "losses": 3,
-        "winRate": 0.5714285714285714,
-        "k": 100,
-        "d": 109,
-        "kd": 0.9174311926605505,
-        "kdDiff": -9,
-        "a": 32,
-        "aPerMap": 4.571428571428571,
-        "hsPct": 0.29,
-        "adr": 72.8979865771812,
-        "kast": 67.91946308724832,
-        "kastMaps": 7,
-        "rating": 1006,
+        "losses": 9,
+        "winRate": 0.3076923076923077,
+        "k": 275,
+        "d": 205,
+        "kd": 1.3414634146341464,
+        "kdDiff": 70,
+        "a": 69,
+        "aPerMap": 5.3076923076923075,
+        "hsPct": 0.5745454545454546,
+        "adr": 98.95724137931033,
+        "kast": 72.1896551724138,
+        "kastMaps": 13,
+        "rating": 1280,
         "isQualified": false,
-        "ratingDelta": 6
+        "ratingDelta": 0
       },
       {
-        "steamid64": "76561199686171590",
-        "name": "DisterMick",
-        "avatarUrl": "https://avatars.steamstatic.com/300d5b59345fca5a6508d6242a8d7965387bf5fd_full.jpg",
-        "steamProfileUrl": "https://steamcommunity.com/profiles/76561199686171590",
-        "totalRounds": 143,
-        "mapsPlayed": 5,
-        "wins": 4,
-        "losses": 1,
-        "winRate": 0.8,
-        "k": 77,
-        "d": 110,
-        "kd": 0.7,
-        "kdDiff": -33,
-        "a": 38,
-        "aPerMap": 7.6,
-        "hsPct": 0.4155844155844156,
-        "adr": 65.60769230769232,
-        "kast": 66.82517482517483,
-        "kastMaps": 5,
-        "rating": 993,
+        "steamid64": "76561198048534904",
+        "name": "SKU4NO",
+        "avatarUrl": "https://avatars.steamstatic.com/7b3bf09a1a529b13453f4aa8948230762a046c1c_full.jpg",
+        "steamProfileUrl": "https://steamcommunity.com/profiles/76561198048534904",
+        "totalRounds": 671,
+        "mapsPlayed": 31,
+        "wins": 13,
+        "losses": 18,
+        "winRate": 0.41935483870967744,
+        "k": 585,
+        "d": 518,
+        "kd": 1.1293436293436294,
+        "kdDiff": 67,
+        "a": 176,
+        "aPerMap": 5.67741935483871,
+        "hsPct": 0.6034188034188034,
+        "adr": 95.71251862891206,
+        "kast": 73.67026194144839,
+        "kastMaps": 30,
+        "rating": 1245,
+        "isQualified": false,
+        "ratingDelta": 0
+      },
+      {
+        "steamid64": "76561198197222927",
+        "name": "goodipAN",
+        "avatarUrl": "https://avatars.steamstatic.com/daf37b42bc2d77f0e9604a25c2d5a30f0bc31187_full.jpg",
+        "steamProfileUrl": "https://steamcommunity.com/profiles/76561198197222927",
+        "totalRounds": 322,
+        "mapsPlayed": 14,
+        "wins": 7,
+        "losses": 7,
+        "winRate": 0.5,
+        "k": 263,
+        "d": 232,
+        "kd": 1.1336206896551724,
+        "kdDiff": 31,
+        "a": 85,
+        "aPerMap": 6.071428571428571,
+        "hsPct": 0.4372623574144487,
+        "adr": 87.55000000000001,
+        "kast": 74.24666666666667,
+        "kastMaps": 13,
+        "rating": 1160,
         "isQualified": false,
         "ratingDelta": 0
       },
@@ -558,7 +510,55 @@
         "adr": 82.02576687116564,
         "kast": 71.81560283687944,
         "kastMaps": 6,
-        "rating": 985,
+        "rating": 995,
+        "isQualified": false,
+        "ratingDelta": 0
+      },
+      {
+        "steamid64": "76561199210250164",
+        "name": "so1sloow",
+        "avatarUrl": "https://avatars.steamstatic.com/aa0116480b634ee43fd274dd56838ca16d920469_full.jpg",
+        "steamProfileUrl": "https://steamcommunity.com/profiles/76561199210250164",
+        "totalRounds": 149,
+        "mapsPlayed": 7,
+        "wins": 4,
+        "losses": 3,
+        "winRate": 0.5714285714285714,
+        "k": 100,
+        "d": 109,
+        "kd": 0.9174311926605505,
+        "kdDiff": -9,
+        "a": 32,
+        "aPerMap": 4.571428571428571,
+        "hsPct": 0.29,
+        "adr": 72.8979865771812,
+        "kast": 67.91946308724832,
+        "kastMaps": 7,
+        "rating": 938,
+        "isQualified": false,
+        "ratingDelta": null
+      },
+      {
+        "steamid64": "76561199686171590",
+        "name": "DisterMick",
+        "avatarUrl": "https://avatars.steamstatic.com/300d5b59345fca5a6508d6242a8d7965387bf5fd_full.jpg",
+        "steamProfileUrl": "https://steamcommunity.com/profiles/76561199686171590",
+        "totalRounds": 143,
+        "mapsPlayed": 5,
+        "wins": 4,
+        "losses": 1,
+        "winRate": 0.8,
+        "k": 77,
+        "d": 110,
+        "kd": 0.7,
+        "kdDiff": -33,
+        "a": 38,
+        "aPerMap": 7.6,
+        "hsPct": 0.4155844155844156,
+        "adr": 65.60769230769232,
+        "kast": 66.82517482517483,
+        "kastMaps": 5,
+        "rating": 889,
         "isQualified": false,
         "ratingDelta": 0
       },
@@ -582,7 +582,7 @@
         "adr": 68.02826086956522,
         "kast": 63.60144927536232,
         "kastMaps": 7,
-        "rating": 980,
+        "rating": 870,
         "isQualified": false,
         "ratingDelta": 0
       },
@@ -606,7 +606,7 @@
         "adr": 53.147685185185175,
         "kast": 53.288,
         "kastMaps": 4,
-        "rating": 977,
+        "rating": 753,
         "isQualified": false,
         "ratingDelta": 0
       },
@@ -630,7 +630,7 @@
         "adr": 39.73076923076923,
         "kast": null,
         "kastMaps": 0,
-        "rating": 963,
+        "rating": 658,
         "isQualified": false,
         "ratingDelta": 0
       }
@@ -4097,12 +4097,12 @@
           }
         ],
         "rise": {
-          "steamid64": "76561198935567487",
-          "delta": 93
+          "steamid64": "76561198835346787",
+          "delta": 3
         },
         "drop": {
-          "steamid64": "76561198007494757",
-          "delta": -38
+          "steamid64": "76561198129162397",
+          "delta": -71
         }
       }
     },
@@ -7067,11 +7067,11 @@
         ],
         "rise": {
           "steamid64": "76561198835346787",
-          "delta": 55
+          "delta": 78
         },
         "drop": {
-          "steamid64": "76561198007494757",
-          "delta": -35
+          "steamid64": "76561198129162397",
+          "delta": -49
         }
       }
     },
@@ -10257,13 +10257,10 @@
             "maps": 7
           }
         ],
-        "rise": {
-          "steamid64": "76561198835346787",
-          "delta": 40
-        },
+        "rise": null,
         "drop": {
-          "steamid64": "76561198064889555",
-          "delta": -22
+          "steamid64": "76561198129162397",
+          "delta": -120
         }
       }
     },
@@ -13599,11 +13596,11 @@
         ],
         "rise": {
           "steamid64": "76561198129162397",
-          "delta": 81
+          "delta": 153
         },
         "drop": {
-          "steamid64": "76561198007494757",
-          "delta": -33
+          "steamid64": "76561198039138241",
+          "delta": -56
         }
       }
     },
@@ -16974,11 +16971,11 @@
         ],
         "rise": {
           "steamid64": "76561198129162397",
-          "delta": 82
+          "delta": 179
         },
         "drop": {
-          "steamid64": "76561198007494757",
-          "delta": -46
+          "steamid64": "76561198048534904",
+          "delta": -87
         }
       }
     },
@@ -20257,12 +20254,12 @@
           }
         ],
         "rise": {
-          "steamid64": "76561198835346787",
-          "delta": 107
+          "steamid64": "76561198681103731",
+          "delta": 21
         },
         "drop": {
-          "steamid64": "76561198007494757",
-          "delta": -65
+          "steamid64": "76561198272167310",
+          "delta": -212
         }
       }
     },
@@ -23068,12 +23065,12 @@
           }
         ],
         "rise": {
-          "steamid64": "76561199144510024",
-          "delta": 67
+          "steamid64": "76561198048534904",
+          "delta": 77
         },
         "drop": {
-          "steamid64": "76561198007494757",
-          "delta": -29
+          "steamid64": "76561198014367879",
+          "delta": -57
         }
       }
     },
@@ -25200,12 +25197,12 @@
           }
         ],
         "rise": {
-          "steamid64": "76561198070734509",
-          "delta": 78
+          "steamid64": "76561198007494757",
+          "delta": 49
         },
         "drop": {
-          "steamid64": "76561198007494757",
-          "delta": -32
+          "steamid64": "76561198014367879",
+          "delta": -54
         }
       }
     },
@@ -27733,11 +27730,11 @@
         ],
         "rise": {
           "steamid64": "76561198272167310",
-          "delta": 57
+          "delta": 301
         },
         "drop": {
-          "steamid64": "76561199852434358",
-          "delta": -28
+          "steamid64": "76561198039138241",
+          "delta": -40
         }
       }
     },
@@ -30637,12 +30634,12 @@
           }
         ],
         "rise": {
-          "steamid64": "76561198014367879",
-          "delta": 40
+          "steamid64": "76561198048534904",
+          "delta": 175
         },
         "drop": {
-          "steamid64": "76561198007494757",
-          "delta": -48
+          "steamid64": "76561198039138241",
+          "delta": -76
         }
       }
     },
@@ -33456,11 +33453,11 @@
         ],
         "rise": {
           "steamid64": "76561198014367879",
-          "delta": 56
+          "delta": 10
         },
         "drop": {
           "steamid64": "76561198007494757",
-          "delta": -61
+          "delta": -200
         }
       }
     },
@@ -35421,11 +35418,11 @@
         ],
         "rise": {
           "steamid64": "76561198014367879",
-          "delta": 78
+          "delta": 432
         },
         "drop": {
-          "steamid64": "76561198007494757",
-          "delta": -54
+          "steamid64": "76561198017244485",
+          "delta": -125
         }
       }
     },
@@ -36234,14 +36231,8 @@
             "maps": 4
           }
         ],
-        "rise": {
-          "steamid64": "76561198039138241",
-          "delta": 44
-        },
-        "drop": {
-          "steamid64": "76561198696282357",
-          "delta": -37
-        }
+        "rise": null,
+        "drop": null
       }
     }
   ],
@@ -36302,244 +36293,244 @@
     ],
     "players": {
       "76561199852434358": [
-        970,
-        948,
-        941,
-        918,
-        890,
-        864,
-        842,
-        842,
-        823,
-        794,
-        794,
-        768,
-        768
+        767,
+        747,
+        739,
+        700,
+        702,
+        705,
+        693,
+        693,
+        682,
+        688,
+        688,
+        676,
+        676
       ],
       "76561198681103731": [
-        985,
-        970,
-        936,
-        931,
-        925,
-        895,
-        886,
-        898,
-        878,
-        866,
-        845,
-        816,
-        789
+        865,
+        830,
+        736,
+        769,
+        814,
+        789,
+        799,
+        820,
+        810,
+        823,
+        802,
+        789,
+        780
       ],
       "76561198014367879": [
-        1040,
-        1118,
-        1174,
-        1214,
-        1236,
-        1259,
-        1276,
-        1266,
-        1257,
-        1307,
-        1312,
-        1334,
-        1334
+        1455,
+        1887,
+        1897,
+        1846,
+        1812,
+        1758,
+        1701,
+        1623,
+        1551,
+        1580,
+        1525,
+        1520,
+        1520
       ],
       "76561198357423221": [
-        983,
-        977,
-        977,
-        977,
-        977,
-        977,
-        977,
-        977,
-        977,
-        977,
-        977,
-        977,
-        977
+        852,
+        753,
+        753,
+        753,
+        753,
+        753,
+        753,
+        753,
+        753,
+        753,
+        753,
+        753,
+        753
       ],
       "76561198017244485": [
-        1042,
-        1045,
-        1040,
-        1034,
-        1046,
-        1057,
-        1067,
-        1029,
-        1041,
-        1047,
-        1040,
-        1065,
-        1061
+        1440,
+        1315,
+        1217,
+        1144,
+        1185,
+        1167,
+        1140,
+        1059,
+        1064,
+        1060,
+        1039,
+        1076,
+        1048
       ],
       "76561198303379150": [
-        981,
-        990,
-        994,
-        984,
-        975,
-        975,
-        954,
-        912,
-        912,
-        917,
-        917,
-        904,
-        876
+        878,
+        889,
+        883,
+        889,
+        884,
+        869,
+        841,
+        814,
+        814,
+        836,
+        836,
+        825,
+        804
       ],
       "76561198064889555": [
-        1008,
-        1026,
-        1035,
-        1044,
-        1032,
-        1020,
-        1053,
-        1081,
-        1088,
-        1098,
-        1076,
+        1135,
+        1142,
+        1092,
+        1103,
+        1113,
+        1082,
+        1129,
+        1129,
+        1124,
+        1123,
         1078,
-        1091
+        1078,
+        1078
       ],
       "76561198728309900": [
-        1019,
-        1019,
-        1019,
-        1019,
-        1017,
-        1017,
-        1017,
-        1017,
-        1017,
-        1017,
-        1017,
-        1017,
-        1017
+        1289,
+        1289,
+        1289,
+        1289,
+        1322,
+        1322,
+        1322,
+        1322,
+        1322,
+        1322,
+        1322,
+        1322,
+        1322
       ],
       "76561198696282357": [
-        963,
-        963,
-        963,
-        963,
-        963,
-        963,
-        963,
-        963,
-        963,
-        963,
-        963,
-        963,
-        963
+        658,
+        658,
+        658,
+        658,
+        658,
+        658,
+        658,
+        658,
+        658,
+        658,
+        658,
+        658,
+        658
       ],
       "76561198039138241": [
-        1044,
-        1052,
-        1083,
-        1101,
-        1098,
-        1107,
-        1123,
-        1142,
-        1142,
-        1133,
-        1134,
-        1141,
-        1144
+        1484,
+        1491,
+        1482,
+        1406,
+        1366,
+        1321,
+        1335,
+        1319,
+        1319,
+        1263,
+        1218,
+        1196,
+        1183
       ],
       "76561198007494757": [
         null,
-        946,
-        885,
-        837,
-        811,
-        779,
-        750,
-        685,
-        639,
-        606,
-        606,
-        571,
-        533
+        647,
+        447,
+        401,
+        445,
+        494,
+        510,
+        485,
+        467,
+        460,
+        460,
+        467,
+        468
       ],
       "76561199686171590": [
         null,
-        1004,
-        1004,
-        1004,
-        1004,
-        1004,
-        993,
-        993,
-        993,
-        993,
-        993,
-        993,
-        993
+        945,
+        945,
+        945,
+        945,
+        945,
+        889,
+        889,
+        889,
+        889,
+        889,
+        889,
+        889
       ],
       "76561198048534904": [
         null,
         null,
-        1003,
-        1036,
-        1036,
-        1036,
-        1060,
-        1060,
-        1064,
-        1064,
-        1052,
-        1052,
-        1052
+        1149,
+        1324,
+        1324,
+        1324,
+        1401,
+        1401,
+        1314,
+        1314,
+        1245,
+        1245,
+        1245
       ],
       "76561198272167310": [
         null,
         null,
-        1038,
-        1038,
-        1095,
-        1095,
-        1095,
-        1087,
-        1087,
-        1087,
-        1087,
-        1087,
-        1087
+        1452,
+        1452,
+        1753,
+        1753,
+        1753,
+        1541,
+        1541,
+        1541,
+        1541,
+        1541,
+        1541
       ],
       "76561198054359751": [
         null,
         null,
         null,
-        1025,
-        1025,
-        1025,
-        1025,
-        1025,
-        1040,
-        1040,
-        1040,
-        1040,
-        1040
+        1296,
+        1296,
+        1296,
+        1296,
+        1296,
+        1280,
+        1280,
+        1280,
+        1280,
+        1280
       ],
       "76561198042805941": [
         null,
         null,
         null,
         null,
-        1025,
-        1025,
-        1025,
-        1025,
-        1025,
-        1025,
-        1025,
-        1025,
-        1025
+        1378,
+        1378,
+        1378,
+        1378,
+        1378,
+        1378,
+        1378,
+        1378,
+        1378
       ],
       "76561198137980826": [
         null,
@@ -36547,14 +36538,14 @@
         null,
         null,
         null,
-        1069,
-        1069,
-        1069,
-        1069,
-        1069,
-        1069,
-        1069,
-        1069
+        1647,
+        1647,
+        1647,
+        1647,
+        1647,
+        1647,
+        1647,
+        1647
       ],
       "76561198070734509": [
         null,
@@ -36562,14 +36553,14 @@
         null,
         null,
         null,
-        1078,
-        1078,
-        1078,
-        1078,
-        1078,
-        1078,
-        1078,
-        1078
+        1619,
+        1619,
+        1619,
+        1619,
+        1619,
+        1619,
+        1619,
+        1619
       ],
       "76561199144510024": [
         null,
@@ -36578,13 +36569,13 @@
         null,
         null,
         null,
-        1067,
-        1067,
-        1067,
-        1067,
-        1067,
-        1067,
-        1067
+        1509,
+        1509,
+        1509,
+        1509,
+        1509,
+        1509,
+        1509
       ],
       "76561198129162397": [
         null,
@@ -36594,12 +36585,12 @@
         null,
         null,
         null,
-        1092,
-        1174,
-        1255,
-        1280,
-        1303,
-        1327
+        1536,
+        1715,
+        1868,
+        1748,
+        1699,
+        1628
       ],
       "76561198835346787": [
         null,
@@ -36609,12 +36600,12 @@
         null,
         null,
         null,
-        1107,
-        1107,
-        1107,
-        1147,
-        1202,
-        1243
+        1765,
+        1765,
+        1765,
+        1726,
+        1804,
+        1807
       ],
       "76561198197222927": [
         null,
@@ -36625,11 +36616,11 @@
         null,
         null,
         null,
-        1008,
-        1008,
-        1026,
-        1026,
-        1026
+        1202,
+        1202,
+        1160,
+        1160,
+        1160
       ],
       "76561199482946683": [
         null,
@@ -36641,10 +36632,10 @@
         null,
         null,
         null,
-        980,
-        980,
-        980,
-        980
+        870,
+        870,
+        870,
+        870
       ],
       "76561199014866654": [
         null,
@@ -36657,9 +36648,9 @@
         null,
         null,
         null,
-        985,
-        985,
-        985
+        995,
+        995,
+        995
       ],
       "76561198935567487": [
         null,
@@ -36674,7 +36665,7 @@
         null,
         null,
         null,
-        1093
+        1688
       ],
       "76561199210250164": [
         null,
@@ -36689,7 +36680,7 @@
         null,
         null,
         null,
-        1006
+        938
       ]
     }
   },
