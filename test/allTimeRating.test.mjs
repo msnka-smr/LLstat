@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { computeAllTimeRating, computeRatingDelta } from "../scripts/lib/allTimeRating.mjs";
+import { computeAllTimeRating, computeRatingDelta, computeMapBaseline } from "../scripts/lib/allTimeRating.mjs";
 
 // Рейтинг «За всё время» = УРОВЕНЬ игрока (2026-12-04): средний «балл за карту» из результата
 // (10), K/D (40), ADR (30), KAST (20) в единицах σ компании, с подтяжкой к 1000 при малом числе
 // карт (n/(n+3)); вверх шкала 450 на σ уровня, вниз 300. Константы фиксированы в коде.
-const SIGMA_LEVEL = 0.527;
+const SIGMA_LEVEL = 0.536;
 const avgMap = (won) => ({ k: 10, d: 10, adr: 80, kast: 72, won }); // ровно «средняя» карта: балл = только результат
 const near = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} ≈ ${b}`);
 
@@ -127,4 +127,31 @@ test("computeRatingDelta is null when the last session is the player's first one
   ];
   const { history } = computeAllTimeRating(matches);
   assert.equal(computeRatingDelta(matches, history, "2026-01-02"), null);
+});
+
+// Карта оценивается ОТНОСИТЕЛЬНО постоянной группы (2026-12-04): из балла вычитается baseline —
+// средний балл постоянных игроков на этой карте. Без этого приход сильных гостей снижал бы рейтинг
+// всех постоянных (убийства и урон в лобби делятся «в ноль»), а слабых — завышал: график у всех
+// шёл вниз после прихода сильных игроков.
+test("a map's baseline is subtracted from the score: playing exactly like the baseline gives 1000", () => {
+  const maps = Array(50).fill({ ...avgMap(true), baseline: 0.1 }); // балл карты 0.1 (победа) − baseline 0.1 = 0
+  near(computeAllTimeRating(maps).rating, 1000);
+  const noBase = Array(50).fill(avgMap(true));
+  assert.ok(computeAllTimeRating(noBase).rating > 1000, "без baseline прежнее поведение");
+});
+
+test("a higher baseline (strong lobby) lowers the score of the same play; a lower one raises it", () => {
+  const same = { k: 12, d: 10, adr: 85, kast: 74, won: true };
+  const strongLobby = computeAllTimeRating(Array(30).fill({ ...same, baseline: 0.4 })).rating;
+  const weakLobby = computeAllTimeRating(Array(30).fill({ ...same, baseline: -0.4 })).rating;
+  assert.ok(weakLobby > strongLobby);
+});
+
+test("computeMapBaseline averages the scores of core players on the map; fewer than 3 core players fall back to everyone", () => {
+  const p = (id, won) => ({ steamid64: id, k: 10, d: 10, adr: 80, kast: 72, won }); // балл = ±0.1
+  const lobby = [p("c1", true), p("c2", true), p("c3", true), p("g1", false), p("g2", false)];
+  near(computeMapBaseline(lobby, new Set(["c1", "c2", "c3"])), 0.1); // средний балл постоянных
+  near(computeMapBaseline(lobby, new Set(["c1", "c2"])), (3 * 0.1 + 2 * -0.1) / 5); // мало постоянных → все
+  near(computeMapBaseline(lobby, new Set()), (3 * 0.1 + 2 * -0.1) / 5);
+  assert.equal(computeMapBaseline([], new Set(["c1"])), 0);
 });

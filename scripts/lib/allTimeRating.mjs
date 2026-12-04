@@ -9,6 +9,14 @@
 //   ADR    (ADR − 80)  / σ_adr   — защита от «краденых» киллов     30%
 //   KAST   (KAST − 72) / σ_kast  — вклад выживанием и помощью      20%
 // Нет KAST (или ADR) у карты — слагаемое пропускается, остальные веса перенормируются.
+//
+// ОТНОСИТЕЛЬНО ПОСТОЯННОЙ ГРУППЫ (2026-12-04): из балла карты вычитается baseline — средний балл
+// постоянных игроков (основной список, не «мало карт») на этой же карте (computeMapBaseline; меньше
+// 3 постоянных на карте — берётся среднее по всем игрокам карты). Зачем: убийства и урон в лобби
+// делятся «в ноль», поэтому приход сильных гостей снижал бы рейтинг всех постоянных, а слабых —
+// завышал; график у всех шёл вниз после появления сильных игроков (так и вышло на первой версии:
+// все постоянные ушли в минус после вечера с romanchik и Take this L). Теперь 1000 = средний
+// постоянный игрок, а гости оцениваются относительно постоянных на тех же картах.
 // Результат весит мало осознанно: состав делится примерно пополам и винрейт у всех около
 // 40–60% — это больше удача состава, чем личный уровень (на реальных данных он объяснял бы
 // ~6% разброса между игроками, а K/D и ADR — по ~40%).
@@ -32,7 +40,8 @@ const REF_KAST = 72;
 const SIGMA_KD = 0.6;
 const SIGMA_ADR = 27.5;
 const SIGMA_KAST = 14.4;
-const SIGMA_LEVEL = 0.527; // σ среднего балла между постоянными игроками (≥30 карт)
+const SIGMA_LEVEL = 0.536; // σ среднего балла (после вычета baseline) между постоянными игроками (≥30 карт)
+const MIN_CORE_ON_MAP = 3; // меньше постоянных на карте — baseline по всем игрокам карты
 const W_RESULT = 0.1;
 const W_KD = 0.4;
 const W_ADR = 0.3;
@@ -50,7 +59,7 @@ function clamp(rating) {
 }
 
 // Балл одной карты в σ; слагаемые без данных пропускаются, веса перенормируются.
-function mapScore(m) {
+export function mapScore(m) {
   const result = m.won === true ? 1 : m.won === false ? -1 : 0;
   const parts = [
     [W_RESULT, result],
@@ -60,6 +69,15 @@ function mapScore(m) {
   if (typeof m.kast === "number") parts.push([W_KAST, (m.kast - REF_KAST) / SIGMA_KAST]);
   const weight = parts.reduce((s, p) => s + p[0], 0);
   return parts.reduce((s, p) => s + p[0] * p[1], 0) / weight;
+}
+
+// Средний балл постоянных игроков на карте (baseline). players — игроки карты (steamid64, k, d, adr,
+// kast, won); coreIds — Set steamid64 постоянных. Нет карты/игроков — 0.
+export function computeMapBaseline(players, coreIds) {
+  if (!players?.length) return 0;
+  const core = players.filter((p) => coreIds.has(p.steamid64));
+  const pool = core.length >= MIN_CORE_ON_MAP ? core : players;
+  return pool.reduce((sum, p) => sum + mapScore(p), 0) / pool.length;
 }
 
 function levelToRating(scoreSum, n) {
@@ -75,7 +93,7 @@ export function computeAllTimeRating(matches) {
   let scoreSum = 0;
   let before = START_RATING;
   matches.forEach((m, i) => {
-    scoreSum += mapScore(m);
+    scoreSum += mapScore(m) - (typeof m.baseline === "number" ? m.baseline : 0);
     const after = levelToRating(scoreSum, i + 1);
     history.push({ before, after });
     before = after;

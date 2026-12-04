@@ -14,7 +14,7 @@ import { buildSessionsOutput } from "./lib/sessionsOutput.mjs";
 import { computeRatingHistory } from "./lib/ratingHistory.mjs";
 import { computeRecords } from "./lib/records.mjs";
 import { computeRecap } from "./lib/recap.mjs";
-import { computeAllTimeRating, computeRatingDelta } from "./lib/allTimeRating.mjs";
+import { computeAllTimeRating, computeRatingDelta, computeMapBaseline } from "./lib/allTimeRating.mjs";
 import { summarizeMapFrequency, mapIconUrl, mapBannerUrl } from "./lib/mapCatalog.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -145,7 +145,7 @@ async function main() {
   for (const map of sortedMaps) {
     for (const p of map.players) {
       const list = byPlayerAllTime.get(p.steamid64) ?? [];
-      list.push({ ...p, mapTotalRounds: map.totalRounds, sessionId: map.sessionId });
+      list.push({ ...p, mapTotalRounds: map.totalRounds, sessionId: map.sessionId, mapId: map.mapId });
       byPlayerAllTime.set(p.steamid64, list);
     }
   }
@@ -155,6 +155,14 @@ async function main() {
     { qualifyShare: config.qualifyShare, qualifyMinMaps: config.qualifyMinMaps }
   );
   const maxMaps = Math.max(0, ...[...byPlayerAllTime.values()].map((maps) => maps.length));
+
+  // Рейтинг "за всё время" оценивает карту относительно постоянной группы: baseline карты — средний
+  // балл постоянных игроков (основной список, mapsPlayed >= порога) на этой карте.
+  const coreIds = new Set(
+    [...byPlayerAllTime.entries()].filter(([, maps]) => maps.length >= threshold).map(([id]) => id)
+  );
+  const baselineByMap = new Map(sortedMaps.map((map) => [map.mapId, computeMapBaseline(map.players, coreIds)]));
+  for (const maps of byPlayerAllTime.values()) for (const m of maps) m.baseline = baselineByMap.get(m.mapId);
 
   // byPlayerAllTime уже хронологический: sortedMaps идёт по playedAt, и мы
   // только добавляем в список каждого игрока по ходу этого же перебора.
