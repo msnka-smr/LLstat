@@ -77,3 +77,13 @@ test("реальный docs/data/cabinet.json: число карт игрока 
   }
   assert.equal(demoMaps.size, 70);
 });
+
+test("METRICS: у неочевидных показателей есть пояснение (hint)", () => {
+  const need = ["plus_minus", "kast", "hs", "impact", "kpr", "accuracy", "head_acc", "spray", "counter_strafe", "ttk", "fk", "fd", "trade_kills", "traded_deaths"];
+  for (const k of need) {
+    const mt = METRICS.find((x) => x.key === k);
+    assert.ok(typeof mt.hint === "string" && mt.hint.length >= 15 && mt.hint.length <= 140, `нет пояснения у ${k}`);
+  }
+  assert.match(METRICS.find((x) => x.key === "plus_minus").hint, /убийств.*смертей|K\s*[−-]\s*D/i, "+/− объяснено как убийства минус смерти");
+  assert.ok(METRICS.every((x) => x.hint === undefined || typeof x.hint === "string"));
+});

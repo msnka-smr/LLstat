@@ -9,7 +9,7 @@ export const FIELDS = ["mapId", "sessionId", "playedAt", "rounds", ...LOBBY_FIEL
 // agg: sum — сумма (и среднее на карту), wavg — среднее, взвешенное по раундам карты,
 // ratio — отношение сумм (kd = Σk/Σd, hs = Σhs/Σk). better: "low" — меньше значит лучше.
 const m = (key, label, tab, type, agg, better = "high") => ({ key, label, tab, type, agg, better });
-export const METRICS = [
+const RAW_METRICS = [
   m("kd", "K/D", "general", "float2", "ratio"),
   m("plus_minus", "+/−", "general", "signed", "sum"),
   m("adr", "ADR", "general", "int", "wavg"),
@@ -48,6 +48,27 @@ export const METRICS = [
   m("k4", "4 убийства за раунд", "clutch", "int", "sum"),
   m("k5", "5 убийств за раунд", "clutch", "int", "sum"),
 ];
+
+// Пояснения для людей, не сидящих в статистике CS. Определения cybershoke для метрик аима не публикует
+// (в данных только ключи-заглушки вида {{MSTAT-SPRAY-DESC}}), поэтому там формулировки осторожные.
+const HINTS = {
+  plus_minus: "Убийства минус смерти (K − D) за выбранный период.",
+  kast: "Доля раундов, где вы убили, помогли, выжили или вас отомстили.",
+  hs: "Какая доля ваших убийств сделана выстрелом в голову.",
+  impact: "Вклад в исход раундов: мультикиллы, первые убийства, клатчи. Считает cybershoke.",
+  kpr: "Среднее число убийств за раунд.",
+  accuracy: "Доля выстрелов, попавших во врага.",
+  head_acc: "Точность попаданий в голову. Считает cybershoke, база выстрелов у неё своя.",
+  spray: "Точность в очередях (стрельба зажатой кнопкой). Точную формулу cybershoke не раскрывает.",
+  counter_strafe: "Доля выстрелов, сделанных после остановки, а не на бегу.",
+  ttk: "Среднее время до убийства в миллисекундах. Чем меньше, тем быстрее реакция.",
+  fk: "Убийства, которыми вы открыли раунд (первое убийство в раунде).",
+  fd: "Раунды, где вы погибли первым.",
+  trade_kills: "Убийства врага, который только что убил вашего союзника.",
+  traded_deaths: "Ваши смерти, за которые союзник сразу отомстил.",
+};
+
+export const METRICS = RAW_METRICS.map((x) => ({ ...x, hint: HINTS[x.key] ?? "" }));
 
 // sessions — как отдаёт assignSessions (карты с players, cabinet, totalRounds, sessionId, playedAt, mapId).
 export function buildCabinet(sessions) {

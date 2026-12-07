@@ -40,3 +40,15 @@ test("периоды кабинета — только «Всё время» и 
   const ids = [...m[1].matchAll(/id: "(\w+)"/g)].map((x) => x[1]);
   assert.deepEqual(ids, ["all", "month"]);
 });
+
+test("подвкладки кабинета по-русски: «Общее», не «General»", () => {
+  const m = html.match(/var CABINET_SUBTABS = (\[[\s\S]*?\]);/);
+  assert.ok(m, "нет CABINET_SUBTABS");
+  assert.match(m[1], /label: "Общее"/);
+  assert.ok(!/General/.test(m[1]));
+});
+
+test("кабинет показывает пояснения метрик (hint) и в плитках, и в сравнении", () => {
+  assert.match(functionBody("cabinetTilesHtml"), /m\.hint/);
+  assert.match(functionBody("cabinetCompareHtml"), /m\.hint/);
+});
