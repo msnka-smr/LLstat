@@ -26,6 +26,8 @@ function main() {
   run("node", ["scripts/collect.mjs", ...args]);
   // до проверки изменений в data/: смена аватарки в Steam сама по себе повод пересобрать
   run("node", ["scripts/refresh-avatars.mjs"]);
+  // видео хайлайтов cybershoke готовит позже матча: подтягиваем у недавних матчей (до проверки data/ ниже)
+  run("node", ["scripts/refresh-highlights.mjs"]);
 
   // build каждый раз пишет новый generatedAt, поэтому без этой проверки
   // коммит и пуш случались бы даже когда новых матчей нет

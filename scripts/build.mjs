@@ -16,6 +16,7 @@ import { computeRecords } from "./lib/records.mjs";
 import { computeRecap } from "./lib/recap.mjs";
 import { computeAllTimeRating, computeRatingDelta, computeMapBaseline } from "./lib/allTimeRating.mjs";
 import { buildCabinet } from "./lib/cabinetOutput.mjs";
+import { buildHighlights } from "./lib/highlightsOutput.mjs";
 import { summarizeMapFrequency, mapIconUrl, mapBannerUrl } from "./lib/mapCatalog.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,6 +26,7 @@ const PLAYERS_PATH = path.join(ROOT, "data", "players.json");
 const THRESHOLD_STATE_PATH = path.join(ROOT, "data", "threshold-state.json");
 const OUTPUT_PATH = path.join(ROOT, "docs", "data", "stats.json");
 const CABINET_PATH = path.join(ROOT, "docs", "data", "cabinet.json");
+const HIGHLIGHTS_PATH = path.join(ROOT, "docs", "data", "highlights.json");
 
 const DEFAULT_CONFIG = {
   coreSteamIds: [],
@@ -266,6 +268,9 @@ async function main() {
   // «Личный кабинет»: отдельный файл, грузится страницей только при открытии вкладки; без отступов ради размера
   await mkdir(path.dirname(CABINET_PATH), { recursive: true });
   await writeFile(CABINET_PATH, JSON.stringify(buildCabinet(sessions)) + "\n");
+  // «Хайлайты»: тоже отдельный файл, страница грузит его при открытии вкладки
+  const highlightName = (id, fallback) => (registry[id] ? displayName(registry, id) : fallback);
+  await writeFile(HIGHLIGHTS_PATH, JSON.stringify(buildHighlights(sessions, highlightName)) + "\n");
 
   console.log(`Карт учтено: ${sortedMaps.length}, сессий: ${sessions.length}, порог: ${threshold} карт (максимум ${maxMaps}).`);
   console.log(`Записано в ${path.relative(ROOT, OUTPUT_PATH)}`);

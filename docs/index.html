@@ -178,6 +178,8 @@
       flex: 1 1 100%;
     }
     .tab { grid-column: span 2; padding: 6px 4px; text-align: center; }
+    /* вкладок 10: одинокая последняя в строке занимает всю ширину, а не висит в углу */
+    .tab:nth-child(3n + 1):last-child { grid-column: span 6; }
   }
 
   .tab.active {
@@ -647,6 +649,34 @@
   @media (max-width: 520px) {
     .wp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .wp-table th, .wp-table td { padding: 7px 5px; }
+  }
+
+  /* Вкладка «Хайлайты» */
+  .hl-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .hl-bar select { background: var(--bg-panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; min-width: 170px; max-width: 100%; }
+  .hl-count { color: var(--text-dim); font-size: 12px; margin-left: auto; }
+  .hl-sess { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+  .hl-head { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: 0; color: var(--text); font: inherit; font-weight: 700; padding: 12px 14px; cursor: pointer; text-align: left; }
+  .hl-head small { color: var(--text-dim); font-weight: 400; font-size: 12px; }
+  .hl-chev { margin-left: auto; color: var(--text-dim); transition: transform 0.18s; display: inline-flex; }
+  .hl-sess.collapsed .hl-chev { transform: rotate(-90deg); }
+  .hl-body { padding: 0 14px 6px; }
+  .hl-sess.collapsed .hl-body { display: none; }
+  .hl-row { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
+  .hl-row.playing { flex-direction: column; align-items: stretch; }
+  .hl-thumb { position: relative; flex: none; width: 176px; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 8px; cursor: pointer; background-color: var(--bg-row-alt); background-size: cover; background-position: center; color: #fff; }
+  .hl-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; background: rgba(11, 16, 32, 0.65); border: 1px solid rgba(255, 255, 255, 0.3); display: flex; align-items: center; justify-content: center; }
+  .hl-dur { position: absolute; right: 6px; bottom: 6px; background: rgba(0, 0, 0, 0.65); border-radius: 6px; padding: 1px 6px; font-size: 11px; color: #fff; }
+  .hl-video { width: 100%; max-width: 760px; aspect-ratio: 16 / 9; border-radius: 8px; background: #000; }
+  .hl-fail { width: 100%; max-width: 760px; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--bg-row-alt); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--text-dim); font-size: 13px; }
+  .hl-fail a { color: var(--accent); }
+  .hl-info b { display: block; font-size: 14px; margin-bottom: 3px; overflow-wrap: anywhere; }
+  .hl-info span { color: var(--text-dim); font-size: 12px; }
+  @media (max-width: 520px) {
+    .hl-bar select { flex: 1 1 100%; }
+    .hl-count { margin-left: 0; }
+    .hl-thumb { width: 128px; }
+    .hl-row { gap: 10px; }
   }
 
   /* Вкладка «Личный кабинет»: цвета игроков в сравнении — те же, что у полоски «Дуэлей» (акцент и жёлтый) */
@@ -1192,7 +1222,7 @@
   }
   .record-context a { color: var(--text-dim); }
 </style>
-<link rel="stylesheet" href="glass.css?v=6" /><!-- при правке glass.css увеличить v, иначе у посетителей 10 минут держится старая версия из кеша -->
+<link rel="stylesheet" href="glass.css?v=7" /><!-- при правке glass.css увеличить v, иначе у посетителей 10 минут держится старая версия из кеша -->
 </head>
 <body>
   <div class="title-row">
@@ -1217,6 +1247,7 @@
       <div class="tab" data-tab="duels">Дуэли</div>
       <div class="tab" data-tab="weapons">Оружие</div>
       <div class="tab" data-tab="cabinet">Личный кабинет</div>
+      <div class="tab" data-tab="highlights">Хайлайты</div>
       <div class="tab" data-tab="records">Рекорды</div>
     </div>
     <a class="rating-info-link" href="rating-info.html" target="_blank" rel="noopener">Информация о рейтинге →</a>
@@ -1236,12 +1267,14 @@
   <div id="duelSection"></div>
   <div id="weaponSection"></div>
   <div id="cabinetSection"></div>
+  <div id="highlightsSection"></div>
 
   <footer id="footer"></footer>
 
 <script src="duel.js"></script>
 <script src="weapons.js"></script>
 <script src="cabinet.js"></script>
+<script src="highlights.js"></script>
 <script src="session-teams.js"></script>
 <script>
 (function () {
@@ -1301,7 +1334,7 @@
   function ratingDeltaClass(v) { return v > 0 ? "rating-delta-up" : v < 0 ? "rating-delta-down" : "rating-delta-flat"; }
 
   var TAB_STORAGE_KEY = "llstat:selectedTab";
-  var VALID_TABS = ["allTime", "lastSession", "draft", "matchday", "maps", "duels", "weapons", "cabinet", "records"];
+  var VALID_TABS = ["allTime", "lastSession", "draft", "matchday", "maps", "duels", "weapons", "cabinet", "highlights", "records"];
   var DUEL_ME_KEY = "llstat:duelMe";
   // Ссылка вида #duel=<id>,<id>,<период> сразу открывает вкладку «Дуэли» с этой парой.
   var hashDuel = window.Duel.parseDuelHash(location.hash);
@@ -1341,6 +1374,7 @@
       open: null,
     },
     // «Личный кабинет»: «себя» из того же ключа, что у «Дуэлей» (не перезаписываем чужой выбор без смены селекта)
+    highlights: { status: "idle", data: null, player: null, open: {}, playing: null },
     cabinet: { me: loadDuelMe(), other: null, period: "all", sub: "general", status: "idle", data: null },
     sortColumn: "rating",
     sortDirection: "desc",
@@ -1474,6 +1508,7 @@
     renderDuelSection();
     renderWeaponSection();
     renderCabinetSection();
+    renderHighlightsSection();
   }
 
   function renderMapChips() {
@@ -1697,7 +1732,7 @@
   }
 
   // Вкладки, на которых нет общей таблицы игроков (у них свой блок).
-  function noTableTab() { return state.tab === "draft" || state.tab === "matchday" || state.tab === "duels" || state.tab === "weapons" || state.tab === "cabinet" || state.tab === "records"; }
+  function noTableTab() { return state.tab === "draft" || state.tab === "matchday" || state.tab === "duels" || state.tab === "weapons" || state.tab === "cabinet" || state.tab === "highlights" || state.tab === "records"; }
 
   function getRows() {
     if (noTableTab()) return [];
@@ -3528,6 +3563,126 @@
     });
     el.querySelectorAll(".cab-subtab").forEach(function (b) {
       b.addEventListener("click", function () { cs.sub = b.dataset.sub; renderCabinetSection(); });
+    });
+  }
+
+  // ---------- Вкладка «Хайлайты» (данные: data/highlights.json, логика: highlights.js) ----------
+  // Видео лежат на CDN cybershoke (в среднем 35 МБ): до клика ничего не грузится, плеер создаётся по клику.
+  var HL_ICON_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  var HL_ICON_CHEV = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function loadHighlights() {
+    var hs = state.highlights;
+    if (hs.status === "loading" || hs.status === "ready") return;
+    hs.status = "loading";
+    fetch("data/highlights.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) { hs.data = data; hs.status = "ready"; renderHighlightsSection(); })
+      .catch(function () { hs.status = "error"; renderHighlightsSection(); });
+  }
+
+  // id сессии «2026-12-02» или «2026-12-02-2» → «02.12.2026» / «02.12.2026 №2»
+  function hlDateLabel(id) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:-(\d+))?$/.exec(String(id));
+    if (!m) return String(id);
+    return m[3] + "." + m[2] + "." + m[1] + (m[4] ? " №" + m[4] : "");
+  }
+
+  function hlMapName(key) {
+    var s = String(key || "").replace(/^de_/, "").replace(/_/g, " ");
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : "Карта";
+  }
+
+  function hlRowHtml(it, playing) {
+    var key = escapeHtml(it.mapId);
+    var info = '<div class="hl-info"><b>' + escapeHtml(it.reason || "Хайлайт") + "</b><span>" + escapeHtml(it.playerName) + " · " +
+      escapeHtml(hlMapName(it.map)) + (it.round != null ? " · раунд " + escapeHtml(it.round) : "") + "</span></div>";
+    if (playing) {
+      return '<div class="hl-row playing" data-key="' + key + '"><video class="hl-video" controls autoplay playsinline preload="none"' +
+        (it.thumb ? ' poster="' + escapeHtml(it.thumb) + '"' : "") + ' src="' + escapeHtml(it.url) + '"></video>' + info + "</div>";
+    }
+    var dur = window.Highlights.durationText(it.duration);
+    var bg = it.thumb ? ' style="background-image:url(\'' + escapeHtml(it.thumb) + '\')"' : "";
+    return '<div class="hl-row" data-key="' + key + '"><button type="button" class="hl-thumb" data-play="' + key + '"' + bg +
+      ' aria-label="Смотреть: ' + escapeHtml(it.reason || "хайлайт") + '"><span class="hl-play">' + HL_ICON_PLAY + "</span>" +
+      (dur ? '<span class="hl-dur">' + dur + "</span>" : "") + "</button>" + info + "</div>";
+  }
+
+  function renderHighlightsSection() {
+    var el = document.getElementById("highlightsSection");
+    if (state.tab !== "highlights") {
+      // спрятанный <video> продолжает играть со звуком: ставим на паузу и сбрасываем плеер
+      el.querySelectorAll("video").forEach(function (v) { v.pause(); });
+      el.innerHTML = "";
+      state.highlights.playing = null;
+      el.style.display = "none";
+      return;
+    }
+    el.style.display = "";
+    var hs = state.highlights;
+    if (hs.status === "idle") loadHighlights();
+    if (hs.status === "loading" || hs.status === "idle") { el.innerHTML = '<div class="duel-hint">Загрузка данных…</div>'; return; }
+    if (hs.status === "error") {
+      el.innerHTML = '<div class="duel-hint">Не удалось загрузить data/highlights.json. <button type="button" class="duel-btn" id="hlRetry" style="margin-left:8px">Повторить</button></div>';
+      el.querySelector("#hlRetry").addEventListener("click", function () { hs.status = "idle"; renderHighlightsSection(); });
+      return;
+    }
+
+    var all = window.Highlights.filter(hs.data, null);
+    if (!all.total) {
+      el.innerHTML = '<div class="duel-hint">Видео пока нет: они появляются после матчей, когда cybershoke их подготовит.</div>';
+      return;
+    }
+    var list = window.Highlights.players(hs.data);
+    if (hs.player && !list.some(function (p) { return p.steamid64 === hs.player; })) hs.player = null;
+    var shown = window.Highlights.filter(hs.data, hs.player);
+    var me = loadDuelMe();
+    var meHas = me && list.some(function (p) { return p.steamid64 === me; });
+
+    var html = '<div class="hl-bar"><select id="hlPlayer" aria-label="Игрок"><option value="">Все игроки</option>' +
+      list.map(function (p) {
+        return '<option value="' + escapeHtml(p.steamid64) + '"' + (p.steamid64 === hs.player ? " selected" : "") + ">" + escapeHtml(p.name) + " (" + p.count + ")</option>";
+      }).join("") + "</select>" +
+      (meHas && hs.player !== me ? '<button type="button" class="duel-chip" id="hlMe">Только я</button>' : "") +
+      '<span class="hl-count">' + window.Highlights.videoWord(shown.total) + "</span></div>";
+
+    html += shown.sessions.map(function (s, i) {
+      var open = hs.open[s.id] === undefined ? i === 0 : hs.open[s.id];
+      return '<div class="hl-sess' + (open ? "" : " collapsed") + '" data-sid="' + escapeHtml(s.id) + '">' +
+        '<button type="button" class="hl-head" aria-expanded="' + (open ? "true" : "false") + '">' + hlDateLabel(s.id) +
+        " <small>· " + window.Highlights.videoWord(s.items.length) + '</small><span class="hl-chev">' + HL_ICON_CHEV + "</span></button>" +
+        '<div class="hl-body">' + s.items.map(function (it) { return hlRowHtml(it, hs.playing === it.mapId); }).join("") + "</div></div>";
+    }).join("");
+    el.innerHTML = html;
+
+    el.querySelector("#hlPlayer").addEventListener("change", function (e) { hs.player = e.target.value || null; hs.playing = null; renderHighlightsSection(); });
+    var meBtn = el.querySelector("#hlMe");
+    if (meBtn) meBtn.addEventListener("click", function () { hs.player = me; hs.playing = null; renderHighlightsSection(); });
+    // сворачивание — без перерисовки, чтобы не перезапускать играющий ролик
+    el.querySelectorAll(".hl-head").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var sess = b.parentNode;
+        var open = sess.classList.contains("collapsed");
+        sess.classList.toggle("collapsed", !open);
+        if (!open) sess.querySelectorAll("video").forEach(function (v) { v.pause(); });
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+        hs.open[sess.dataset.sid] = open;
+      });
+    });
+    el.querySelectorAll(".hl-thumb").forEach(function (b) {
+      b.addEventListener("click", function () { hs.playing = b.dataset.play; renderHighlightsSection(); });
+    });
+    // протухшая ссылка/CDN недоступен: понятный текст и ссылка на матч вместо мёртвого плеера
+    el.querySelectorAll("video").forEach(function (v) {
+      v.addEventListener("error", function () {
+        var key = v.parentNode.dataset.key;
+        var item = null;
+        hs.data.sessions.forEach(function (s) { s.items.forEach(function (it) { if (it.mapId === key) item = it; }); });
+        var box = document.createElement("div");
+        box.className = "hl-fail";
+        box.innerHTML = "<span>Видео недоступно</span>" + (item ? '<a href="https://cybershoke.net/match/' + encodeURIComponent(item.lobbyId) + '" target="_blank" rel="noopener">Открыть в cybershoke</a>' : "");
+        v.replaceWith(box);
+      });
     });
   }
 

@@ -10,6 +10,7 @@ const ENV = {
   GITHUB_REPO: "msnka-smr/LLstat",
   WORKFLOW_FILE: "update-stats.yml",
   WORKFLOW_MATCHDAY_FILE: "set-matchday.yml",
+  WORKFLOW_HIGHLIGHTS_FILE: "refresh-highlights.yml",
   GITHUB_REF: "master",
 };
 
@@ -297,4 +298,63 @@ test("/reset от чужого chat id — тишина", async () => {
   const f = fakeFetch();
   await handleRequest(req({ body: message("/reset", 999) }), ENV, f);
   assert.equal(f.calls.length, 0);
+});
+
+// ---------- /highlights: дозагрузка хайлайтов вручную ----------
+
+test("/highlights: запускается refresh-highlights.yml и приходит подтверждение", async () => {
+  const f = fakeFetch([{ status: 204 }]);
+  const res = await handleRequest(req({ body: message("/highlights") }), ENV, f);
+  assert.equal(res.status, 200);
+  const call = dispatchCall(f);
+  assert.ok(call, "диспетч запрошен");
+  assert.match(call.url, /workflows\/refresh-highlights\.yml\/dispatches$/);
+  assert.equal(JSON.parse(call.init.body).ref, "master");
+  assert.ok(!JSON.parse(call.init.body).inputs || Object.keys(JSON.parse(call.init.body).inputs).length === 0);
+  assert.match(telegramTexts(f).join(" "), /дозагружаю хайлайты/);
+});
+
+test("/highlights с параметрами — workflow не запускается, ответ с подсказкой", async () => {
+  const f = fakeFetch();
+  await handleRequest(req({ body: message("/highlights 5") }), ENV, f);
+  assert.equal(dispatchCall(f), undefined);
+  assert.match(telegramTexts(f).join(" "), /без параметров/);
+});
+
+test("два активных запуска дозагрузки — не запускаем третий, просим подождать", async () => {
+  const f = fakeFetch([], { runs: [run("in_progress"), run("queued")] });
+  await handleRequest(req({ body: message("/highlights") }), ENV, f);
+  assert.equal(dispatchCall(f), undefined);
+  assert.match(telegramTexts(f).join(" "), /уже идёт обновление или дозагрузка/);
+});
+
+test("ошибка GitHub при /highlights: пользователь видит код, Telegram получает 200", async () => {
+  const f = fakeFetch([{ status: 404, body: "Not Found" }]);
+  const res = await handleRequest(req({ body: message("/highlights") }), ENV, f);
+  assert.equal(res.status, 200);
+  assert.match(telegramTexts(f).join(" "), /Не удалось запустить дозагрузку: GitHub ответил 404/);
+});
+
+test("/highlights от чужого chat id — тишина", async () => {
+  const f = fakeFetch();
+  const res = await handleRequest(req({ body: message("/highlights", 999) }), ENV, f);
+  assert.equal(res.status, 200);
+  assert.equal(f.calls.length, 0);
+});
+
+test("подсказка бота упоминает /highlights; ссылка на матч по-прежнему запускает update-stats.yml", async () => {
+  const hint = fakeFetch();
+  await handleRequest(req({ body: message("привет") }), ENV, hint);
+  assert.match(telegramTexts(hint).join(" "), /\/highlights/);
+  const f = fakeFetch([{ status: 204 }]);
+  await handleRequest(req({ body: message("https://cybershoke.net/match/12747159") }), ENV, f);
+  assert.match(dispatchCall(f).url, /workflows\/update-stats\.yml\/dispatches$/);
+});
+
+test("/highlights при идущем обновлении статистики не запускается: общая очередь не должна выбить ссылки", async () => {
+  const f = fakeFetch([], { runs: [run("in_progress")] });
+  await handleRequest(req({ body: message("/highlights") }), ENV, f);
+  assert.equal(dispatchCall(f), undefined);
+  assert.match(telegramTexts(f).join(" "), /уже идёт/);
+  assert.ok(f.calls.some((c) => c.url.includes("update-stats.yml/runs")), "проверяется и update-stats.yml");
 });

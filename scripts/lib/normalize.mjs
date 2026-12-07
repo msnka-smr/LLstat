@@ -87,6 +87,29 @@ export function compactCards(mapStats) {
   return Object.keys(out).length ? out : null;
 }
 
+// Хайлайт матча (data.highlight) в компактном виде для docs/data/highlights.json. null, если ролик ещё не готов
+// или ссылка не https (на страницу такое не пускаем). Видео и превью остаются на CDN cybershoke.
+const isHttps = (u) => typeof u === "string" && u.startsWith("https://");
+export function compactHighlight(h) {
+  if (h?.state !== "ready" || !isHttps(h.url)) return null;
+  const m = h.moment ?? {};
+  return {
+    steamid64: m.steamid64 != null ? String(m.steamid64) : h.steamid64 != null ? String(h.steamid64) : null,
+    name: m.player_name ?? null,
+    team: m.team ?? null,
+    round: m.round ?? null,
+    kills: m.kills ?? null,
+    tags: Array.isArray(m.tags) ? m.tags : [],
+    reason: m.reason ?? null,
+    weapons: Array.isArray(m.weapons) ? m.weapons : [],
+    place: m.place ?? null,
+    duration: typeof m.duration_seconds === "number" ? m.duration_seconds : null,
+    url: h.url,
+    thumb: isHttps(h.thumbnail_url) ? h.thumbnail_url : null,
+    readyAt: h.unixtime_ready ?? null,
+  };
+}
+
 // Баг cybershoke: на части карт KAST > 100% (143%, 262%...). Решение владельца 2026-12-04:
 // такое значение не принимаем, ставим 100%.
 function capKast(v) {
@@ -283,6 +306,7 @@ function normalizeBasicMap({ lobbyId, data, playedAtFallback }) {
     mapId: `${lobbyId}:1`,
     lobbyId,
     cabinet: compactCards(demoStats), // метрики «Личного кабинета»: только в cabinet.json, не в stats.json
+    highlight: compactHighlight(data.highlight), // видео-хайлайт: только в highlights.json, не в stats.json
     mapIndex: 1,
     map: data.match_settings?.map_name ?? null,
     playedAt: playedAtFallback,

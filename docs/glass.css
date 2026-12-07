@@ -399,3 +399,14 @@ input, textarea { font-family: inherit; }
 .cab-subtab { font-family: inherit; border-radius: 12px; transition: 0.18s; }
 .cab-subtab.active { box-shadow: 0 0 0 3px var(--accent-bg); }
 .cab-split, .cab-split-a { border-radius: 999px; }
+
+/* ---------- Вкладка «Хайлайты» ---------- */
+.hl-sess {
+  border-radius: var(--r-lg);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.hl-thumb, .hl-video, .hl-fail { border-radius: var(--r-md); }
+.hl-thumb { transition: transform 0.2s, box-shadow 0.2s; }
+.hl-thumb:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.hl-bar select { font-family: inherit; border-radius: 12px; }

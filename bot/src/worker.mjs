@@ -3,6 +3,7 @@
 // логика сбора лежит в scripts/update.mjs.
 import { extractMatchLinks } from "./links.mjs";
 import { parseMatchdayCommand } from "../../scripts/lib/matchday.mjs";
+import { parseHighlightsCommand } from "../../scripts/lib/highlightsCommand.mjs";
 
 export const MAX_LINKS = 30;
 
@@ -19,8 +20,11 @@ const BUSY =
 const BUSY_MATCHDAY =
   "Закрепление MatchDay уже идёт, и в очереди есть ещё одно. Подожди моего сообщения «Готово» и пришли команду ещё раз — иначе она может потеряться.";
 
+const BUSY_HIGHLIGHTS =
+  "Сейчас уже идёт обновление или дозагрузка. Подожди моего сообщения «Готово» и пришли /highlights ещё раз (обычное обновление и так дозагружает хайлайты).";
+
 const HINT =
-  "Пришли ссылки на матчи в формате https://cybershoke.net/match/12345678 — можно несколько в одном сообщении. Команды /maps и /teams закрепляют порядок карт и составы на вкладке MatchDay (проще всего скопировать их с сайта).";
+  "Пришли ссылки на матчи в формате https://cybershoke.net/match/12345678 — можно несколько в одном сообщении. Команды /maps и /teams закрепляют порядок карт и составы на вкладке MatchDay (проще всего скопировать их с сайта). Команда /highlights дозагружает видео хайлайтов, которые cybershoke подготовил после матча.";
 
 // У Cloudflare fetch нельзя безопасно вызывать «отвязанным», поэтому обёртка.
 const defaultFetch = (...args) => fetch(...args);
@@ -73,6 +77,22 @@ async function queueIsFull(env, fetchFn, workflowFile) {
   }
 }
 
+// true, если у workflow есть хотя бы один незавершённый свежий запуск (сбой проверки — «нет»).
+async function hasActiveRun(env, fetchFn, workflowFile) {
+  try {
+    const res = await fetchFn(
+      `https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/${workflowFile}/runs?per_page=10`,
+      { headers: githubHeaders(env) }
+    );
+    if (!res.ok) return false;
+    const { workflow_runs: runs = [] } = await res.json();
+    const now = Date.now();
+    return runs.some((r) => r.status !== "completed" && now - Date.parse(r.created_at) < ACTIVE_RUN_MAX_AGE_MS);
+  } catch {
+    return false;
+  }
+}
+
 async function dispatchWorkflow(env, workflowFile, inputs, fetchFn) {
   const res = await fetchFn(
     `https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/${workflowFile}/dispatches`,
@@ -119,6 +139,27 @@ async function handleMatchdayCommand(env, chatId, command, fetchFn) {
   await sendMessage(env, chatId, `Принял, закрепляю ${what}. ${date} Напишу, когда закончу.`, fetchFn);
 }
 
+async function handleHighlightsCommand(env, chatId, command, fetchFn) {
+  if (command.error) {
+    await sendMessage(env, chatId, command.error, fetchFn);
+    return;
+  }
+  const file = env.WORKFLOW_HIGHLIGHTS_FILE;
+  // Оба workflow в одной группе конкурентности: GitHub держит в ней один идущий и один ожидающий запуск, новый
+  // выбивает ожидающий. Поэтому при ЛЮБОМ активном запуске обновления или дозагрузки отказываем: update.mjs и так
+  // дозагружает хайлайты, а выбитый запуск мог нести ссылки владельца.
+  if ((await hasActiveRun(env, fetchFn, env.WORKFLOW_FILE)) || (await hasActiveRun(env, fetchFn, file))) {
+    await sendMessage(env, chatId, BUSY_HIGHLIGHTS, fetchFn);
+    return;
+  }
+  const result = await dispatchWorkflow(env, file, {}, fetchFn);
+  if (!result.ok) {
+    await sendMessage(env, chatId, `Не удалось запустить дозагрузку: GitHub ответил ${result.status}. ${result.body}`, fetchFn);
+    return;
+  }
+  await sendMessage(env, chatId, "Принял, дозагружаю хайлайты. Напишу, когда закончу.", fetchFn);
+}
+
 export async function handleRequest(request, env, fetchFn = defaultFetch) {
   if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
   if (request.headers.get("x-telegram-bot-api-secret-token") !== env.WEBHOOK_SECRET) {
@@ -141,6 +182,11 @@ export async function handleRequest(request, env, fetchFn = defaultFetch) {
   if (typeof text !== "string") return new Response("ok");
 
   const chatId = message.chat.id;
+  const highlights = parseHighlightsCommand(text);
+  if (highlights) {
+    await handleHighlightsCommand(env, chatId, highlights, fetchFn);
+    return new Response("ok");
+  }
   const command = parseMatchdayCommand(text, new Date());
   if (command) {
     await handleMatchdayCommand(env, chatId, command, fetchFn);

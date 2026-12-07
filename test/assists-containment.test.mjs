@@ -111,3 +111,9 @@ test("cabinet.json самодостаточен: версия, поля, мет�
     for (const row of pl.rows) assert.equal(row.length, cab.fields.length);
   }
 });
+
+// Хайлайты (2026-12-07): ролики живут только в docs/data/highlights.json, в stats.json их быть не должно.
+test("хайлайты не попадают в stats.json", () => {
+  const found = keysDeep(stats);
+  for (const k of ["highlight", "highlights", "thumb", "readyAt"]) assert.ok(!found.has(k), `в stats.json появилось поле «${k}»`);
+});

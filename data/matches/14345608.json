@@ -42029,14 +42029,32 @@
     },
     "highlight": {
       "id_match": 13935629,
-      "status": 0,
-      "state": "waiting",
-      "steamid64": "",
-      "moment": {},
-      "url": "",
-      "thumbnail_url": "",
+      "status": 2,
+      "state": "ready",
+      "steamid64": "76561198835346787",
+      "moment": {
+        "steamid64": "76561198835346787",
+        "player_name": "Take this L",
+        "team": "team1",
+        "round": 6,
+        "kills": 4,
+        "tags": [
+          "4k",
+          "hs",
+          "onetap",
+          "clutch_1v2"
+        ],
+        "reason": "4K · клатч 1v2 · ван-тап",
+        "weapons": [
+          "M4A4"
+        ],
+        "place": "BombsiteB",
+        "duration_seconds": 16.8
+      },
+      "url": "https://cdn-highlights-8.cybershoke.net/highlights/02122026/23/auto-m13935629-1796242362/matchid_27051_13935629_76561198835346787.mp4",
+      "thumbnail_url": "https://cdn-highlights-8.cybershoke.net/highlights/02122026/23/auto-m13935629-1796242362/matchid_27051_13935629_76561198835346787.jpg",
       "variants": {},
-      "unixtime_ready": 0
+      "unixtime_ready": 1796243193
     },
     "highlights": {
       "1": {

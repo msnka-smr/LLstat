@@ -34,6 +34,10 @@ export function applyAliases(maps, aliasMap) {
           }, {}),
         }
       : {}),
+    // ролик хайлайта принадлежит игроку (steamid64) — тоже идёт за алиасом
+    ...(map.highlight && map.highlight.steamid64
+      ? { highlight: { ...map.highlight, steamid64: canon(map.highlight.steamid64) } }
+      : {}),
     players: map.players.map((p) => {
       const canonical = aliasMap[p.steamid64];
       // aliased: ник и аватар альт-аккаунта не должны затирать данные основного
