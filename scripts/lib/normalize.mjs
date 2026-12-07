@@ -56,6 +56,37 @@ function compactWeapons(stats) {
   return Object.keys(out).length ? out : null;
 }
 
+// Метрики «Личного кабинета» из карточки игрока в разборе демки (profiles[id].card.groups[].tiles[]).
+// K/D, ADR, HS, KAST и ассисты сюда НЕ входят: они берутся из лобби. Порядок полей фиксирован
+// (на нём держится формат docs/data/cabinet.json).
+export const CARD_FIELDS = [
+  "impact", "mvp", "kpr",
+  "fk", "fd",
+  "v1", "v2", "v3", "v4", "v5",
+  "k2", "k3", "k4", "k5",
+  "trade_kills", "traded_deaths",
+  "accuracy", "head_acc", "spray", "counter_strafe", "ttk",
+  "enemies_flashed", "utility_damage", "flashes", "smokes", "he", "molotov",
+];
+
+// { steamid64: { поле: число | null } }; null, если у карты нет разбора демки.
+// Нет плитки или значение не число — null (не ноль).
+export function compactCards(mapStats) {
+  const profiles = mapStats?.profiles;
+  if (!profiles || typeof profiles !== "object") return null;
+  const out = {};
+  for (const [id, profile] of Object.entries(profiles)) {
+    const tiles = new Map();
+    for (const group of profile?.card?.groups ?? []) {
+      for (const t of group?.tiles ?? []) {
+        if (t?.key != null) tiles.set(t.key, typeof t.value === "number" && Number.isFinite(t.value) ? t.value : null);
+      }
+    }
+    out[String(id)] = Object.fromEntries(CARD_FIELDS.map((f) => [f, tiles.get(f) ?? null]));
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 // Баг cybershoke: на части карт KAST > 100% (143%, 262%...). Решение владельца 2026-12-04:
 // такое значение не принимаем, ставим 100%.
 function capKast(v) {
@@ -251,6 +282,7 @@ function normalizeBasicMap({ lobbyId, data, playedAtFallback }) {
   return {
     mapId: `${lobbyId}:1`,
     lobbyId,
+    cabinet: compactCards(demoStats), // метрики «Личного кабинета»: только в cabinet.json, не в stats.json
     mapIndex: 1,
     map: data.match_settings?.map_name ?? null,
     playedAt: playedAtFallback,

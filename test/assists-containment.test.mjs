@@ -88,3 +88,26 @@ test("оружие есть только в sessions[].maps[]; ни в allTime, 
   };
   assert.equal(keysDeep(rest).has("weapons"), false);
 });
+
+// «Личный кабинет» (2026-12-07): метрики из карточки игрока живут только в docs/data/cabinet.json.
+// В stats.json (рейтинги, история, рекорды, итоги, таблицы, карты сессий) их быть не должно.
+test("метрики «Личного кабинета» не попадают в stats.json", () => {
+  const forbidden = [
+    "cabinet", "impact", "kpr", "fk", "fd", "v1", "v2", "v3", "v4", "v5", "k2", "k3", "k4", "k5",
+    "trade_kills", "traded_deaths", "accuracy", "head_acc", "spray", "counter_strafe", "ttk",
+    "enemies_flashed", "utility_damage", "flashes", "smokes", "molotov", "mvp", "he",
+  ];
+  const found = keysDeep(stats);
+  for (const k of forbidden) assert.ok(!found.has(k), `в stats.json появилось поле «${k}»`);
+});
+
+test("cabinet.json самодостаточен: версия, поля, метрики, игроки; в stats.json его данных нет", () => {
+  const cab = JSON.parse(readFileSync("docs/data/cabinet.json", "utf8"));
+  assert.equal(cab.version, 1);
+  assert.ok(Array.isArray(cab.fields) && cab.fields.length > 10);
+  assert.ok(cab.metrics.length > 20);
+  assert.ok(Object.keys(cab.players).length > 0);
+  for (const pl of Object.values(cab.players)) {
+    for (const row of pl.rows) assert.equal(row.length, cab.fields.length);
+  }
+});

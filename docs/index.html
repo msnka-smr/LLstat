@@ -649,6 +649,43 @@
     .wp-table th, .wp-table td { padding: 7px 5px; }
   }
 
+  /* Вкладка «Личный кабинет»: цвета игроков в сравнении — те же, что у полоски «Дуэлей» (акцент и жёлтый) */
+  :root { --cab-a: var(--accent); --cab-b: var(--yellow); }
+  .cab-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+  .cab-av { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--border); flex: none; }
+  .cab-who { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .cab-who b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cab-tier { align-self: flex-start; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .cab-maps { margin-left: auto; color: var(--text-dim); font-size: 12px; }
+  .cab-sub { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .cab-subtab { background: var(--bg-panel); color: var(--text-dim); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  .cab-subtab.active { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
+  .cab-box { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+  .cab-box h4 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); }
+  .cab-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .cab-tile { background: var(--bg-row); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+  .cab-tile b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .cab-tile span { display: block; font-size: 12px; color: var(--text-dim); }
+  .cab-tile em { display: block; font-style: normal; font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+  .cab-cmp-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; margin-bottom: 8px; }
+  .cab-cmp-head span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cab-a { color: var(--cab-a); } .cab-b { color: var(--cab-b); text-align: right; }
+  .cab-cmp-row { margin-bottom: 10px; }
+  .cab-cmp-label { font-size: 11px; color: var(--text-dim); margin-bottom: 3px; }
+  .cab-cmp-line { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; gap: 10px; align-items: center; }
+  .cab-val { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--text-dim); }
+  .cab-val:last-child { text-align: right; }
+  .cab-val.win { color: var(--text); font-weight: 700; }
+  .cab-split { height: 8px; border-radius: 4px; background: var(--cab-b); overflow: hidden; }
+  .cab-split-a { display: block; height: 100%; background: var(--cab-a); }
+  .cab-split.none { opacity: 0.25; }
+  @media (max-width: 520px) {
+    .cab-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cab-maps { margin-left: 0; width: 100%; }
+    .cab-subtab { padding: 6px 10px; font-size: 12.5px; }
+    .cab-cmp-line { grid-template-columns: 52px minmax(0, 1fr) 52px; }
+  }
+
   /* Вкладка «Дуэли» */
   .duel-pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
   .duel-pick select {
@@ -1153,7 +1190,7 @@
   }
   .record-context a { color: var(--text-dim); }
 </style>
-<link rel="stylesheet" href="glass.css?v=5" /><!-- при правке glass.css увеличить v, иначе у посетителей 10 минут держится старая версия из кеша -->
+<link rel="stylesheet" href="glass.css?v=6" /><!-- при правке glass.css увеличить v, иначе у посетителей 10 минут держится старая версия из кеша -->
 </head>
 <body>
   <div class="title-row">
@@ -1177,6 +1214,7 @@
       <div class="tab" data-tab="maps">Карты</div>
       <div class="tab" data-tab="duels">Дуэли</div>
       <div class="tab" data-tab="weapons">Оружие</div>
+      <div class="tab" data-tab="cabinet">Личный кабинет</div>
       <div class="tab" data-tab="records">Рекорды</div>
     </div>
     <a class="rating-info-link" href="rating-info.html" target="_blank" rel="noopener">Информация о рейтинге →</a>
@@ -1195,11 +1233,13 @@
   <div id="matchdaySection"></div>
   <div id="duelSection"></div>
   <div id="weaponSection"></div>
+  <div id="cabinetSection"></div>
 
   <footer id="footer"></footer>
 
 <script src="duel.js"></script>
 <script src="weapons.js"></script>
+<script src="cabinet.js"></script>
 <script src="session-teams.js"></script>
 <script>
 (function () {
@@ -1259,7 +1299,7 @@
   function ratingDeltaClass(v) { return v > 0 ? "rating-delta-up" : v < 0 ? "rating-delta-down" : "rating-delta-flat"; }
 
   var TAB_STORAGE_KEY = "llstat:selectedTab";
-  var VALID_TABS = ["allTime", "lastSession", "draft", "matchday", "maps", "duels", "weapons", "records"];
+  var VALID_TABS = ["allTime", "lastSession", "draft", "matchday", "maps", "duels", "weapons", "cabinet", "records"];
   var DUEL_ME_KEY = "llstat:duelMe";
   // Ссылка вида #duel=<id>,<id>,<период> сразу открывает вкладку «Дуэли» с этой парой.
   var hashDuel = window.Duel.parseDuelHash(location.hash);
@@ -1298,6 +1338,8 @@
       metric: "kills",
       open: null,
     },
+    // «Личный кабинет»: «себя» из того же ключа, что у «Дуэлей» (не перезаписываем чужой выбор без смены селекта)
+    cabinet: { me: loadDuelMe(), other: null, period: "all", sub: "general", status: "idle", data: null },
     sortColumn: "rating",
     sortDirection: "desc",
     mapSortColumn: "mapsPlayed",
@@ -1429,6 +1471,7 @@
     renderSessionMapsSection();
     renderDuelSection();
     renderWeaponSection();
+    renderCabinetSection();
   }
 
   function renderMapChips() {
@@ -1652,7 +1695,7 @@
   }
 
   // Вкладки, на которых нет общей таблицы игроков (у них свой блок).
-  function noTableTab() { return state.tab === "draft" || state.tab === "matchday" || state.tab === "duels" || state.tab === "weapons" || state.tab === "records"; }
+  function noTableTab() { return state.tab === "draft" || state.tab === "matchday" || state.tab === "duels" || state.tab === "weapons" || state.tab === "cabinet" || state.tab === "records"; }
 
   function getRows() {
     if (noTableTab()) return [];
@@ -3321,6 +3364,166 @@
       };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt("Скопируйте ссылку:", url); });
       else window.prompt("Скопируйте ссылку:", url);
+    });
+  }
+
+  // ---------- Вкладка «Личный кабинет» (данные: data/cabinet.json, логика: cabinet.js) ----------
+  var CABINET_PERIODS = [{ id: "all", label: "Всё время" }, { id: "month", label: "Месяц" }];
+  var CABINET_SUBTABS = [
+    { id: "general", label: "General" }, { id: "aim", label: "Aim" }, { id: "grenades", label: "Гранаты" },
+    { id: "opening", label: "Opening и трейды" }, { id: "clutch", label: "Клатчи и мультикиллы" },
+  ];
+  var CABINET_GROUPS = { clutch: [["Клатчи", /^v\d$/], ["Мультикиллы", /^k\d$/]] };
+
+  function loadCabinet() {
+    var cs = state.cabinet;
+    if (cs.status === "loading" || cs.status === "ready") return;
+    cs.status = "loading";
+    fetch("data/cabinet.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) { cs.data = data; cs.status = "ready"; renderCabinetSection(); })
+      .catch(function () { cs.status = "error"; renderCabinetSection(); });
+  }
+
+  function cabinetTierClass(rating) {
+    if (rating == null) return "rating-na";
+    for (var i = 0; i < ALLTIME_TIERS.length; i++) if (rating >= ALLTIME_TIERS[i].min) return ALLTIME_TIERS[i].cls;
+    return "tier-red";
+  }
+
+  function cabinetPerMapText(m, x) {
+    if (x == null) return "—";
+    var t = Math.abs(x).toFixed(1).replace(".", ",");
+    if (m.key === "plus_minus") return (x > 0 ? "+" : x < 0 ? "−" : "") + t;
+    return (x < 0 ? "−" : "") + t;
+  }
+
+  function cabinetTilesHtml(metrics, agg) {
+    return '<div class="cab-tiles">' + metrics.map(function (m) {
+      var v = agg.values[m.key];
+      var note = "";
+      if (v.value !== null && m.agg === "sum" && v.perMap !== null) note = "на карту: " + cabinetPerMapText(m, v.perMap);
+      if (v.n < agg.maps && v.n > 0) note += (note ? " · " : "") + "по " + v.n + " из " + agg.maps + " карт";
+      return '<div class="cab-tile"><b>' + window.Cabinet.formatValue(v.value, m.type) + "</b><span>" + escapeHtml(m.label) + "</span>" +
+        (note ? "<em>" + note + "</em>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+
+  function cabinetCompareHtml(metrics, aggA, aggB, nameA, nameB) {
+    var rows = window.Cabinet.compare(aggA, aggB, metrics);
+    return '<div class="cab-cmp-head"><span class="cab-a">' + escapeHtml(nameA) + '</span><span class="cab-b">' + escapeHtml(nameB) + "</span></div>" +
+      rows.map(function (r, i) {
+        var m = metrics[i];
+        var showPerMap = m.agg === "sum";
+        var txt = function (x, agg) {
+          if (x === null) return "—";
+          return showPerMap ? cabinetPerMapText(m, x) : window.Cabinet.formatValue(x, m.type);
+        };
+        var pct = r.share === null ? 50 : Math.round(r.share * 100);
+        return '<div class="cab-cmp-row"><div class="cab-cmp-label">' + escapeHtml(m.label) + (showPerMap ? " (на карту)" : "") + "</div>" +
+          '<div class="cab-cmp-line"><span class="cab-val' + (r.winner === "a" ? " win" : "") + '">' + txt(r.a) + "</span>" +
+          '<div class="cab-split' + (r.share === null ? " none" : "") + '"><i class="cab-split-a" style="width:' + pct + '%"></i></div>' +
+          '<span class="cab-val' + (r.winner === "b" ? " win" : "") + '">' + txt(r.b) + "</span></div></div>";
+      }).join("");
+  }
+
+  function renderCabinetSection() {
+    var el = document.getElementById("cabinetSection");
+    if (state.tab !== "cabinet") { el.style.display = "none"; return; }
+    el.style.display = "";
+    var cs = state.cabinet;
+    if (cs.status === "idle") loadCabinet();
+    if (cs.status === "loading" || cs.status === "idle") { el.innerHTML = '<div class="duel-hint">Загрузка данных…</div>'; return; }
+    if (cs.status === "error") {
+      el.innerHTML = '<div class="duel-hint">Не удалось загрузить data/cabinet.json. <button type="button" class="duel-btn" id="cabRetry" style="margin-left:8px">Повторить</button></div>';
+      el.querySelector("#cabRetry").addEventListener("click", function () { cs.status = "idle"; renderCabinetSection(); });
+      return;
+    }
+
+    var players = state.data.allTime.players.slice().sort(function (x, y) { return String(x.name).localeCompare(String(y.name), "ru"); });
+    var byId = {};
+    players.forEach(function (p) { byId[p.steamid64] = p; });
+    if (!byId[cs.me]) cs.me = null;
+    if (!byId[cs.other] || cs.other === cs.me) cs.other = null;
+
+    function selectHtml(id, selected, placeholder, label, skip) {
+      return '<select id="' + id + '" aria-label="' + label + '"><option value="">' + placeholder + "</option>" +
+        players.filter(function (p) { return p.steamid64 !== skip; }).map(function (p) {
+          return '<option value="' + escapeHtml(p.steamid64) + '"' + (p.steamid64 === selected ? " selected" : "") + ">" + escapeHtml(p.name) + "</option>";
+        }).join("") + "</select>";
+    }
+
+    var html = '<div class="duel-pick">' + selectHtml("cabMe", cs.me, "Выберите игрока", "Игрок", null) +
+      '<span class="duel-vs">VS</span>' + selectHtml("cabOther", cs.other, "Сравнить с…", "Сравнить с", cs.me) + "</div>" +
+      '<div class="duel-periods">' + CABINET_PERIODS.map(function (p) {
+        return '<button type="button" class="duel-chip' + (p.id === cs.period ? " active" : "") + '" data-period="' + p.id + '">' + p.label + "</button>";
+      }).join("") + "</div>";
+
+    if (!cs.me) {
+      el.innerHTML = html + '<div class="duel-hint">Выберите себя, чтобы увидеть свою статистику.</div>';
+      wireCabinet(el);
+      return;
+    }
+
+    var sessionIds = cs.period === "month" ? window.Duel.pickSessions(state.data.sessions, "month").map(function (s) { return s.id; }) : null;
+    var aggMe = window.Cabinet.aggregate(cs.data, cs.me, sessionIds);
+    var aggOther = cs.other ? window.Cabinet.aggregate(cs.data, cs.other, sessionIds) : null;
+    var me = byId[cs.me];
+
+    var av = me.avatarUrl ? '<img class="cab-av" src="' + escapeHtml(me.avatarUrl) + '" alt="" loading="lazy">' : '<div class="cab-av"></div>';
+    html += '<div class="cab-head">' + av + '<div class="cab-who"><b>' + escapeHtml(me.name) + '</b>' +
+      '<span class="cab-tier ' + cabinetTierClass(me.rating) + '">Рейтинг ' + (me.rating == null ? "—" : me.rating) + "</span></div>" +
+      '<div class="cab-maps">карт: ' + aggMe.maps + ", с разбором демки: " + aggMe.demoMaps + "</div></div>";
+
+    html += '<div class="cab-sub">' + CABINET_SUBTABS.map(function (t) {
+      return '<button type="button" class="cab-subtab' + (t.id === cs.sub ? " active" : "") + '" data-sub="' + t.id + '">' + t.label + "</button>";
+    }).join("") + "</div>";
+
+    var metrics = cs.data.metrics.filter(function (m) { return m.tab === cs.sub; });
+    var needDemo = cs.sub !== "general";
+    if (!aggMe.maps) {
+      html += '<div class="duel-hint">В этом периоде у ' + escapeHtml(me.name) + " нет сыгранных карт.</div>";
+    } else if (needDemo && !aggMe.demoMaps) {
+      html += '<div class="duel-hint">В этом периоде нет карт с разбором демки: эти показатели берутся только из него.</div>';
+    } else if (aggOther) {
+      var other = byId[cs.other];
+      if (!aggOther.maps) html += '<div class="duel-hint">В этом периоде у ' + escapeHtml(other.name) + " нет сыгранных карт.</div>";
+      else if (needDemo && !aggOther.demoMaps) html += '<div class="duel-hint">У ' + escapeHtml(other.name) + " в этом периоде нет карт с разбором демки.</div>";
+      else {
+        html += '<div class="cab-box">' + cabinetCompareHtml(metrics, aggMe, aggOther, me.name, other.name) +
+          '<div class="duel-note">Карт: ' + escapeHtml(me.name) + " — " + aggMe.maps + ", " + escapeHtml(other.name) + " — " + aggOther.maps +
+          ". Суммы сравниваются на карту, полоска делится по перевесу.</div></div>";
+      }
+    } else {
+      var groups = CABINET_GROUPS[cs.sub];
+      if (groups) {
+        groups.forEach(function (g) {
+          html += '<div class="cab-box"><h4>' + g[0] + "</h4>" + cabinetTilesHtml(metrics.filter(function (m) { return g[1].test(m.key); }), aggMe) + "</div>";
+        });
+      } else {
+        html += '<div class="cab-box">' + cabinetTilesHtml(metrics, aggMe) + "</div>";
+      }
+      if (needDemo && aggMe.demoMaps < aggMe.maps) {
+        html += '<div class="duel-note">Показатели из разбора демки: ' + aggMe.demoMaps + " из " + aggMe.maps + " карт.</div>";
+      }
+    }
+    el.innerHTML = html;
+    wireCabinet(el);
+  }
+
+  function wireCabinet(el) {
+    var cs = state.cabinet;
+    el.querySelector("#cabMe").addEventListener("change", function (e) {
+      cs.me = e.target.value || null;
+      if (cs.me) saveDuelMe(cs.me);
+      renderCabinetSection();
+    });
+    el.querySelector("#cabOther").addEventListener("change", function (e) { cs.other = e.target.value || null; renderCabinetSection(); });
+    el.querySelectorAll(".duel-chip").forEach(function (b) {
+      b.addEventListener("click", function () { cs.period = b.dataset.period; renderCabinetSection(); });
+    });
+    el.querySelectorAll(".cab-subtab").forEach(function (b) {
+      b.addEventListener("click", function () { cs.sub = b.dataset.sub; renderCabinetSection(); });
     });
   }
 

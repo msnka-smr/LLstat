@@ -23,6 +23,17 @@ export function applyAliases(maps, aliasMap) {
     ...(map.weapons
       ? { weapons: Object.fromEntries(Object.entries(map.weapons).map(([id, w]) => [canon(id), w])) }
       : {}),
+    // метрики «Личного кабинета»; если оба аккаунта в одной карте — остаётся запись основного
+    ...(map.cabinet
+      ? {
+          cabinet: Object.entries(map.cabinet).reduce((acc, [id, card]) => {
+            const c = canon(id);
+            if (c in acc && id !== c) return acc;
+            acc[c] = card;
+            return acc;
+          }, {}),
+        }
+      : {}),
     players: map.players.map((p) => {
       const canonical = aliasMap[p.steamid64];
       // aliased: ник и аватар альт-аккаунта не должны затирать данные основного
