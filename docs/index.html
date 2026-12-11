@@ -1344,7 +1344,7 @@
   var DUEL_ME_KEY = "llstat:duelMe";
   // Ссылка вида #duel=<id>,<id>,<период> сразу открывает вкладку «Дуэли» с этой парой.
   var hashDuel = window.Duel.parseDuelHash(location.hash);
-  var WEAPON_DEFAULT_GROUPS = ["ak47", "m4", "awp", "deagle"];
+  var WEAPON_DEFAULT_GROUPS = ["ak47", "m4a1", "awp", "deagle"];
   var WEAPON_MAX_PLAYERS = 6;
   function loadSavedTab() {
     try { return localStorage.getItem(TAB_STORAGE_KEY); } catch (err) { return null; }
@@ -3712,12 +3712,19 @@
     { id: "leaders", label: "Рекордсмены" },
     { id: "compare", label: "Сравнение" },
   ];
-  // Картинки оружия: id группы → путь к файлу (одно оружие-представитель на группу, см. CLAUDE.md).
-  // Нет картинки у группы («Прочее») — вместо неё значок-прицел.
+  // Картинки оружия: id вида оружия → путь к файлу (у каждого оружия и гранаты своя иконка CS2, см. CLAUDE.md).
+  // Нет картинки (группа «Прочее») — вместо неё значок-прицел.
   var WEAPON_IMAGES = {
-    ak47: "img/weapons/ak47.png", m4: "img/weapons/m4.png", awp: "img/weapons/awp.png", deagle: "img/weapons/deagle.png",
-    rifles: "img/weapons/rifles.png", scout: "img/weapons/scout.png", pistols: "img/weapons/pistols.png", smg: "img/weapons/smg.png",
-    shotguns: "img/weapons/shotguns.png", lmg: "img/weapons/lmg.png", knife: "img/weapons/knife.png", zeus: "img/weapons/zeus.png", grenades: "img/weapons/grenades.png",
+    ak47: "img/weapons/ak47.png", m4a1: "img/weapons/m4a1.png", m4a4: "img/weapons/m4a4.png", galil: "img/weapons/galil.png",
+    famas: "img/weapons/famas.png", sg553: "img/weapons/sg553.png", aug: "img/weapons/aug.png", awp: "img/weapons/awp.png",
+    ssg08: "img/weapons/ssg08.png", g3sg1: "img/weapons/g3sg1.png", scar20: "img/weapons/scar20.png", deagle: "img/weapons/deagle.png",
+    usp: "img/weapons/usp.png", glock: "img/weapons/glock.png", p2000: "img/weapons/p2000.png", p250: "img/weapons/p250.png",
+    fiveseven: "img/weapons/fiveseven.png", dualies: "img/weapons/dualies.png", tec9: "img/weapons/tec9.png", cz75: "img/weapons/cz75.png",
+    r8: "img/weapons/r8.png", mp9: "img/weapons/mp9.png", mac10: "img/weapons/mac10.png", mp7: "img/weapons/mp7.png",
+    mp5: "img/weapons/mp5.png", ump45: "img/weapons/ump45.png", p90: "img/weapons/p90.png", bizon: "img/weapons/bizon.png",
+    nova: "img/weapons/nova.png", xm1014: "img/weapons/xm1014.png", mag7: "img/weapons/mag7.png", sawedoff: "img/weapons/sawedoff.png",
+    negev: "img/weapons/negev.png", m249: "img/weapons/m249.png", knife: "img/weapons/knife.png", zeus: "img/weapons/zeus.png",
+    he: "img/weapons/he.png", fire: "img/weapons/fire.png",
   };
   var WEAPON_CROWN_SVG = '<svg class="wp-crown" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
     '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></svg>';
@@ -3778,10 +3785,11 @@
     var tiles = card.rows.map(function (r) {
       var g = weaponGroup(r.gid);
       var members = stats.players[id].groups[r.gid].weapons;
-      var names = Object.keys(members);
+      // у «огненной» группы (Молотов + зажигательная) пояснение с разбивкой показываем всегда, даже если убивал одной
+      var names = g.explain ? g.weapons.slice() : Object.keys(members);
       var membersHtml = names.length > 1
-        ? '<div class="wp-members">' + names.sort(function (x, y) { return members[y][0] - members[x][0]; })
-            .map(function (n) { return escapeHtml(n) + " " + members[n][0]; }).join(" · ") + "</div>"
+        ? '<div class="wp-members">' + names.sort(function (x, y) { return (members[y] ? members[y][0] : 0) - (members[x] ? members[x][0] : 0); })
+            .map(function (n) { return escapeHtml((g.short && g.short[n]) || n) + (g.explain ? ": " : " ") + (members[n] ? members[n][0] : 0); }).join(" · ") + "</div>"
         : "";
       return '<div class="wp-tile"><div class="wp-tile-head">' + weaponIconHtml(r.gid) + "<span>" + escapeHtml(g.label) + "</span></div>" +
         '<div class="wp-krow"><div class="wp-kills">' + r.kills + "</div>" +

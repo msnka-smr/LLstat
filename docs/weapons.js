@@ -5,24 +5,57 @@
 (function (root) {
   var MIN_KILLS_FOR_HS = 5; // без порога 1 убийство из 1 в голову давало бы «лучшие 100%»
 
-  // Порядок групп — порядок в списках на странице. noHs: у ножа и гранат «в голову» не бывает.
+  // Каждое оружие и каждая граната — отдельная «группа» из одного вида (так вкладка считает по видам оружия).
+  // Порядок — порядок в списках на странице: винтовки, снайперки, пистолеты, ПП, дробовики, пулемёты, нож и «утилита».
+  // weapons — названия в данных (stats.json) ровно как их пишет разбор демки; noHs: у ножа и гранат «в голову» не бывает.
+  function one(id, label, weapon, noHs) {
+    var g = { id: id, label: label, weapons: [weapon] };
+    if (noHs) g.noHs = true;
+    return g;
+  }
   var GROUPS = [
-    { id: "ak47", label: "AK-47", weapons: ["AK-47"] },
-    { id: "m4", label: "M4", weapons: ["M4A1", "M4A4"] },
-    { id: "awp", label: "AWP", weapons: ["AWP"] },
-    { id: "deagle", label: "Desert Eagle", weapons: ["Desert Eagle"] },
-    { id: "rifles", label: "Другие винтовки", weapons: ["Galil AR", "FAMAS", "SG 553", "AUG"] },
-    { id: "scout", label: "SSG 08", weapons: ["SSG 08"] },
-    { id: "pistols", label: "Пистолеты", weapons: ["USP-S", "Glock-18", "P2000", "P250", "Five-SeveN", "Dual Berettas", "Tec-9", "CZ75 Auto"] },
-    { id: "smg", label: "Пистолеты-пулемёты", weapons: ["MP9", "MAC-10", "MP7", "MP5-SD", "UMP-45", "P90", "PP-Bizon"] },
-    { id: "shotguns", label: "Дробовики", weapons: ["Nova", "XM1014", "MAG-7"] },
-    { id: "lmg", label: "Негев", weapons: ["Negev"] },
-    { id: "knife", label: "Нож", weapons: ["Knife"], noHs: true },
-    { id: "zeus", label: "Zeus", weapons: ["Zeus x27"], noHs: true },
-    { id: "grenades", label: "Гранаты", weapons: ["HE Grenade", "Molotov", "Incendiary Grenade"], noHs: true },
+    one("ak47", "AK-47", "AK-47"),
+    one("m4a1", "M4A1-S", "M4A1"),
+    one("m4a4", "M4A4", "M4A4"),
+    one("galil", "Galil AR", "Galil AR"),
+    one("famas", "FAMAS", "FAMAS"),
+    one("sg553", "SG 553", "SG 553"),
+    one("aug", "AUG", "AUG"),
+    one("awp", "AWP", "AWP"),
+    one("ssg08", "SSG 08", "SSG 08"),
+    one("g3sg1", "G3SG1", "G3SG1"),
+    one("scar20", "SCAR-20", "SCAR-20"),
+    one("deagle", "Desert Eagle", "Desert Eagle"),
+    one("usp", "USP-S", "USP-S"),
+    one("glock", "Glock-18", "Glock-18"),
+    one("p2000", "P2000", "P2000"),
+    one("p250", "P250", "P250"),
+    one("fiveseven", "Five-SeveN", "Five-SeveN"),
+    one("dualies", "Dual Berettas", "Dual Berettas"),
+    one("tec9", "Tec-9", "Tec-9"),
+    one("cz75", "CZ75-Auto", "CZ75 Auto"),
+    one("r8", "R8 Revolver", "R8 Revolver"),
+    one("mp9", "MP9", "MP9"),
+    one("mac10", "MAC-10", "MAC-10"),
+    one("mp7", "MP7", "MP7"),
+    one("mp5", "MP5-SD", "MP5-SD"),
+    one("ump45", "UMP-45", "UMP-45"),
+    one("p90", "P90", "P90"),
+    one("bizon", "PP-Bizon", "PP-Bizon"),
+    one("nova", "Nova", "Nova"),
+    one("xm1014", "XM1014", "XM1014"),
+    one("mag7", "MAG-7", "MAG-7"),
+    one("sawedoff", "Sawed-Off", "Sawed-Off"),
+    one("negev", "Negev", "Negev"),
+    one("m249", "M249", "M249"),
+    one("knife", "Нож", "Knife", true),
+    one("zeus", "Zeus x27", "Zeus x27", true),
+    one("he", "HE-граната", "HE Grenade", true),
+    // Молотов (за T) и зажигательная граната (за CT) — одно «огненное» оружие: считаем суммой, а в карточке показываем, сколько с какой.
+    { id: "fire", label: "Молотов и зажигательная", weapons: ["Molotov", "Incendiary Grenade"], noHs: true, explain: true,
+      short: { "Molotov": "Молотов", "Incendiary Grenade": "Зажигательная" } },
     { id: "other", label: "Прочее", weapons: [] }, // оружие, которого нет в списке выше
-  ];
-  var GROUP_BY_ID = {};
+  ];  var GROUP_BY_ID = {};
   var GROUP_OF_WEAPON = {};
   GROUPS.forEach(function (g) {
     GROUP_BY_ID[g.id] = g;

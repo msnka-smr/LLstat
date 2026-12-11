@@ -31,14 +31,25 @@ const sessions = [
   ] },
 ];
 
-test("groupOf puts weapons into groups; M4A1 and M4A4 share one, unknown weapons go to «other»", () => {
+test("groupOf: каждое оружие и каждая граната — отдельный вид, неизвестное идёт в «other»", () => {
   assert.equal(W.groupOf("AK-47"), "ak47");
-  assert.equal(W.groupOf("M4A1"), "m4");
-  assert.equal(W.groupOf("M4A4"), "m4");
-  assert.equal(W.groupOf("MAG-7"), "shotguns");
-  assert.equal(W.groupOf("Molotov"), "grenades");
+  assert.equal(W.groupOf("M4A1"), "m4a1");
+  assert.equal(W.groupOf("M4A4"), "m4a4");
+  assert.equal(W.groupOf("MAG-7"), "mag7");
+  assert.equal(W.groupOf("HE Grenade"), "he");
+  assert.equal(W.groupOf("Molotov"), "fire");
+  assert.equal(W.groupOf("Incendiary Grenade"), "fire", "Молотов и зажигательная считаются вместе");
+  assert.equal(W.groupOf("CZ75 Auto"), "cz75");
   assert.equal(W.groupOf("Zeus x27"), "zeus");
   assert.equal(W.groupOf("Weird Gun"), "other");
+});
+
+test("у каждого вида одно оружие (кроме «Молотов и зажигательная»), повторов названий и id нет, у ножа и гранат нет «в голову»", () => {
+  const ids = W.GROUPS.map((g) => g.id), names = W.GROUPS.flatMap((g) => g.weapons);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(new Set(names).size, names.length);
+  for (const g of W.GROUPS) if (g.id !== "other") assert.equal(g.weapons.length, g.id === "fire" ? 2 : 1, g.id);
+  for (const id of ["knife", "zeus", "he", "fire"]) assert.equal(W.GROUPS.find((g) => g.id === id).noHs, true, id);
 });
 
 test("every weapon seen in real data belongs to a named group, not «other»", () => {
@@ -49,14 +60,17 @@ test("every weapon seen in real data belongs to a named group, not «other»", (
   assert.deepEqual([...seen].filter((n) => W.groupOf(n) === "other"), []);
 });
 
-test("computeStats sums kills and headshots per player and group across maps; maps without a demo are not counted", () => {
+test("computeStats sums kills and headshots per player and weapon across maps; maps without a demo are not counted", () => {
   const st = plain(W.computeStats(sessions, { period: "all" }));
   assert.equal(st.mapsTotal, 3);
   assert.equal(st.mapsCounted, 2);
   assert.deepEqual(st.players.A.groups.ak47, { kills: 15, hs: 6, weapons: { "AK-47": [15, 6] } });
-  assert.deepEqual(st.players.A.groups.m4, { kills: 5, hs: 2, weapons: { M4A1: [3, 1], M4A4: [2, 1] } });
+  assert.deepEqual(st.players.A.groups.m4a1, { kills: 3, hs: 1, weapons: { M4A1: [3, 1] } });
+  assert.deepEqual(st.players.A.groups.m4a4, { kills: 2, hs: 1, weapons: { M4A4: [2, 1] } });
   assert.equal(st.players.A.kills, 21);
-  assert.equal(st.players.C.groups.grenades.kills, 3);
+  assert.equal(st.players.C.groups.he.kills, 2);
+  assert.equal(st.players.C.groups.fire.kills, 1);
+  assert.equal(st.players.C.kills, 3);
 });
 
 test("period filters sessions: last5 keeps all here, month drops the session 40 days back", () => {
@@ -76,7 +90,7 @@ test("leaders sorts by kills, ties share a place, hsPc is rounded and null witho
   ]);
   const tie = plain(W.leaders(W.computeStats(sessions, { period: "month" }), "ak47"));
   assert.deepEqual(tie.map((r) => [r.id, r.place]), [["A", 1], ["B", 1]], "равные убийства — одно место, выше тот, у кого больше хедшотов");
-  assert.deepEqual(plain(W.leaders(st, "lmg")), []);
+  assert.deepEqual(plain(W.leaders(st, "negev")), []);
 });
 
 test("playerCard lists groups by kills with share, place among those who killed with it, and a favourite", () => {
@@ -84,7 +98,7 @@ test("playerCard lists groups by kills with share, place among those who killed 
   const card = plain(W.playerCard(st, "A"));
   assert.equal(card.kills, 21);
   assert.equal(card.favorite, "ak47");
-  assert.deepEqual(card.rows.map((r) => r.gid), ["ak47", "m4", "knife"]);
+  assert.deepEqual(card.rows.map((r) => r.gid), ["ak47", "m4a1", "m4a4", "knife"]);
   assert.deepEqual(card.rows[0], { gid: "ak47", kills: 15, hs: 6, hsPc: 40, share: 71, place: 1, of: 2 });
   assert.equal(plain(W.playerCard(st, "nobody")), null);
 });
@@ -144,4 +158,14 @@ test("the weapons tab code has no emoji (medals, crown and icons are drawn with 
   assert.ok(from !== -1 && to > from, "не нашёл границы кода вкладки «Оружие»");
   assert.deepEqual(html.slice(from, to).match(/\p{Extended_Pictographic}/gu) ?? [], []);
   assert.doesNotMatch(readFileSync("docs/weapons.js", "utf8"), /\p{Extended_Pictographic}/u);
+});
+
+test("огненная группа суммирует Молотов и зажигательную и помнит, сколько с какой", () => {
+  const s = [{ id: 1, firstPlayedAt: NOW, lastPlayedAt: NOW + 100, maps: [
+    { mapId: "x", map: "de_nuke", weapons: { A: { Molotov: [3, 0], "Incendiary Grenade": [2, 0], "HE Grenade": [1, 0] } } },
+  ] }];
+  const st = plain(W.computeStats(s, { period: "all" }));
+  assert.deepEqual(st.players.A.groups.fire, { kills: 5, hs: 0, weapons: { Molotov: [3, 0], "Incendiary Grenade": [2, 0] } });
+  assert.equal(st.players.A.groups.he.kills, 1);
+  assert.equal(st.players.A.kills, 6);
 });
