@@ -189,13 +189,16 @@
     timer = setInterval(function () { tick(data); }, 1000);
   }
 
-  // Содержимое вкладки «Итоги года». Сами итоги пока не придуманы — заглушка из макета.
-  function renderYear(box, visible, data) {
-    if (!box) return;
-    if (!visible || !isActive(new Date())) { box.style.display = "none"; box.textContent = ""; return; }
-    var y = endingYear(new Date());
-    box.style.display = "";
-    box.textContent = "";
+  // Вкладка «Итоги года»: бомба-пасхалка (bomb.js). Пока бомба не обезврежена, видно только «итоги скоро»;
+  // верный код 7355608 открывает карточку с датой. Выбор запоминается, повторно разминировать не нужно.
+  // Сами итоги ещё не придуманы — в карточке заглушка из макета.
+  var DEFUSED_KEY = "llstat:bombDefused";
+  var bomb = null;
+
+  function isDefused() { try { return root.localStorage.getItem(DEFUSED_KEY) === "1"; } catch (e) { return false; } }
+  function saveDefused() { try { root.localStorage.setItem(DEFUSED_KEY, "1"); } catch (e) {} }
+
+  function resultCard(y) {
     var c = el("div", "ny-yearcard");
     var svg = doc.createElementNS(SVG_NS, "svg");
     svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor");
@@ -211,9 +214,35 @@
     c.appendChild(el("h3", null, "Итоги " + y + " года"));
     c.appendChild(el("p", null, "Опубликуем их в последнюю неделю декабря."));
     c.appendChild(el("small", null, "Рейтинг года, лучшее оружие, самые яркие карты: всё из ваших матчей."));
-    box.appendChild(c);
+    return c;
   }
 
+  function destroyBomb() { if (bomb) { bomb.destroy(); bomb = null; } }
+
+  function renderYear(box, visible, data) {
+    if (!box) return;
+    if (!visible || !isActive(new Date())) { destroyBomb(); box.dataset.built = ""; box.style.display = "none"; box.textContent = ""; return; }
+    box.style.display = "";
+    if (box.dataset.built === "1") return; // render() зовут часто; не пересоздаём бомбу посреди отсчёта
+    box.dataset.built = "1";
+    box.textContent = "";
+    var y = endingYear(new Date());
+    if (isDefused() || !root.Bomb || !root.Bomb.mount) { box.appendChild(resultCard(y)); return; }
+    var wrap = el("div", "ny-bombcard");
+    wrap.appendChild(el("h3", null, "Итоги " + y + " года скоро"));
+    var slot = el("div", "ny-bomb-slot");
+    wrap.appendChild(slot);
+    box.appendChild(wrap);
+    bomb = root.Bomb.mount(slot, {
+      onDefused: function () {
+        saveDefused(); destroyBomb();
+        if (box.dataset.built !== "1") return; // успели уйти с вкладки
+        box.textContent = "";
+        var card = resultCard(y); card.classList.add("ny-reveal");
+        box.appendChild(card);
+      }
+    });
+  }
   api.mount = mount;
   api.renderYear = renderYear;
 })(typeof window !== "undefined" ? window : globalThis);

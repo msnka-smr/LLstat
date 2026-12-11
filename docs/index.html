@@ -1222,8 +1222,9 @@
   }
   .record-context a { color: var(--text-dim); }
 </style>
-<link rel="stylesheet" href="glass.css?v=7" />
-<link rel="stylesheet" href="newyear.css?v=4" /><!-- новогодний слой, см. шапку newyear.js --><!-- при правке glass.css увеличить v, иначе у посетителей 10 минут держится старая версия из кеша -->
+<link rel="stylesheet" href="glass.css?v=7" /><!-- при правке glass.css увеличить v, иначе у посетителей 10 минут держится старая версия из кеша -->
+<link rel="stylesheet" href="newyear.css?v=6" /><!-- новогодний слой (newyear.js), убирается в январе -->
+<link rel="stylesheet" href="bomb.css?v=1" /><!-- бомба-пасхалка на вкладке «Итоги года» (bomb.js) -->
 </head>
 <body>
   <div class="title-row">
@@ -1278,6 +1279,7 @@
 <script src="weapons.js"></script>
 <script src="cabinet.js"></script>
 <script src="highlights.js"></script>
+<script src="bomb.js"></script>
 <script src="newyear.js"></script>
 <script src="session-teams.js"></script>
 <script>

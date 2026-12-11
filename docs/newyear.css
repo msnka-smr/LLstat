@@ -114,6 +114,10 @@ body.ny-nosnow .ny-snow { display: none; }
   50% { border-color: rgba(242, 193, 78, 0.8); box-shadow: 0 0 12px rgba(242, 193, 78, 0.28); }
 }
 /* ---------- вкладка «Итоги года» ---------- */
+.ny-bombcard { text-align: center; padding: 22px 12px 14px; border: 1px dashed rgba(143, 220, 255, 0.5); border-radius: var(--r-lg, 18px); background: var(--bg-panel); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.ny-bombcard h3 { margin: 0 0 4px; font-size: 18px; }
+.ny-reveal { animation: ny-reveal 0.6s ease-out; }
+@keyframes ny-reveal { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
 .ny-yearcard {
   text-align: center; padding: 34px 20px; border: 1px dashed rgba(143, 220, 255, 0.5); border-radius: var(--r-lg, 18px);
   background: var(--bg-panel); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
@@ -129,6 +133,8 @@ body.ny-nosnow .ny-snow { display: none; }
   .ny-greet h2 { font-size: 21px; }
   .ny-count { width: 100%; }
   .ny-count div { flex: 1; min-width: 0; }
+  /* пасхалка-снежинка: на телефоне нет полей вокруг карточки, поэтому сдвигаем внутрь экрана (позиция в JS задана inline, отсюда !important) */
+  .ny-flake.ny-egg { width: 52px !important; height: 52px !important; left: -6px !important; top: -14px !important; }
 }
 
 /* ---------- без анимации, если так просит система ---------- */

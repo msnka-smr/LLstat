@@ -1,0 +1,128 @@
+/* Бомба-пасхалка «Итоги года» (см. bomb.js): бежевые блоки взрывчатки, изолента, плата с ЖК-дисплеем и клавиатурой.
+   Нарисована своей графикой (CSS/SVG). Устройство одинаково в обеих темах сайта, поэтому цвета зашиты.
+   Все размеры в em: 1em = 10px при ширине 330px, на узких экранах масштабируется через container query. */
+
+.bomb-wrap { container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 0 4px; width: 100%; }
+.bomb {
+  --on: #ff3b30;
+  position: relative; width: 33em; height: 46em; font-size: min(10px, 3.03cqw);
+  margin-top: 1.5em; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 1.2em 1.6em rgba(0, 0, 0, 0.5));
+}
+.bomb[data-phase="armed"], .bomb[data-phase="exploded"], .bomb[data-phase="defused"] { cursor: default; }
+
+/* блоки взрывчатки и лента */
+.bm-brick::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, rgba(255,255,255,0.22) 0%, transparent 28%, transparent 62%, rgba(255,255,255,0.1) 80%, transparent 100%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; pointer-events: none; }
+.bm-brick { position: absolute; top: 0; bottom: 0; width: 11.2em; background: linear-gradient(90deg, #b9a881 0%, #cdbd96 18%, #c3b28b 70%, #a89771 100%); box-shadow: inset 0 0.5em 0 rgba(255, 255, 255, 0.18), inset 0 -0.6em 0 rgba(0, 0, 0, 0.16); }
+.bm-brick.b1 { left: 0; border-radius: 1em 0 0 1em; }
+.bm-brick.b2 { left: 10.9em; box-shadow: inset 0.25em 0 0 rgba(0, 0, 0, 0.28), inset -0.25em 0 0 rgba(0, 0, 0, 0.28), inset 0 0.5em 0 rgba(255, 255, 255, 0.18), inset 0 -0.6em 0 rgba(0, 0, 0, 0.16); }
+.bm-brick.b3 { right: 0; border-radius: 0 1em 1em 0; }
+.bm-tape {
+  position: absolute; left: -0.25em; width: 33.5em; border-radius: 0.45em / 0.2em;
+  /* упаковочный скотч: гладкий, чуть прозрачный, с блеском по верхней кромке и тенью снизу */
+  background:
+    linear-gradient(90deg, transparent 33.1%, rgba(0, 0, 0, 0.16) 33.6%, transparent 34.3%, transparent 65.6%, rgba(0, 0, 0, 0.16) 66.1%, transparent 66.8%),
+    linear-gradient(90deg, transparent 90.6%, rgba(0, 0, 0, 0.2) 90.9%, rgba(255, 255, 255, 0.6) 91.3%, transparent 91.8%),
+    linear-gradient(103deg, transparent 18%, rgba(255, 255, 255, 0.4) 24%, transparent 31%, transparent 58%, rgba(255, 255, 255, 0.22) 63%, transparent 69%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.12) 1.2%, transparent 4.5%, transparent 95.5%, rgba(0, 0, 0, 0.12) 98.8%, rgba(0, 0, 0, 0.42)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(238, 240, 243, 0.88) 22%, rgba(214, 218, 224, 0.9) 70%, rgba(186, 192, 200, 0.94) 100%);
+  box-shadow: 0 0.1em 0.25em rgba(0, 0, 0, 0.35), inset 0 0.12em 0 rgba(255, 255, 255, 0.85), inset 0 -0.14em 0 rgba(0, 0, 0, 0.22);
+}
+.bm-tape.ta { top: 16.2em; height: 4.8em; transform: rotate(-0.5deg); }
+.bm-tape.tb { top: 39.6em; height: 4.4em; transform: rotate(0.4deg); }
+
+/* провода и шлейф */
+.bm-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.bm-wires path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bm-wires { filter: drop-shadow(0 0.25em 0.25em rgba(0, 0, 0, 0.3)); }
+.bm-wires .solder { fill: #d8c27a; stroke: #6b5a1c; stroke-width: 0.8; }
+.bm-wires .term rect { fill: #2a2d33; stroke: #0b0c0e; stroke-width: 1; }
+.bm-wires .term circle { fill: #b5b9c0; stroke: #55595f; stroke-width: 1; }
+.bm-wires .tie rect { fill: #eceef1; stroke: #9aa0a8; stroke-width: 0.6; }
+
+/* красный тумблер */
+.bm-switch { position: absolute; left: 2.2em; top: 3em; width: 5.2em; height: 5.8em; transform: rotate(-8deg); border-radius: 0.8em; background: linear-gradient(#e0453f, #a8231f); box-shadow: inset 0 0.3em 0 rgba(255, 255, 255, 0.35), 0 0 0 0.25em #5a0f0d; }
+.bm-switch b { position: absolute; left: -0.5em; right: -0.5em; top: -0.5em; bottom: -0.5em; border-radius: 0.7em; background: linear-gradient(#3a3d44, #17181b); z-index: -1; box-shadow: 0 0.3em 0.6em rgba(0, 0, 0, 0.5); }
+.bm-switch i { position: absolute; left: 1.3em; top: 0.9em; width: 2.6em; height: 4em; border-radius: 0.5em; background: linear-gradient(160deg, #ff7a72, #bd2822); box-shadow: 0 0.4em 0 rgba(0, 0, 0, 0.4), inset 0 0.2em 0 rgba(255, 255, 255, 0.45); }
+.bm-switch { z-index: 2; }
+
+/* окошко таймера (красные сегменты) */
+.bm-timer { position: absolute; left: 11em; top: 2.6em; width: 14.4em; height: 5.6em; border-radius: 0.7em; background: #120505; box-shadow: inset 0 0.2em 0.8em #000, 0 0 0 0.3em #2b2d30; display: flex; align-items: center; justify-content: center; }
+.bm-time { display: flex; align-items: center; gap: 0.5em; }
+.bm-time .bm-d { height: 3.4em; width: auto; }
+.bm-colon { height: 3.4em; width: auto; }
+.bm-d .off { fill: var(--on); opacity: 0.09; }
+.bm-d .on, .bm-colon .on { fill: var(--on); filter: drop-shadow(0 0 0.3em rgba(255, 59, 48, 0.9)); }
+.bomb[data-phase="idle"] .bm-time .on { opacity: 0.45; }
+.bomb[data-phase="armed"] .bm-colon { animation: bm-blink 1s steps(1) infinite; }
+.bomb.is-hurry .bm-colon { animation-duration: 0.4s; }
+.bomb[data-phase="defused"] { --on: #32e37a; }
+@keyframes bm-blink { 50% { opacity: 0.15; } }
+
+/* зелёные платы */
+.bm-pcb { position: absolute; background: linear-gradient(160deg, #3b8d55, #276b3e); border-radius: 0.7em; box-shadow: 0 0 0 0.25em #17402a, inset 0 0.2em 0 rgba(255, 255, 255, 0.2); }
+.bm-pcb::before { content: ""; position: absolute; left: 0.8em; right: 0.8em; bottom: 0.5em; height: 0.35em; background: repeating-linear-gradient(90deg, #d9c27a 0 0.5em, transparent 0.5em 0.9em); opacity: 0.8; }
+.bm-pcb--lcd { left: 6.2em; top: 9.6em; width: 20.8em; height: 7em; }
+.bm-lcd {
+  position: absolute; left: 1em; right: 1em; top: 0.9em; height: 4.2em; border-radius: 0.4em; background: linear-gradient(#f4f6f4, #dfe5df);
+  box-shadow: inset 0 0.2em 0.6em rgba(0, 0, 0, 0.35), 0 0 0 0.2em #1b2a20;
+  display: flex; align-items: center; justify-content: center; color: #151a16;
+}
+.bm-lcd span { font: 700 2.7em/1 "Consolas", "Courier New", monospace; letter-spacing: 0.2em; margin-right: -0.2em; white-space: nowrap; }
+.bomb.is-error .bm-lcd { animation: bm-shake 0.35s; color: #b3261e; }
+.bomb[data-phase="defused"] .bm-lcd { background: linear-gradient(#d9f7e1, #b6ebc6); color: #0d5a2b; }
+.bomb[data-phase="exploded"] .bm-lcd { color: #b3261e; }
+
+.bm-pcb--pad { left: 6.4em; top: 19.8em; width: 17.4em; height: 19em; }
+.bm-leds { position: absolute; left: 1.2em; right: 1.2em; top: 0.9em; display: flex; gap: 0.8em; justify-content: flex-end; }
+.bm-leds i { width: 1.4em; height: 1.4em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #c9ccd2 70%); box-shadow: 0 0 0 0.15em #1b2a20; }
+.bm-leds i.g { background: radial-gradient(circle at 35% 30%, #b8ffd0, #2fcf6a 70%); box-shadow: 0 0 0 0.15em #1b2a20, 0 0 0.6em rgba(47, 207, 106, 0.8); }
+.bomb[data-phase="armed"] .bm-leds i.g { animation: bm-blink 1s steps(1) infinite; }
+
+/* клавиатура 3×4 */
+.bm-keys { position: absolute; left: 1em; right: 1em; top: 3.2em; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6em; }
+.bm-key { font: 700 1.7em/1 "Inter", system-ui, sans-serif; height: 1.85em; padding: 0; border-radius: 0.28em; border: 0; color: #dfe3ea; cursor: pointer; background: linear-gradient(#5d636c, #34383f); box-shadow: 0 0.2em 0 #14161a, inset 0 0.1em 0 rgba(255, 255, 255, 0.22); transition: transform 0.08s, filter 0.15s; -webkit-tap-highlight-color: transparent; }
+.bm-key:hover { filter: brightness(1.06); }
+.bm-key:active { transform: translateY(0.15em); box-shadow: 0 0.05em 0 #14161a, inset 0 0.1em 0 rgba(255, 255, 255, 0.22); }
+.bm-key--clear { color: #ff9a8f; font-size: 1.45em; }
+.bm-key--empty { visibility: hidden; }
+.bomb:not([data-phase="armed"]) .bm-key { cursor: inherit; }
+.bomb[data-phase="idle"] .bm-key { opacity: 0.85; }
+
+/* взрыв */
+.bomb[data-phase="exploded"] { animation: bm-boom 0.6s; }
+.bomb[data-phase="exploded"] .bm-brick, .bomb[data-phase="exploded"] .bm-pcb, .bomb[data-phase="exploded"] .bm-tape { filter: brightness(0.5) saturate(0.6); }
+.bm-flash { position: absolute; inset: -3em; border-radius: 3em; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff6d0 0%, #ffae42 35%, rgba(255, 90, 0, 0.5) 60%, transparent 75%); }
+.bomb[data-phase="exploded"] .bm-flash { animation: bm-flash 0.9s ease-out; }
+@keyframes bm-flash { 0% { opacity: 1; transform: scale(0.6); } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes bm-boom { 0% { transform: scale(1); } 15% { transform: scale(1.06) rotate(-1deg); } 35% { transform: scale(1.03) rotate(1deg); } 100% { transform: scale(1); } }
+@keyframes bm-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-0.6em); } 40% { transform: translateX(0.6em); } 60% { transform: translateX(-0.4em); } 80% { transform: translateX(0.4em); } }
+
+/* подсказка и кнопка */
+.bm-hint { margin: 0; font-size: 13px; color: var(--text-dim, #98a2c3); text-align: center; min-height: 1.3em; }
+.bomb[data-phase="idle"] + .bm-hint { animation: bm-hint 2.4s ease-in-out infinite; color: var(--ny-ice, #8fdcff); }
+@keyframes bm-hint { 50% { opacity: 0.45; } }
+.bm-retry { font: 600 14px "Inter", system-ui, sans-serif; padding: 10px 20px; border-radius: 12px; border: 1px solid rgba(242, 193, 78, 0.6); background: rgba(242, 193, 78, 0.16); color: var(--text, #eef1fb); cursor: pointer; }
+.bm-retry:hover { background: rgba(242, 193, 78, 0.28); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bomb, .bm-lcd, .bm-flash, .bm-hint, .bm-colon, .bm-leds i { animation: none !important; }
+}
+
+/* детали плат */
+.bm-silk { position: absolute; left: 4.4em; bottom: 0.7em; font: 600 0.9em/1 "Consolas", monospace; color: rgba(255, 255, 255, 0.75); letter-spacing: 0.08em; }
+.bm-silk--pad { left: 2.4em; top: 1em; bottom: auto; font-size: 0.9em; }
+.bm-pcb { background: linear-gradient(160deg, #3f9358, #256a3c), radial-gradient(circle at 20% 20%, rgba(255,255,255,0.12), transparent 50%); }
+.bm-pcb--lcd::after, .bm-pcb--pad::after { content: ""; position: absolute; width: 1em; height: 1em; border-radius: 50%; background: radial-gradient(circle, #101612 35%, #c9b36a 40%); }
+.bm-pcb--lcd::after { left: 0.5em; top: 0.4em; }
+.bm-pcb--pad::after { left: 0.6em; top: 0.6em; }
+.bm-lcd::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), transparent 35%); pointer-events: none; }
+/* плоский шлейф */
+.bm-ribbon { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.bm-ribbon .rb-shadow { fill: #000; opacity: 0.32; }
+.bm-ribbon .rb-band { fill: #b4b9c1; stroke: #6c717a; stroke-width: 0.8; stroke-linejoin: round; }
+.bm-ribbon .rb-core { fill: none; stroke: #8e949d; stroke-width: 0.9; }
+.bm-ribbon .rb-core--red { stroke: #c4382f; stroke-width: 1.3; }
+.bm-ribbon .rb-shine { fill: none; stroke: #fff; stroke-opacity: 0.5; stroke-width: 1.2; }
+.bm-ribbon .plug rect { fill: #202328; stroke: #000; stroke-width: 1; }
+.bm-ribbon .plug rect.pin { fill: #d8c27a; stroke: none; }
