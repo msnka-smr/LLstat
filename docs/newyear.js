@@ -180,6 +180,9 @@
       doc.body.appendChild(buildBackground());
       card = buildCard();
       doc.body.insertBefore(card, doc.body.firstChild);
+      // логотип в шапке: вариант в новогодней шапке (картинку нарисовал владелец), после праздника вернётся прежний
+      var logo = doc.querySelector(".title-row > img");
+      if (logo) { logo.src = "img/logo-newyear.png"; logo.classList.add("ny-logo"); }
     }
     tick(data);
     if (timer) clearInterval(timer);

@@ -29,6 +29,11 @@
 @keyframes ny-fall { to { transform: translate3d(var(--dx), 108vh, 0); } }
 body.ny-nosnow .ny-snow { display: none; }
 
+/* ---------- логотип в шапке: с шапкой Санты ----------
+   Картинка шире рамки логотипа (шапка выступает за рамку): рамка занимает ~90% холста,
+   поэтому холст на 11% больше обычных 44px и сдвинут на отрицательный отступ. */
+.ny .title-row > img.ny-logo { width: 49px; height: 49px; margin: -2.5px; border-radius: 0; box-shadow: none; object-fit: contain; }
+@media (max-width: 400px) { .ny .title-row > img.ny-logo { width: 42.5px; height: 42.5px; margin: -2.25px; } }
 /* ---------- карточка поздравления ---------- */
 .ny-greet {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
@@ -87,6 +92,21 @@ body.ny-nosnow .ny-snow { display: none; }
 }
 :root[data-theme="light"] .ny .tab[data-tab="year"].active { background: rgba(31, 134, 184, 0.12); color: #1f6f98; }
 
+/* переливающаяся вкладка «Итоги года»: свет бежит по тексту, рамка плавно меняет цвет лёд ↔ золото */
+.tab[data-tab="year"] { animation: ny-tab-border 5s ease-in-out infinite; }
+.tab[data-tab="year"] span {
+  background: linear-gradient(100deg, var(--ny-ice) 0%, var(--ny-ice) 35%, var(--ny-gold-2) 50%, var(--ny-ice) 65%, var(--ny-ice) 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: ny-tab-shine 3.6s linear infinite;
+}
+:root[data-theme="light"] .tab[data-tab="year"] span {
+  background-image: linear-gradient(100deg, #1f6f98 0%, #1f6f98 35%, #c8921a 50%, #1f6f98 65%, #1f6f98 100%);
+}
+@keyframes ny-tab-shine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes ny-tab-border {
+  0%, 100% { border-color: rgba(143, 220, 255, 0.55); box-shadow: 0 0 0 rgba(143, 220, 255, 0); }
+  50% { border-color: rgba(242, 193, 78, 0.8); box-shadow: 0 0 12px rgba(242, 193, 78, 0.28); }
+}
 /* ---------- вкладка «Итоги года» ---------- */
 .ny-yearcard {
   text-align: center; padding: 34px 20px; border: 1px dashed rgba(143, 220, 255, 0.5); border-radius: var(--r-lg, 18px);
@@ -107,6 +127,7 @@ body.ny-nosnow .ny-snow { display: none; }
 
 /* ---------- без анимации, если так просит система ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .tab[data-tab="year"], .tab[data-tab="year"] span { animation: none !important; }
   .ny-snow { display: none; }
   .ny-aurora, .ny-spark { animation: none !important; }
   .ny-spark { opacity: 0.8; }
