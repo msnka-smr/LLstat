@@ -1222,7 +1222,8 @@
   }
   .record-context a { color: var(--text-dim); }
 </style>
-<link rel="stylesheet" href="glass.css?v=7" /><!-- при правке glass.css увеличить v, иначе у посетителей 10 минут держится старая версия из кеша -->
+<link rel="stylesheet" href="glass.css?v=7" />
+<link rel="stylesheet" href="newyear.css?v=1" /><!-- новогодний слой, см. шапку newyear.js --><!-- при правке glass.css увеличить v, иначе у посетителей 10 минут держится старая версия из кеша -->
 </head>
 <body>
   <div class="title-row">
@@ -1249,6 +1250,7 @@
       <div class="tab" data-tab="cabinet">Личный кабинет</div>
       <div class="tab" data-tab="highlights">Хайлайты</div>
       <div class="tab" data-tab="records">Рекорды</div>
+      <div class="tab" data-tab="year" style="display:none">Итоги года</div>
     </div>
     <a class="rating-info-link" href="rating-info.html" target="_blank" rel="noopener">Информация о рейтинге →</a>
   </div>
@@ -1268,6 +1270,7 @@
   <div id="weaponSection"></div>
   <div id="cabinetSection"></div>
   <div id="highlightsSection"></div>
+  <div id="yearSection"></div>
 
   <footer id="footer"></footer>
 
@@ -1275,6 +1278,7 @@
 <script src="weapons.js"></script>
 <script src="cabinet.js"></script>
 <script src="highlights.js"></script>
+<script src="newyear.js"></script>
 <script src="session-teams.js"></script>
 <script>
 (function () {
@@ -1334,7 +1338,7 @@
   function ratingDeltaClass(v) { return v > 0 ? "rating-delta-up" : v < 0 ? "rating-delta-down" : "rating-delta-flat"; }
 
   var TAB_STORAGE_KEY = "llstat:selectedTab";
-  var VALID_TABS = ["allTime", "lastSession", "draft", "matchday", "maps", "duels", "weapons", "cabinet", "highlights", "records"];
+  var VALID_TABS = ["allTime", "lastSession", "draft", "matchday", "maps", "duels", "weapons", "cabinet", "highlights", "records", "year"];
   var DUEL_ME_KEY = "llstat:duelMe";
   // Ссылка вида #duel=<id>,<id>,<период> сразу открывает вкладку «Дуэли» с этой парой.
   var hashDuel = window.Duel.parseDuelHash(location.hash);
@@ -1355,7 +1359,7 @@
 
   var state = {
     data: null,
-    tab: hashDuel ? "duels" : VALID_TABS.indexOf(loadSavedTab()) !== -1 ? loadSavedTab() : "allTime",
+    tab: hashDuel ? "duels" : VALID_TABS.indexOf(loadSavedTab()) !== -1 && (loadSavedTab() !== "year" || window.NewYear.isActive(new Date())) ? loadSavedTab() : "allTime",
     duel: {
       a: hashDuel ? hashDuel.a : loadDuelMe(),
       b: hashDuel ? hashDuel.b : null,
@@ -1509,6 +1513,8 @@
     renderWeaponSection();
     renderCabinetSection();
     renderHighlightsSection();
+    window.NewYear.mount(state.data);
+    window.NewYear.renderYear(document.getElementById("yearSection"), state.tab === "year", state.data);
   }
 
   function renderMapChips() {
@@ -1732,7 +1738,7 @@
   }
 
   // Вкладки, на которых нет общей таблицы игроков (у них свой блок).
-  function noTableTab() { return state.tab === "draft" || state.tab === "matchday" || state.tab === "duels" || state.tab === "weapons" || state.tab === "cabinet" || state.tab === "highlights" || state.tab === "records"; }
+  function noTableTab() { return state.tab === "draft" || state.tab === "matchday" || state.tab === "duels" || state.tab === "weapons" || state.tab === "cabinet" || state.tab === "highlights" || state.tab === "records" || state.tab === "year"; }
 
   function getRows() {
     if (noTableTab()) return [];

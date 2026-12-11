@@ -1,0 +1,113 @@
+/* Новогодний слой (золото + лёд). Подключается рядом с glass.css, управляется newyear.js.
+   Всё под префиксом ny-; активные стили — только при body.ny, так что вне праздника файл инертен.
+   При правке увеличить ?v= у <link> в index.html. */
+
+:root {
+  --ny-gold: #f2c14e; --ny-gold-2: #ffd98a; --ny-ice: #8fdcff; --ny-on-gold: #241a00;
+  --ny-text-soft: #c3cde6; --ny-snow: #ffffff;
+  --ny-aurora-1: rgba(90, 225, 205, 0.30); --ny-aurora-2: rgba(140, 125, 255, 0.26); --ny-aurora-3: rgba(242, 193, 78, 0.12);
+}
+:root[data-theme="light"] {
+  --ny-gold: #d9a21f; --ny-gold-2: #b57a00; --ny-ice: #1f86b8; --ny-on-gold: #2a1d00;
+  --ny-text-soft: #43526e; --ny-snow: #9fc3e6;
+  --ny-aurora-1: rgba(90, 205, 200, 0.28); --ny-aurora-2: rgba(150, 140, 255, 0.22); --ny-aurora-3: rgba(242, 193, 78, 0.18);
+}
+
+/* ---------- фон: сияние и снег (под всем содержимым) ---------- */
+.ny-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.ny-aurora {
+  position: absolute; left: -15%; right: -15%; top: -60px; height: 260px;
+  background:
+    radial-gradient(ellipse at 25% 55%, var(--ny-aurora-1), transparent 62%),
+    radial-gradient(ellipse at 72% 42%, var(--ny-aurora-2), transparent 62%),
+    radial-gradient(ellipse at 50% 70%, var(--ny-aurora-3), transparent 60%);
+  filter: blur(24px); animation: ny-drift 12s ease-in-out infinite alternate;
+}
+@keyframes ny-drift { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
+.ny-snow { position: absolute; inset: 0; }
+.ny-snow i { position: absolute; top: -12px; background: var(--ny-snow); border-radius: 50%; animation: ny-fall linear infinite; }
+@keyframes ny-fall { to { transform: translate3d(var(--dx), 108vh, 0); } }
+body.ny-nosnow .ny-snow { display: none; }
+
+/* ---------- карточка поздравления ---------- */
+.ny-greet {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  border-radius: var(--r-lg, 18px); padding: 18px 22px; margin: 0 0 18px; overflow: visible;
+  background: linear-gradient(105deg, rgba(242, 193, 78, 0.17), rgba(143, 220, 255, 0.12) 60%, rgba(140, 125, 255, 0.12));
+  border: 1px solid rgba(242, 193, 78, 0.38); box-shadow: 0 0 0 1px rgba(143, 220, 255, 0.08) inset;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+:root[data-theme="light"] .ny-greet {
+  background: linear-gradient(105deg, rgba(242, 193, 78, 0.24), rgba(143, 220, 255, 0.2) 60%, rgba(160, 150, 255, 0.16));
+  border-color: rgba(200, 146, 26, 0.5);
+}
+.ny-greet-text { flex: 1 1 380px; min-width: 0; }
+.ny-eyebrow {
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ny-ice); opacity: 0.9;
+  margin-bottom: 6px; display: flex; align-items: center; gap: 8px;
+}
+.ny-eyebrow::before, .ny-eyebrow::after { content: ""; height: 1px; width: 26px; background: linear-gradient(90deg, transparent, var(--ny-ice)); }
+.ny-eyebrow::after { transform: scaleX(-1); }
+.ny-greet h2 {
+  display: inline-block; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15;
+  background: linear-gradient(95deg, #ffe3a1 10%, #f2c14e 45%, #a8e6ff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+:root[data-theme="light"] .ny-greet h2 { background-image: linear-gradient(95deg, #a86f00 5%, #c8921a 40%, #1f86b8 100%); }
+.ny-greet p { margin: 6px 0 0; font-size: 13px; color: var(--ny-text-soft); }
+
+.ny-count { display: flex; gap: 8px; flex: none; }
+.ny-count div {
+  text-align: center; background: rgba(8, 14, 30, 0.55); border: 1px solid rgba(143, 220, 255, 0.18);
+  border-radius: 10px; padding: 6px 10px; min-width: 54px;
+}
+:root[data-theme="light"] .ny-count div { background: rgba(255, 255, 255, 0.8); border-color: #c9d8ea; }
+.ny-count strong { display: block; font-size: 20px; font-variant-numeric: tabular-nums; color: var(--ny-gold); line-height: 1.1; }
+:root[data-theme="light"] .ny-count strong { color: #a8700a; }
+.ny-count span { font-size: 10px; color: #a9bad8; text-transform: uppercase; letter-spacing: 0.04em; }
+:root[data-theme="light"] .ny-count span { color: #5a6a86; }
+
+.ny-flake { position: absolute; color: var(--ny-ice); opacity: 0.5; pointer-events: none; }
+.ny-flake.ny-egg { pointer-events: auto; cursor: default; transition: transform 0.6s ease, opacity 0.3s; }
+.ny-flake.ny-egg.spun { transform: rotate(180deg); opacity: 0.22; }
+.ny-spark {
+  position: absolute; width: 5px; height: 5px; background: var(--ny-gold); transform: rotate(45deg);
+  animation: ny-twinkle 2.4s ease-in-out infinite; pointer-events: none;
+}
+@keyframes ny-twinkle { 0%, 100% { opacity: 0; transform: rotate(45deg) scale(0.4); } 50% { opacity: 1; transform: rotate(45deg) scale(1.2); } }
+
+/* ---------- вкладки ---------- */
+/* вкладок 11: без сужения «Итоги года» уезжает за край на 1280px */
+@media (min-width: 521px) { .ny .tab { padding: 9px 11px; } }
+.ny .tab.active { background: var(--ny-gold); color: var(--ny-on-gold); font-weight: 700; box-shadow: 0 4px 14px rgba(242, 193, 78, 0.25); }
+.tab[data-tab="year"] { color: var(--ny-ice); border: 1px dashed rgba(143, 220, 255, 0.55); cursor: pointer; }
+:root[data-theme="light"] .tab[data-tab="year"] { color: #1f6f98; border-color: rgba(31, 134, 184, 0.55); }
+.ny .tab[data-tab="year"].active {
+  background: rgba(143, 220, 255, 0.16); border: 1px solid var(--ny-ice); color: var(--ny-ice); box-shadow: none;
+}
+:root[data-theme="light"] .ny .tab[data-tab="year"].active { background: rgba(31, 134, 184, 0.12); color: #1f6f98; }
+
+/* ---------- вкладка «Итоги года» ---------- */
+.ny-yearcard {
+  text-align: center; padding: 34px 20px; border: 1px dashed rgba(143, 220, 255, 0.5); border-radius: var(--r-lg, 18px);
+  background: var(--bg-panel); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.ny-yearcard svg { width: 38px; height: 38px; color: var(--ny-ice); margin-bottom: 8px; }
+.ny-yearcard h3 { margin: 0 0 6px; font-size: 18px; }
+.ny-yearcard p { margin: 0 0 6px; font-size: 14px; }
+.ny-yearcard small { color: var(--text-dim); font-size: 12px; line-height: 1.5; display: block; }
+
+/* ---------- телефон ---------- */
+@media (max-width: 640px) {
+  .ny-greet { padding: 14px; }
+  .ny-greet h2 { font-size: 21px; }
+  .ny-count { width: 100%; }
+  .ny-count div { flex: 1; min-width: 0; }
+}
+
+/* ---------- без анимации, если так просит система ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ny-snow { display: none; }
+  .ny-aurora, .ny-spark { animation: none !important; }
+  .ny-spark { opacity: 0.8; }
+}
