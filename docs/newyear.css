@@ -75,6 +75,12 @@ body.ny-nosnow .ny-snow { display: none; }
 .ny-flake { position: absolute; color: var(--ny-ice); opacity: 0.5; pointer-events: none; }
 .ny-flake.ny-egg { pointer-events: auto; cursor: default; transition: transform 0.6s ease, opacity 0.3s; }
 .ny-flake.ny-egg.spun { transform: rotate(180deg); opacity: 0.22; }
+/* мягкая пульсация: пока снег идёт, снежинка чуть «дышит» и светится (отдельное свойство scale, чтобы не мешать повороту) */
+.ny-flake.ny-egg:not(.spun) { animation: ny-egg-pulse 2.6s ease-in-out infinite; }
+@keyframes ny-egg-pulse {
+  0%, 100% { scale: 1; opacity: 0.5; filter: drop-shadow(0 0 0 rgba(143, 220, 255, 0)); }
+  50% { scale: 1.12; opacity: 0.95; filter: drop-shadow(0 0 8px rgba(143, 220, 255, 0.75)); }
+}
 .ny-spark {
   position: absolute; width: 5px; height: 5px; background: var(--ny-gold); transform: rotate(45deg);
   animation: ny-twinkle 2.4s ease-in-out infinite; pointer-events: none;
@@ -129,6 +135,6 @@ body.ny-nosnow .ny-snow { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .tab[data-tab="year"], .tab[data-tab="year"] span { animation: none !important; }
   .ny-snow { display: none; }
-  .ny-aurora, .ny-spark { animation: none !important; }
+  .ny-aurora, .ny-spark, .ny-flake.ny-egg { animation: none !important; }
   .ny-spark { opacity: 0.8; }
 }
