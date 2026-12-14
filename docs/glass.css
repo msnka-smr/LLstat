@@ -26,6 +26,10 @@
   --accent-bg: rgba(122, 162, 255, 0.16);
   --on-accent: #0b1020;
   --accent2: #b28cff;
+  --weapons-tab-text: #fca5a5;
+  --weapons-tab-bg: rgba(248, 113, 113, 0.18);
+  --weapons-tab-active-bg: #b91c1c;
+  --weapons-tab-active-text: #ffffff;
   --panel-hi: rgba(255, 255, 255, 0.10);
   --stroke-hi: rgba(255, 255, 255, 0.22);
   --gold: #f4c95d;
@@ -48,6 +52,8 @@
   --accent-bg: rgba(59, 100, 232, 0.12);
   --on-accent: #ffffff;
   --accent2: #7b4fe0;
+  --weapons-tab-text: #991b1b;
+  --weapons-tab-bg: rgba(185, 28, 28, 0.12);
   --panel-hi: rgba(255, 255, 255, 0.92);
   --stroke-hi: rgba(20, 30, 70, 0.2);
   --gold: #c98a0b;
@@ -98,6 +104,14 @@ h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
 .tab.active {
   background: var(--panel-hi); color: var(--text); font-weight: 600;
   box-shadow: inset 0 0 0 1px var(--stroke-hi), 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.tab[data-tab="weapons"] {
+  color: var(--weapons-tab-text);
+  background: var(--weapons-tab-bg);
+}
+.tab[data-tab="weapons"].active {
+  color: var(--weapons-tab-active-text);
+  background: var(--weapons-tab-active-bg);
 }
 @media (max-width: 520px) {
   .tabs { overflow: visible; }
